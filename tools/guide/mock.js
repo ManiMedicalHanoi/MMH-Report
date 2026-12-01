@@ -216,6 +216,25 @@ async function install(page, o){
         else if(a==='weekly'&&body.at=='1'){ out={ok:true,keyTasks:[{keyTask:'Báo cáo tháng',start:'2026-10-01',planned:'2026-10-31',status:'In Progress',subs:[{subTask:'Tổng hợp số liệu',start:'2026-10-05',planned:'2026-10-06',status:'Completed'},{subTask:'Họp nhóm',start:'2026-10-10',planned:'2026-10-10',status:'To Do'}]}]}; }
         return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); } }
     const dep=(u.pathname.split('/')[3]||''), srcName=/^AKfycbzK/.test(dep)?'management':/^AKfycbxW/.test(dep)?'backoffice':'marketing';   /* 3 backend phòng ban */
+    /* ⭐ v21.0 — MMH_TaskFlow.gs: xin gia hạn / duyệt nội dung / deadline bị miss (o.tkf = trạng thái dùng chung các lượt gọi) */
+    if(/^tkf[A-Z]/.test(a||'') && u.hostname==='script.google.com'){ const T=o.tkf||(o.tkf={dl:[],apv:[],log:[]}); const who=body.actor||body.pic||''; let out={ok:true};
+      T.log.push([a,srcName,body]);
+      if(a==='tkfBoard'){ const recent=x=>x.src===srcName; const D=T.dl.filter(recent), A=T.apv.filter(recent);
+        out={ok:true,src:srcName,me:who,dir:who==='Nguyen Ha',approver:'Giang',dl:{mine:D.filter(x=>x.by===who||x.pic===who),todo:D.filter(x=>x.status==='Pending'&&(x.approver===who)),pend:D.filter(x=>x.status==='Pending')},
+          apv:{mine:A.filter(x=>x.by===who||x.pic===who),todo:A.filter(x=>x.status==='Pending'&&x.approver===who),last:A.map(x=>({id:x.id,no:x.no,task:x.task,status:x.status,approver:x.approver,round:x.round||1}))}}; }
+      else if(a==='tkfMiss') out={ok:true,src:srcName,miss:srcName==='marketing'?[{pic:'Minh Trang',fy:4,d30:2,days:11},{pic:'Giang',fy:1,d30:0,days:3},{pic:'Thuong',fy:2,d30:1,days:5}]:[]};
+      else if(a==='tkfDlReq'){ const id='DL'+(T.dl.length+1); const k=KK.find(x=>x.no===String(body.no).split('.')[0]); const sb=k&&(k.subs||[]).find(x=>x.no===String(body.no));
+        const ap=who==='Tuyen'||who==='Nguyen Ha'?'':'Tuyen';
+        if(!ap){ if(sb) sb.revised=body.newDue; out={ok:true,applied:true,no:body.no,newDue:body.newDue}; }
+        else { T.dl.push({id,src:srcName,at:'2026-10-07T09:00:00',no:String(body.no),task:sb?sb.subTask:(k?k.keyTask:''),key:k?k.keyTask:'',pic:sb?sb.pic:'',by:who,oldDue:sb?sb.planned:'',newDue:body.newDue,reason:body.reason,approver:ap,status:'Pending'}); out={ok:true,pending:true,id,approver:ap}; } }
+      else if(a==='tkfDlDecide'){ const r=T.dl.find(x=>x.id===body.id); if(r){ r.status=body.decision==='approve'?'Approved':'Rejected'; r.note=body.note; } out={ok:!!r,req:r}; }
+      else if(a==='tkfDlCancel'){ const r=T.dl.find(x=>x.id===body.id); if(r) r.status='Cancelled'; out={ok:!!r}; }
+      else if(a==='tkfApvReq'){ const id='AP'+(T.apv.length+1); const k=KK.find(x=>x.no===String(body.no).split('.')[0]); const sb=k&&(k.subs||[]).find(x=>x.no===String(body.no));
+        const r={id,src:srcName,at:'2026-10-07T09:00:00',no:String(body.no),task:sb?sb.subTask:'',key:k?k.keyTask:'',pic:sb?sb.pic:'',by:who,approver:'Giang',kind:body.kind,link:body.link,note:body.note,status:'Pending',round:1}; T.apv.push(r); out={ok:true,id,approver:'Giang',round:1,req:r}; }
+      else if(a==='tkfApvDecide'){ const r=T.apv.find(x=>x.id===body.id); if(r){ r.status=body.decision==='approve'?'Approved':'Revise'; r.comment=body.comment; } out={ok:!!r,req:r}; }
+      return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); }
+    if(srcName==='management' && o.mgmt && u.hostname==='script.google.com' && /^(boot|weekly|version)$/.test(a||'')){ const out={ok:true,source:'management',picList:ROSTER,keyTasks:JSON.parse(JSON.stringify(o.mgmt)),monthly:[],activityLog:[],v:'mg1'};
+      return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); }
     if(srcName!=='marketing' && u.hostname==='script.google.com' && /^(boot|weekly|version)$/.test(a||'')){ const out={ok:true,source:srcName,picList:ROSTER,keyTasks:[],monthly:[],activityLog:[]};
       return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); }
     if(srcName!=='marketing' && /^(addKey|addSub|update|delete)/.test(a||'')){ WLOG.push(['wrongsrc',a,srcName]);
