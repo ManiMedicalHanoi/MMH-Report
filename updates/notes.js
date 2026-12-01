@@ -8,6 +8,34 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-01-v21.0", version:"v21.0", date:"2026-12-01",
+    title:"Cập nhật công việc gọn hơn, xin gia hạn có duyệt, duyệt nội dung qua email",
+    summary:"Cập nhật công việc mặc định <b>tuần này</b> và chỉ việc của bạn. Dời hạn muộn hơn cần người duyệt. Task Thiết kế / Content gửi Giang duyệt. Tổng quan, KPI, Lịch làm việc gọn hơn. Sửa lỗi sub-task mới tự hiện <b>Completed</b>.",
+    items:[
+      { type:"fix", icon:"✓", title:"Sub-task mới không còn tự Completed", text:"Giao việc / thêm sub-task ⇒ trạng thái đúng <b>To Do</b>. Các dòng bị hiện sai trước đây đã được sửa lại trên Sheet." },
+      { type:"imp", icon:"✓", title:"Cập nhật công việc: tuần này, việc của bạn", text:"Mở <b>Cập nhật công việc</b> ⇒ hiện tuần này, chỉ sub-task của bạn. Bật <b>Xem cả key task</b> để thấy việc của đồng nghiệp (Management bật sẵn). Bỏ dạng Bảng và khung Cập nhật kết quả lặp dưới dòng. Kéo biểu tượng ⋮⋮ để đổi thứ tự sub-task.", img:"updates/v21.0/congviec.jpg" },
+      { type:"imp", icon:"✓", title:"Quá hạn đúng người", text:"Người phụ trách Key task chỉ bị báo quá hạn khi hạn Key task đã qua. Người khác chỉ thấy quá hạn ở sub-task của chính mình." },
+      { type:"new", icon:"✓", title:"Xin gia hạn deadline", text:"Đổi hạn <b>muộn hơn</b> ⇒ hộp <b>Xin gia hạn</b>: chọn hạn mới, ghi lý do ⇒ <b>Gửi yêu cầu</b>. Trưởng bộ phận duyệt; việc của Trưởng bộ phận hoặc do Giám đốc giao ⇒ Giám đốc duyệt. Hạn chỉ đổi khi được duyệt.", img:"updates/v21.0/giahan.jpg" },
+      { type:"new", icon:"✓", title:"Nút Chờ duyệt", text:"Thanh trên cùng ▸ <b>Chờ duyệt</b>: duyệt / từ chối yêu cầu gia hạn và nội dung, xem yêu cầu của mình. Email báo cũng có link mở thẳng yêu cầu.", img:"updates/v21.0/choduyet.jpg" },
+      { type:"new", icon:"✓", title:"Xin duyệt nội dung Thiết kế / Content", text:"Task Thiết kế / Content (Marketing) ▸ <b>Xin duyệt nội dung</b> ▸ dán link bản thiết kế ⇒ email tới Giang. Giang <b>Duyệt</b> hoặc <b>Yêu cầu chỉnh sửa</b> kèm nhận xét; nhận xét ghi vào cột Kết quả.", img:"updates/v21.0/noidung.jpg" },
+      { type:"imp", icon:"✓", title:"Tổng quan: danh sách việc + deadline bị miss", text:"Bỏ thống kê Sales. <b>Quá hạn</b> và <b>Đang thực hiện</b> thành danh sách dọc; bảng <b>Deadline bị miss theo PIC</b> (30 ngày, từ đầu FY, số ngày trễ trung bình).", img:"updates/v21.0/tongquan.jpg" },
+      { type:"imp", icon:"✓", title:"KPI: bảng so sánh chi tiết", text:"Bỏ thẻ KPI từng người. Bảng <b>So sánh KPI</b> có thêm cột: tháng ⇒ quý lũy kế + FY · quý ⇒ từng tháng · FY ⇒ Q1–Q4. Bấm 1 người để xem chi tiết.", img:"updates/v21.0/kpi.jpg" },
+      { type:"imp", icon:"✓", title:"Lịch làm việc: chọn người gọn", text:"Nút chọn người mở danh sách có ô <b>Tìm nhân sự</b>; người có việc trong kỳ xếp trước, người không có việc gom xuống cuối.", img:"updates/v21.0/lich.jpg" }
+    ],
+    en:{ title:"Cleaner task updates, deadline extension approval, content approval by email",
+      items:[
+        { title:"New sub-tasks no longer show Completed", text:"Assigning / adding a sub-task now shows <b>To Do</b>. Rows shown wrongly before have been corrected in the Sheet." },
+        { title:"Task updates: this week, your tasks", text:"<b>Task updates</b> opens on this week with only your sub-tasks. Turn on <b>Show whole key task</b> to see colleagues' tasks (on by default in Management). Table view and the repeated result box were removed. Drag ⋮⋮ to reorder sub-tasks." },
+        { title:"Overdue for the right person", text:"A key task owner is warned only when the key task deadline has passed. Others see overdue only on their own sub-tasks." },
+        { title:"Request a deadline extension", text:"Moving a deadline <b>later</b> opens <b>Request extension</b>: pick the new date, give a reason ⇒ <b>Send request</b>. The Head of Department approves; HOD tasks or tasks assigned by the Director ⇒ the Director approves. The date changes only after approval." },
+        { title:"Pending approvals button", text:"Top bar ▸ <b>Pending approvals</b>: approve / reject extension and content requests, see your own requests. Email notices link straight to the request." },
+        { title:"Content approval for Design / Content tasks", text:"Design / Content task (Marketing) ▸ <b>Request content approval</b> ▸ paste the design link ⇒ email to Giang. Giang <b>Approves</b> or <b>Requests changes</b> with a comment; the comment is added to the Result column." },
+        { title:"Overview: task lists + missed deadlines", text:"Sales statistics removed. <b>Overdue</b> and <b>In progress</b> are vertical lists; a <b>Missed deadlines by PIC</b> table (30 days, since FY start, average days late)." },
+        { title:"KPI: detailed comparison table", text:"Per-person KPI cards removed. The <b>KPI comparison</b> table has more columns: month ⇒ quarter to date + FY · quarter ⇒ each month · FY ⇒ Q1–Q4. Click a person for details." },
+        { title:"Work calendar: compact people picker", text:"The people button opens a list with <b>Search staff</b>; people with tasks in the period come first, people without tasks are grouped at the end." }
+      ] }
+  },
+  {
     id:"2026-11-21-v20.1", version:"v20.1", date:"2026-11-21",
     title:"Sub-task đang lưu không còn bị nhân bản",
     summary:"Sửa lỗi: thêm sub-task (hoặc Key task) khi máy chủ đang bận ⇒ dòng <b>đang lưu</b> hiện lặp lại nhiều lần mỗi lần danh sách tải lại. Trên Google Sheet chỉ có 1 dòng — các dòng lặp chỉ nằm trên màn hình.",
