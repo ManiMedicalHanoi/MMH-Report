@@ -9,6 +9,15 @@
 function ver(){ return TOUR.find("#ver-badge") || TOUR.find("#tt-news"); }
 function wide(){ return window.innerWidth>720; }
 function q(s){ return document.querySelector(s); }
+function q10(){ /* mở hộp Cập nhật nhanh của 1 việc thường (không phải công tác); đã mở thì giữ nguyên */
+  if(q("#q10-st")) return;
+  var bs=document.querySelectorAll(".c10-ebtn"), first=null;
+  for(var i=0;i<bs.length;i++){ var m=/c10Open\('([^']+)'/.exec(bs[i].getAttribute("onclick")||""); if(!m) continue;
+    try{ var s=findSub(realNo(m[1])); if(s && !(isTripRow(s) && s.vSrc==="trip") && canEditPic(s.pic) && !vIsSync(s)){ bs[i].click(); return; } }catch(_){ if(!first) first=bs[i]; } }
+  if(first){ first.click(); return; }
+  try{ var ks=S.keyTasks||[]; for(var a=0;a<ks.length;a++){ var ss=ks[a].subs||[]; for(var j=0;j<ss.length;j++){ var x=ss[j];
+    if(!x.__isKeyRow && !isTripRow(x) && canEditPic(x.pic) && !vIsSync(x)){ c10Open(x.no); return; } } } }catch(_){}
+}
 function cal(){ try{ if(window.switchTab) switchTab("calendar"); }catch(_){} }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
 function trnMine(){ try{ var p=(window.S&&S.user&&S.user.pic)||""; return (window.MC&&MC.ev||[]).filter(function(e){ return e.k==="training" && e.sid && e.n && String(e.n.trainer||"").indexOf(p)>=0; })[0]||null; }catch(_){ return null; } }
@@ -44,18 +53,24 @@ TOUR.add([
  { id:"update", v:2, d:"2026-10-13", g:"Công việc", ic:"task", t:"Cập nhật tiến độ việc", x:"Đổi trạng thái, % hoàn thành, kết quả và file đính kèm.",
    steps:[
     { el:".c10-card", do:function(){ cal(); for(var i=0;i<6 && !q(".c10-card");i++){ try{ c10Nav(-1); }catch(_){ break; } } }, wait:400, t:"Thẻ công việc", x:"Mỗi thẻ là một việc. Viền đỏ = quá hạn. Bấm vào thẻ (hoặc biểu tượng bút) để cập nhật." },
-    { el:"#q10-st", do:function(){ var b=q(".c10-ebtn"); if(b) b.click(); }, t:"Trạng thái", x:"Chọn <b>To Do</b>, <b>Đang làm</b>, <b>Xong</b> hoặc <b>Huỷ</b>." },
-    { el:"#q10-steps", t:"Phần trăm hoàn thành", x:"Bấm nhanh 0 – 25 – 50 – 75 – 100% hoặc kéo thanh trượt phía trên." },
-    { el:"#q10-due", t:"Hạn", x:"Đổi hạn nếu kế hoạch thay đổi. Báo cáo tuần ghi nhận hạn mới." },
-    { el:"#q10-res", t:"Kết quả", x:"Ghi kết quả, ghi chú hoặc dán link tài liệu." },
-    { el:".ref-btn", t:"File tham chiếu", x:"Đính kèm file (báo giá, slide, ảnh…) để người khác mở ngay từ thẻ việc." },
-    { el:"#q10-save", t:"Lưu", x:"Bấm <b>Lưu</b>. Thẻ cập nhật ngay, mạng yếu thì app tự gửi lại." }
+    { el:"#q10-st", do:q10, wait:500, t:"Trạng thái", x:"Chọn <b>To Do</b>, <b>Đang làm</b>, <b>Xong</b> hoặc <b>Huỷ</b>." },
+    { el:"#q10-steps", do:q10, t:"Phần trăm hoàn thành", x:"Bấm nhanh 0 – 25 – 50 – 75 – 100% hoặc kéo thanh trượt phía trên." },
+    { el:"#q10-due", do:q10, t:"Hạn", x:"Đổi hạn nếu kế hoạch thay đổi. Báo cáo tuần ghi nhận hạn mới." },
+    { el:"#q10-res", do:q10, t:"Kết quả", x:"Ghi kết quả, ghi chú hoặc dán link tài liệu." },
+    { el:".ref-btn", do:q10, t:"File tham chiếu", x:"Đính kèm file (báo giá, slide, ảnh…) để người khác mở ngay từ thẻ việc." },
+    { el:"#q10-save", do:q10, t:"Lưu", x:"Bấm <b>Lưu</b>. Thẻ cập nhật ngay, mạng yếu thì app tự gửi lại." }
    ] },
- { id:"teamsubs", v:1, d:"2026-10-31", g:"Công việc", ic:"task", t:"Bảng Cập nhật công việc · xem cả key task", x:"Sửa thẳng trong bảng và xem việc của đồng nghiệp trong cùng key task.",
+ { id:"teamsubs", v:2, d:"2026-12-01", g:"Công việc", ic:"task", t:"Cập nhật công việc · xem cả key task", x:"Mặc định tuần này, chỉ việc của bạn; bật để xem cả key task, kéo để đổi thứ tự sub-task.",
    steps:[
-    { el:".v10-viewseg", do:function(){ try{ switchTab("detail"); if(S.detailView!=="table") setDetailView("table"); }catch(_){} }, wait:500, t:"Dạng Bảng", x:"Cập nhật công việc ▸ <b>Bảng</b>: mỗi dòng là 1 việc, bấm thẳng vào ô để sửa tên, hạn, trạng thái, tiến độ, kết quả — tự lưu khi rời ô." },
-    { el:"#v189-team", t:"Xem cả key task", x:"Bật để thấy <b>mọi sub-task</b> của những key task bạn tham gia, kể cả việc của người khác. Tắt ⇒ chỉ còn việc của bạn." },
-    { el:".v10-tbl tr.v189-oth td.c-pic[data-ro]", when:function(){ return !!q(".v10-tbl tr.v189-oth td.c-pic[data-ro]"); }, t:"Việc của người khác", x:"Dòng nền xám nhạt, ghi <b>chỉ xem</b> dưới tên PIC: xem được tiến độ, kết quả nhưng không sửa được." }
+    { el:"#v189-team", do:function(){ try{ switchTab("detail"); if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem cả key task", x:"Mặc định chỉ hiện <b>sub-task của bạn</b> trong <b>tuần này</b>. Bật để thấy mọi sub-task của những key task bạn tham gia (Management bật sẵn)." },
+    { el:".v210-grip", when:function(){ return window.innerWidth>720; }, t:"Kéo đổi thứ tự", x:"Giữ biểu tượng ⋮⋮ cạnh số thứ tự rồi kéo lên / xuống để xếp sub-task theo ý bạn. Thứ tự lưu trên máy của bạn." },
+    { el:".sub-row .sr-main", t:"Cập nhật kết quả", x:"Bấm vào dòng để mở hộp sửa (trạng thái, %, hạn, kết quả). Ô kết quả cạnh tên việc sửa thẳng được." }
+   ] },
+ { id:"duyetviec", v:1, d:"2026-12-01", g:"Công việc", ic:"mail", t:"Xin gia hạn deadline & xin duyệt nội dung", x:"Dời hạn muộn hơn cần người duyệt; task Thiết kế / Content gửi Giang duyệt qua email.",
+   steps:[
+    { el:function(){ return q(".sub-row .sr-main"); }, do:function(){ try{ switchTab("detail"); }catch(_){} }, wait:700, t:"Xin gia hạn", x:"Đổi hạn <b>muộn hơn</b> ⇒ app mở hộp <b>Xin gia hạn deadline</b>: chọn hạn mới, ghi lý do ⇒ <b>Gửi yêu cầu</b>. Người duyệt: Trưởng bộ phận; việc do Giám đốc giao hoặc của Trưởng bộ phận ⇒ Giám đốc. Hạn chỉ đổi sau khi được duyệt." },
+    { el:"#v210-btn", when:function(){ return !!q("#v210-btn"); }, t:"Chờ duyệt", x:"Nút <b>Chờ duyệt</b> trên thanh trên cùng: <b>Cần tôi duyệt</b> (Duyệt / Từ chối, ghi nhận xét) và <b>Yêu cầu của tôi</b> (xem trạng thái, huỷ yêu cầu). Email cũng có link mở thẳng yêu cầu." },
+    { el:function(){ return q(".sub-row .sr-main"); }, do:function(){ try{ if(window.V210 && V210.closePanel) V210.closePanel(); switchTab("detail"); }catch(_){} }, wait:600, t:"Xin duyệt nội dung", x:"Task <b>Thiết kế / Content</b> (Marketing): mở hộp sửa ▸ <b>Xin duyệt nội dung</b> ▸ dán link bản thiết kế / bài viết ⇒ email tới <b>Giang</b>. Giang bấm <b>Duyệt</b> hoặc <b>Yêu cầu chỉnh sửa</b> kèm nhận xét; nhận xét được ghi vào cột Kết quả." }
    ] },
  { id:"svmail", v:1, d:"2026-11-18", g:"Công việc", ic:"mail", t:"Gửi email khảo sát cho Marketing", x:"Task khảo sát bác sĩ có nút gửi email + mã QR cho Team Marketing, gửi xong task tự hoàn thành.",
    when:function(){ return !!(window.SVM && SVM.find && SVM.find()); },
@@ -66,11 +81,11 @@ TOUR.add([
       t:"Xem trước email", x:"Mục tiêu, số câu, nhóm câu hỏi, link khảo sát, link kết quả và nguyên văn email: To <b>Thương, Trang</b> · CC <b>Tuyên, Nguyễn Hà</b>, kèm mã QR (PNG, SVG)." },
     { el:"#svm-ft", t:"Xác nhận & gửi", x:"Bấm <b>Xác nhận hoàn thành &amp; gửi email</b> ⇒ <b>Gửi email</b>. Email đi và task trên Report Hub tự chuyển <b>Completed</b>. Chỉ người tạo khảo sát hoặc Admin / Giám đốc / Trưởng bộ phận gửi được." }
    ] },
- { id:"calendar", v:1, d:"2026-10-11", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo tuần / tháng, lọc người, xem việc quá hạn.",
+ { id:"calendar", v:2, d:"2026-12-01", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo tuần / tháng, lọc người, xem việc quá hạn.",
    steps:[
     { el:function(){ var b=q("[onclick=\"c10Face('cal')\"]"); return b&&b.parentElement; }, do:cal, t:"Hôm nay và Pending", x:"<b>Today task</b> = việc theo lịch. <b>Pending</b> = việc còn tồn, chưa xong." },
     { el:"[onclick=\"c10Nav(0)\"]", t:"Chuyển tuần", x:"Dùng ‹ › để lùi / tới, bấm <b>Hôm nay</b> để quay về tuần hiện tại." },
-    { el:".c10-pbtn", t:"Xem của ai", x:"Chọn <b>Chỉ tôi</b> hoặc thêm người khác để xem lịch cả nhóm (theo quyền của bạn)." },
+    { el:".c10-pbtn", t:"Xem của ai", x:"Chọn <b>Chỉ tôi</b> hoặc thêm người khác (theo quyền của bạn). Danh sách có ô <b>Tìm nhân sự</b>, người có việc trong kỳ xếp trước." },
     { el:function(){ var b=q("[onclick=\"c10View('month')\"]"); return b&&b.parentElement; }, t:"Kiểu xem", x:"Đổi giữa <b>Tháng</b>, <b>Tuần</b> và <b>Danh sách</b>." },
     { el:".c10-odbtn", t:"Việc quá hạn", x:"Việc quá hạn không rải trên lịch mà gom ở nút đỏ này. Bấm để xem và xử lý." },
     { el:".c10-wadd", t:"Thêm việc vào ngày", x:"Bấm <b>＋ Thêm việc</b> dưới một ngày để tạo việc đúng ngày đó." }
@@ -135,10 +150,10 @@ TOUR.add([
     { el:"[onclick=\"switchTab('report')\"]", t:"Xem trước báo cáo tuần", x:"Mục <b>Báo cáo tuần</b> ở cột trái cho xem toàn bộ nội dung trước khi gửi." },
     { el:"#v195-src", do:function(){ try{ switchTab("report"); }catch(_){} }, wait:700, t:"Phòng ban đang xem", x:"Báo cáo tuần chỉ hiện việc của <b>phòng ban đang chọn</b> (tô nổi). Tuần nào trống, bấm sang phòng khác — khung trống cũng báo việc của bạn đang nằm ở phòng nào." }
    ] },
- { id:"kpi", v:4, d:"2026-11-09", g:"Báo cáo", ic:"kpi", t:"KPI của tôi", x:"Xem KPI theo tháng / quý / năm, gửi Báo cáo KPI tháng (FM01) và Báo cáo KPI quý (FM02).",
+ { id:"kpi", v:5, d:"2026-12-01", g:"Báo cáo", ic:"kpi", t:"KPI của tôi", x:"Xem KPI theo tháng / quý / năm, gửi Báo cáo KPI tháng (FM01) và Báo cáo KPI quý (FM02).",
    steps:[
     { el:"#kp-m", do:function(){ try{ switchTab("kpi"); }catch(_){} }, wait:900, t:"Chọn kỳ", x:"Chọn <b>Tháng</b>, <b>Quý</b> hoặc <b>Năm FY</b>, rồi chọn tháng cần xem." },
-    { el:"#kp-person", t:"Người đang xem", x:"Quản lý chọn được từng thành viên; nhân viên xem KPI của mình. Màu %: xám &lt; 90% · xanh 90–100% · vàng 100–120% · xanh lá &gt; 120%." },
+    { el:"#kp-person", t:"Người đang xem", x:"Quản lý chọn được từng thành viên; bảng <b>So sánh KPI</b> có chi tiết theo kỳ (tháng ⇒ quý lũy kế + FY, quý ⇒ từng tháng, FY ⇒ Q1–Q4). Màu %: xám &lt; 90% · xanh 90–100% · vàng 100–120% · xanh lá &gt; 120%." },
     { el:"[onclick=\"KR.open()\"]", t:"Báo cáo KPI tháng (FM01)", x:"Hạn <b>ngày 05</b> hằng tháng (kết quả tháng trước). Hệ thống soạn sẵn nội dung + file Word; <b>bạn tự gửi email</b> từ hộp thư của mình tới Trưởng bộ phận + Tổng Giám đốc, CC Kế toán." },
     { el:"#kr2 .ksp-k", do:function(){ try{ KR.open(); }catch(_){} }, wait:1800, t:"Lý do từng chỉ tiêu", x:"Mỗi KPI có số mục tiêu / thực tế / % lấy từ file KPI. Ghi <b>lý do đạt / chưa đạt</b> cho từng chỉ tiêu — bắt buộc trước khi gửi." },
     { el:"#kr2-next", t:"Hành động · nổi bật · khó khăn", x:"Mục 2 (hành động tháng tới) và mục 3 (điểm nổi bật, khó khăn, hỗ trợ cần thiết) của biểu mẫu. Để trống hỗ trợ = \"Không có\"." },
