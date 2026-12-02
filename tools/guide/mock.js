@@ -220,7 +220,7 @@ async function install(page, o){
     if(/^tkf[A-Z]/.test(a||'') && u.hostname==='script.google.com'){ const T=o.tkf||(o.tkf={dl:[],apv:[],log:[]}); const who=body.actor||body.pic||''; let out={ok:true};
       T.log.push([a,srcName,body]);
       if(a==='tkfBoard'){ const recent=x=>x.src===srcName; const D=T.dl.filter(recent), A=T.apv.filter(recent);
-        out={ok:true,src:srcName,me:who,dir:who==='Nguyen Ha',approver:'Giang',dl:{mine:D.filter(x=>x.by===who||x.pic===who),todo:D.filter(x=>x.status==='Pending'&&(x.approver===who)),pend:D.filter(x=>x.status==='Pending')},
+        out={ok:true,src:srcName,me:who,dir:who==='Nguyen Ha',dueOn:o.dueOn!==false,approver:'Giang',dl:{mine:D.filter(x=>x.by===who||x.pic===who),todo:D.filter(x=>x.status==='Pending'&&(x.approver===who)),pend:D.filter(x=>x.status==='Pending')},
           apv:{mine:A.filter(x=>x.by===who||x.pic===who),todo:A.filter(x=>x.status==='Pending'&&x.approver===who),last:A.map(x=>({id:x.id,no:x.no,task:x.task,status:x.status,approver:x.approver,round:x.round||1}))}}; }
       else if(a==='tkfMiss') out={ok:true,src:srcName,miss:srcName==='marketing'?[{pic:'Minh Trang',fy:4,d30:2,days:11},{pic:'Giang',fy:1,d30:0,days:3},{pic:'Thuong',fy:2,d30:1,days:5}]:[]};
       else if(a==='tkfDlReq'){ const id='DL'+(T.dl.length+1); const k=KK.find(x=>x.no===String(body.no).split('.')[0]); const sb=k&&(k.subs||[]).find(x=>x.no===String(body.no));
