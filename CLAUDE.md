@@ -243,4 +243,7 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
 - **v21.1 (02/12/2026, khối `v211-css` + `v211-js`)**: nút đỏ **Quá hạn n** `#v211-od` trong `#tb-tools` (việc quá hạn của tôi: phòng ban đang xem + `S.crossTasks` phòng khác) ⇒ `V211.open(src)` = bảng Việc quá hạn có sẵn (`c10OverdueOpen`), phòng ban khác có nút chuyển đầu bảng.
   Link email 7:00 `#quahan=<marketing|backoffice|management>` mở thẳng bảng (đổi phòng ban nếu cần). **Xin gia hạn tạm tắt**: `DLX.check` / nút / hộp chỉ chạy khi `tkfBoard` trả `dueOn` (`html.dlx-on`; bật lại = Script Property `TKF_DUE_ON` = 1 ở 3 backend).
   Ảnh nhúng email `docs/mail/quahan.jpg` (+ `updates/v21.1/quahan.jpg`) dựng bằng `NODE_PATH=$(npm root -g) node tools/guide/t211.js --shots` — đổi giao diện bảng Việc quá hạn ⇒ chụp lại.
+- **v21.2 (02/12/2026, khối `v212-css` + `v212-js`) — cài được như ứng dụng (PWA, cùng cách CRM v34.4)**: `manifest.webmanifest` + biểu tượng `media/app/` (logo MANI + chữ REPORT) + `sw.js` ở gốc repo
+  (mạng trước cho trang / js / json, ảnh trả bản lưu rồi tải mới; Apps Script / tên miền khác / PDF không đụng; đổi quy tắc ⇒ tăng `V`; gỡ khẩn cấp: dòng ghi đầu file). Nút **Cài app** `#v212-pwa` trong `#tb-tools`
+  (điện thoại chỉ biểu tượng) + menu tài khoản; `window.MMHApp.install()` (Chrome / Edge / Android ⇒ hộp cài, iPhone / Safari Mac ⇒ hướng dẫn). Test: `NODE_PATH=$(npm root -g) node tools/guide/t212.js [--shots]` (CDP getInstallabilityErrors).
 

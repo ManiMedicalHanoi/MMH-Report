@@ -8,6 +8,20 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-02-v21.2", version:"v21.2", date:"2026-12-02",
+    title:"Cài Report Hub như ứng dụng trên máy tính và điện thoại",
+    summary:"Bấm <b>Cài app</b> trên thanh trên cùng (hoặc menu tài khoản) để cài Report Hub. Mở từ biểu tượng <b>MMH Report</b> như một ứng dụng, tự cập nhật.",
+    items:[
+      { type:"new", icon:"↓", title:"Nút Cài app", text:"Máy tính (Chrome / Edge): bấm <b>Cài app</b> ⇒ hộp cài của trình duyệt ⇒ <b>Cài đặt</b>. App có trong Start menu / Dock. iPhone: bấm nút ⇒ hướng dẫn <b>Chia sẻ ▸ Thêm vào MH chính</b>. Android: hộp cài hiện ngay.", img:"updates/v21.2/caiapp-maytinh.jpg" },
+      { type:"imp", icon:"✓", title:"App luôn là bản mới nhất", text:"App đã cài lấy dữ liệu và giao diện mới từ mạng mỗi lần mở, không giữ bản cũ. iPhone: lần đầu mở app đăng nhập lại 1 lần.", img:"updates/v21.2/caiapp-iphone.jpg" }
+    ],
+    en:{ title:"Install Report Hub as an app on computer and phone",
+      items:[
+        { title:"Install app button", text:"Computer (Chrome / Edge): click <b>Install app</b> ⇒ the browser install box ⇒ <b>Install</b>. The app appears in the Start menu / Dock. iPhone: the button shows how to <b>Share ▸ Add to Home Screen</b>. Android: the install box opens right away." },
+        { title:"Always the latest version", text:"The installed app loads new data and screens from the network every time it opens. iPhone: sign in once the first time you open the app." }
+      ] }
+  },
+  {
     id:"2026-12-02-v21.1", version:"v21.1", date:"2026-12-02",
     title:"Nút Quá hạn trên thanh trên cùng, tạm tắt xin gia hạn",
     summary:"Bấm nút đỏ <b>Quá hạn</b> để mở bảng việc quá hạn của bạn và hoàn thành ngay. Link trong email 7:00 mở thẳng bảng này. <b>Xin gia hạn</b> tạm tắt: đổi hạn ghi thẳng như trước.",

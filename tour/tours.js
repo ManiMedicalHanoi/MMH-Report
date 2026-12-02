@@ -66,6 +66,10 @@ TOUR.add([
     { el:".v210-grip", when:function(){ return window.innerWidth>720; }, t:"Kéo đổi thứ tự", x:"Giữ biểu tượng ⋮⋮ cạnh số thứ tự rồi kéo lên / xuống để xếp sub-task theo ý bạn. Thứ tự lưu trên máy của bạn." },
     { el:".sub-row .sr-main", t:"Cập nhật kết quả", x:"Bấm vào dòng để mở hộp sửa (trạng thái, %, hạn, kết quả). Ô kết quả cạnh tên việc sửa thẳng được." }
    ] },
+ { id:"caiapp", v:1, d:"2026-12-02", g:"Bắt đầu", ic:"task", t:"Cài Report Hub như ứng dụng", x:"Nút Cài app: máy tính Chrome / Edge, Android, iPhone.",
+   steps:[
+    { el:"#v212-pwa", when:function(){ return !!q("#v212-pwa"); }, t:"Cài app", x:"Bấm <b>Cài app</b>. Chrome / Edge / Android ⇒ hộp cài của trình duyệt ⇒ <b>Cài đặt</b>. iPhone ⇒ hướng dẫn <b>Chia sẻ ▸ Thêm vào MH chính</b>. Mở app từ biểu tượng <b>MMH Report</b>." }
+   ] },
  { id:"quahan", v:1, d:"2026-12-02", g:"Công việc", ic:"task", t:"Hoàn thành nhanh việc quá hạn", x:"Nút đỏ Quá hạn trên thanh trên cùng mở bảng việc quá hạn của bạn; email 7:00 có link mở thẳng bảng này.",
    steps:[
     { el:"#v211-od", when:function(){ return !!q("#v211-od"); }, t:"Nút Quá hạn", x:"Có việc quá hạn ⇒ nút đỏ <b>Quá hạn</b> kèm số việc. Link <b>Mở danh sách việc quá hạn</b> trong email 7:00 cũng mở thẳng bảng này." },
