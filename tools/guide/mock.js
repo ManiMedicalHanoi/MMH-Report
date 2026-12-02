@@ -216,6 +216,23 @@ async function install(page, o){
         else if(a==='weekly'&&body.at=='1'){ out={ok:true,keyTasks:[{keyTask:'Báo cáo tháng',start:'2026-10-01',planned:'2026-10-31',status:'In Progress',subs:[{subTask:'Tổng hợp số liệu',start:'2026-10-05',planned:'2026-10-06',status:'Completed'},{subTask:'Họp nhóm',start:'2026-10-10',planned:'2026-10-10',status:'To Do'}]}]}; }
         return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); } }
     const dep=(u.pathname.split('/')[3]||''), srcName=/^AKfycbzK/.test(dep)?'management':/^AKfycbxW/.test(dep)?'backoffice':'marketing';   /* 3 backend phòng ban */
+    /* ⭐ v21.6 — MMH_AssetOut.gs (management): mang tài sản ra khỏi công ty. o.ao = trạng thái dùng chung các lượt gọi */
+    if(/^ao[A-Z]/.test(a||'') && u.hostname==='script.google.com'){ const who=body.actor||body.pic||''; const T=o.ao||(o.ao={log:[],rows:[
+        {id:'Mai_011026_031026',pic:'Mai',from:'2026-10-01',to:'2026-10-03',days:2,purpose:'Event support',status:'Approved',approver:'Hoa',items:[{row:30,eq:'Laptop',qty:1,status:'Approved',note:''}]},
+        {id:'Trang_081026_101026',pic:'Trang',from:'2026-10-08',to:'2026-10-10',days:2,purpose:'Event support',status:'Pending',approver:'Tuyen',items:[{row:31,eq:'Máy chiếu vật thể',qty:1,status:'Already sent proposal Email',note:'Hội thảo nội nha Hải Phòng'},{row:32,eq:'Đèn thực hành',qty:10,status:'Already sent proposal Email',note:''}]},
+        {id:'Vinh_061026_090026',pic:'Vinh',from:'2026-10-06',to:'2026-10-09',days:3,purpose:'Distributor/Dealer support',status:'Approved',approver:'Tuyen',items:[{row:29,eq:'Tay khoan nhanh',qty:2,status:'Approved',note:''}]}]});
+      T.log.push([a,body]); const HOD={Tuyen:1,Hoa:1}, grp=n=>/^(Hoa|Dam Ha|Hau|Ngoc|Mai|Dam Viet)$/.test(n)?'bo':'smk';
+      const apOf=n=>n==='Nguyen Ha'?'':HOD[n]?'Nguyen Ha':grp(n)==='bo'?'Hoa':'Tuyen'; const role=n=>n==='Nguyen Ha'?'director':HOD[n]?'hod':'pic';
+      let out={ok:true};
+      if(a==='aoMeta') out={ok:true,ver:'1.0',me:{name:who,role:role(who),approver:apOf(who),grp:grp(who)},lists:{eq:['Laptop','Máy nội nha','Máy chiếu vật thể','Đèn quang trùng hợp','Đèn thực hành','Tay khoan nhanh'],pu:['Work from home/ Remote work','Distributor/Dealer support','Event support'],strictEq:true,strictPu:true},
+        mine:T.rows.filter(g=>g.pic===who).slice().reverse(),todo:T.rows.filter(g=>g.status==='Pending'&&(apOf(g.pic)===who||(who==='Nguyen Ha'&&g.pic!==who))),out:T.rows.filter(g=>g.status==='Approved'&&g.from<='2026-10-07'&&g.to>='2026-10-07'&&(role(who)!=='pic'||g.pic===who)),file:'https://docs.google.com/spreadsheets/d/x/edit'};
+      else if(a==='aoPropose'){ const it=JSON.parse(body.items||'[]'); const d6=x=>x.slice(8,10)+x.slice(5,7)+x.slice(2,4); const id=who+'_'+d6(body.from)+'_'+d6(body.to); const dir=role(who)==='director';
+        const g={id,pic:who,from:body.from,to:body.to,days:Math.round((new Date(body.to)-new Date(body.from))/864e5),purpose:body.purpose,status:dir?'Approved':'Pending',approver:apOf(who),items:it.map((x,i)=>({row:40+T.rows.length+i,eq:x.eq,qty:x.qty,status:dir?'Approved':'Already sent proposal Email',note:i?'':body.note}))};
+        T.rows.push(g); out={ok:true,id,status:g.status,approver:dir?'Hoa':g.approver,mailed:true,group:g}; }
+      else if(a==='aoDecide'){ const D=JSON.parse(body.decisions||'[]'); D.forEach(d=>{ T.rows.forEach(g=>g.items.forEach(x=>{ if(x.row===d.row){ x.status=d.status==='Approved'?'Approved':'Rejected - '+d.comment; } })); });
+        T.rows.forEach(g=>{ const st=g.items.map(x=>x.status); if(!st.some(s=>s==='Already sent proposal Email')) g.status=st.every(s=>s==='Approved')?'Approved':st.some(s=>s==='Approved')?'Partly':'Rejected'; }); out={ok:true,done:D,mails:1}; }
+      else if(a==='aoCancel'){ T.rows.forEach(g=>{ if(g.id===body.id&&g.pic===who){ g.status='Cancelled'; g.items.forEach(x=>x.status='Cancelled'); } }); out={ok:true,id:body.id}; }
+      return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); }
     /* ⭐ v21.0 — MMH_TaskFlow.gs: xin gia hạn / duyệt nội dung / deadline bị miss (o.tkf = trạng thái dùng chung các lượt gọi) */
     if(/^tkf[A-Z]/.test(a||'') && u.hostname==='script.google.com'){ const T=o.tkf||(o.tkf={dl:[],apv:[],log:[]}); const who=body.actor||body.pic||''; let out={ok:true};
       T.log.push([a,srcName,body]);

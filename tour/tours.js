@@ -135,6 +135,14 @@ TOUR.add([
     { el:"#qs-btn", t:"Mở Tìm nhanh", x:"Bấm nút này hoặc nhấn <b>Ctrl + K</b> (máy Mac: ⌘ + K) ở bất kỳ màn hình nào." },
     { el:".qs-in", do:function(){ try{ QS.open(); }catch(_){} }, t:"Gõ để tìm", x:"Gõ vài chữ, không cần dấu: tên việc, sự kiện, bài đăng, chuyến công tác. Dùng ↑ ↓ và Enter để mở." }
    ] },
+ { id:"taisan", v:1, d:"2026-12-02", g:"Công tác", ic:"trip", t:"Mang tài sản ra khỏi công ty", x:"Đề xuất mang laptop, máy chiếu, thiết bị… ra ngoài và duyệt ngay trên Report Hub — không cần mở file.",
+   when:function(){ return !!document.getElementById("v216-ao"); },
+   steps:[
+    { el:mo("#v216-ao"), t:"Nút Tài sản", x:"Bấm để đề xuất mang tài sản ra ngoài (điện thoại: nút <b>⋯</b> ▸ Mang tài sản ra ngoài). Số đỏ = đề xuất <b>chờ bạn duyệt</b>." },
+    { el:"#ao-box #ao-from", do:function(){ try{ V216.open("new"); }catch(_){} }, wait:900, t:"Đề xuất mới", x:"Chọn ngày mang ra, ngày trả lại, mục đích và từng tài sản + số lượng (bấm <b>+ Thêm tài sản</b> để thêm dòng)." },
+    { el:"#ao-box .ao-info", t:"Người duyệt", x:"Nhân viên ⇒ Trưởng bộ phận duyệt (Tuyen / Hoa); Trưởng bộ phận ⇒ Giám đốc. Bấm <b>Gửi đề xuất</b> ⇒ ghi vào file theo dõi tài sản và gửi email xin duyệt như trước." },
+    { el:"#ao-box .ao-tabs", t:"Theo dõi & duyệt", x:"<b>Đề xuất của tôi</b>: trạng thái từng đề xuất, huỷ khi còn chờ. <b>Chờ tôi duyệt</b> (người duyệt): Duyệt / Từ chối từng tài sản (từ chối cần lý do) ⇒ email kết quả gửi người đề xuất. <b>Đang ở ngoài</b>: tài sản đang được mang ra hôm nay." }
+   ] },
  { id:"nhactoi", v:1, d:"2026-11-02", g:"Giao việc", ic:"mail", t:"Nhắc tôi — thông báo từ app Sự kiện MKT", x:"Được @nhắc tên, được giao việc hay có việc chờ duyệt ở app Sự kiện MKT ⇒ báo ngay trên Report Hub.",
    when:function(){ return !!document.getElementById("rhn-btn"); },
    steps:[
