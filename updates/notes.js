@@ -8,6 +8,20 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-02-v21.6", version:"v21.6", date:"2026-12-02",
+    title:"Đề xuất mang tài sản ra khỏi công ty ngay trên Report Hub",
+    summary:"Đề xuất mang laptop, máy chiếu, đèn, tay khoan… ra ngoài và duyệt ngay trên Report Hub — không cần mở file theo dõi tài sản. Luồng duyệt và email giữ như cũ.",
+    items:[
+      { type:"new", icon:"💼", title:"Gửi đề xuất", text:"Thanh trên cùng ▸ <b>Tài sản</b> (điện thoại: <b>⋯</b> ▸ Mang tài sản ra ngoài) ⇒ chọn ngày mang ra, ngày trả, mục đích, tài sản + số lượng ⇒ <b>Gửi đề xuất</b>. Hệ thống ghi vào file và gửi email xin duyệt: nhân viên ⇒ Trưởng bộ phận (Tuyen / Hoa), Trưởng bộ phận ⇒ Giám đốc.", img:"updates/v21.6/de-xuat.jpg" },
+      { type:"new", icon:"✓", title:"Duyệt ngay trên Hub", text:"Người duyệt thấy số đỏ trên nút <b>Tài sản</b> ⇒ tab <b>Chờ tôi duyệt</b> ⇒ Duyệt / Từ chối từng tài sản (từ chối cần lý do) ⇒ <b>Xác nhận & gửi email</b>. Người đề xuất nhận email kết quả như trước; bấm link trong email xin duyệt là mở đúng chỗ này.", img:"updates/v21.6/duyet.jpg" },
+      { type:"imp", icon:"≡", title:"Theo dõi đề xuất của tôi", text:"Tab <b>Đề xuất của tôi</b>: trạng thái từng tài sản (chờ duyệt / đã duyệt / không duyệt + lý do), huỷ được khi còn chờ duyệt. <b>Đang ở ngoài</b>: tài sản đang được mang ra hôm nay. Mai và Minh Trang đã có trong danh sách người dùng.", img:"updates/v21.6/cua-toi.jpg" }
+    ],
+    en:{ title:"Propose taking assets out of the office right on Report Hub",
+      items:[ { title:"Send a proposal", text:"Top bar ▸ <b>Assets</b> (phone: <b>⋯</b> ▸ Take assets out) ⇒ pick the out date, return date, purpose, assets and quantities ⇒ <b>Send proposal</b>. The system writes to the tracking sheet and emails the approver: staff ⇒ Head of department (Tuyen / Hoa), Head of department ⇒ Director." },
+              { title:"Approve on the Hub", text:"Approvers see a red number on <b>Assets</b> ⇒ <b>To approve</b> tab ⇒ Approve / Reject each asset (a reason is required to reject) ⇒ <b>Confirm & send email</b>. The requester gets the result email as before; the link in the request email opens this screen." },
+              { title:"Track my proposals", text:"<b>My proposals</b> shows each asset's status and lets you cancel while pending. <b>Currently out</b> lists assets taken out today. Mai and Minh Trang are now included." } ] }
+  },
+  {
     id:"2026-12-02-v21.5", version:"v21.5", date:"2026-12-02",
     title:"Giao diện điện thoại gọn hơn, có nút Cài app",
     summary:"Trên điện thoại: thanh trên cùng chỉ còn nút chính, các chức năng phụ vào nút <b>⋯</b>; bộ lọc và tuỳ chọn được thu gọn để nhìn rõ công việc; nút <b>Cài app</b> luôn hiện.",

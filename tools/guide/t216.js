@@ -1,0 +1,86 @@
+/* Kiểm thử v21.6 — Mang tài sản ra khỏi công ty: đề xuất (Mai ⇒ Hoa), duyệt (Tuyen duyệt / từ chối có lý do), huỷ, điện thoại ⋯.
+   Chạy: NODE_PATH=$(npm root -g) node tools/guide/t216.js [--shots]  (ảnh ⇒ updates/v21.6/) */
+const {chromium}=require('playwright'), path=require('path'), fs=require('fs'), M=require('./mock.js');
+const http=require('http'), root=path.resolve(__dirname,'../..'), SHOTS=process.argv.includes('--shots');
+const TYPES={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json'};
+const PORT=8816;
+const srv=http.createServer((q,r)=>{ const f=path.join(root,decodeURIComponent(q.url.split('?')[0])); fs.readFile(f,(e,d)=>{ if(e){ r.writeHead(404); r.end(); } else { r.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'}); r.end(d); } }); }).listen(PORT);
+let ok=true; const fail=m=>{ ok=false; console.log('  FAIL:',m); }, pass=m=>console.log('  ok —',m);
+const O={noChecks:true};
+async function open(b,pic,loc,mobile,hash){
+  const ctx=await b.newContext(mobile?{viewport:{width:390,height:844},deviceScaleFactor:SHOTS?2:1,isMobile:true,hasTouch:true,locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'}:{viewport:{width:1440,height:900},deviceScaleFactor:SHOTS?2:1,locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'});
+  const p=await ctx.newPage(); p._errs=[]; p.on('pageerror',e=>p._errs.push(e.message));
+  await p.addInitScript(([pic,loc])=>{ try{ if(sessionStorage.getItem('__i')) return; }catch(_){ return; } sessionStorage.setItem('__i','1'); localStorage.setItem('mmh_pic',pic); localStorage.setItem('mmh_src','marketing'); localStorage.setItem('mmh_upd_seen_all','1');
+    localStorage.setItem('mmh_tk',JSON.stringify({tk:'mocktk.'+loc,exp:Date.now()+90*864e5,user:{email:loc+'@manimedicalhanoi.com',local:loc,pic:pic,level:'pic',admin:false}})); },[pic,loc]);
+  await p.clock.setFixedTime(new Date('2026-10-07T09:00:00+07:00'));
+  await M.install(p,O);
+  await p.goto('http://127.0.0.1:'+PORT+'/index.html'+(hash||''));
+  await p.evaluate(()=>{ if(window.UPD) UPD.active=function(){ return []; }; if(window.ASG) ASG.unseen=function(){ return []; }; });
+  await p.waitForFunction(pic=>window.S&&S.user&&S.user.pic===pic&&document.getElementById('app').style.display==='block',pic,{timeout:20000});
+  await p.waitForTimeout(3500);
+  await p.evaluate(()=>{ ['kpn','dl'].forEach(id=>{ const e=document.getElementById(id); if(e) e.remove(); }); });
+  return p;
+}
+const shot=async(p,f,sel)=>{ if(!SHOTS) return; fs.mkdirSync(path.join(root,'updates/v21.6'),{recursive:true}); const el=sel?await p.$(sel):null; await (el||p).screenshot({path:path.join(root,'updates/v21.6',f),type:'jpeg',quality:82}); console.log('  ảnh',f); };
+(async()=>{
+  const b=await chromium.launch();
+  console.log('Mai đề xuất mang Laptop + Đèn thực hành');
+  let p=await open(b,'Mai','mmh.account');
+  let r=await p.evaluate(()=>({btn:!!document.getElementById('v216-ao')}));
+  r.btn?pass('có nút Tài sản trên thanh trên cùng'):fail('không có nút');
+  await p.click('#v216-ao'); await p.waitForSelector('#ao-box #ao-from');
+  r=await p.evaluate(()=>document.querySelector('#ao-box .ao-info').textContent);
+  /Hoa/.test(r)?pass('người duyệt = Hoa'):fail('người duyệt '+r);
+  await p.fill('#ao-from','2026-10-09'); await p.dispatchEvent('#ao-from','change');
+  await p.fill('#ao-to','2026-10-12'); await p.dispatchEvent('#ao-to','change');
+  await p.selectOption('#ao-pu','Event support');
+  await p.selectOption('#ao-items .ao-it:nth-child(1) select','Laptop');
+  await p.click('#ao-box .ao-add');
+  await p.selectOption('#ao-items .ao-it:nth-child(2) select','Đèn thực hành');
+  await p.fill('#ao-items .ao-it:nth-child(2) input','5');
+  await p.fill('#ao-note','Hội thảo composite Hải Phòng');
+  await shot(p,'de-xuat.jpg','#ao-box');
+  await p.click('#ao-send'); await p.waitForTimeout(1500);
+  r=await p.evaluate(()=>({tab:document.querySelector('#ao-box .ao-tabs .on').textContent, card:(document.querySelector('#ao-box .ao-card')||{}).textContent||''}));
+  /Đề xuất của tôi/.test(r.tab)&&/Mai_091026_121026/.test(r.card)&&/Đang chờ duyệt/.test(r.card)?pass('đề xuất hiện ở Đề xuất của tôi, chờ duyệt'):fail(JSON.stringify(r));
+  const sent=O.ao.log.find(x=>x[0]==='aoPropose'); sent&&JSON.parse(sent[1].items).length===2&&JSON.parse(sent[1].items)[1].qty===5?pass('gửi đúng 2 tài sản, SL 5'):fail('payload '+JSON.stringify(sent));
+  await shot(p,'cua-toi.jpg','#ao-box');
+  await p.click('#ao-box .ao-card .ao-act button'); r=await p.evaluate(()=>document.querySelector('#ao-box .ao-card .ask')?.textContent||'');
+  /Huỷ đề xuất này/.test(r)?pass('huỷ hỏi lại ngay trong thẻ'):fail('không hỏi lại');
+  p._errs.length?fail('lỗi JS '+p._errs.join(' | ')):pass('không lỗi JS');
+  await p.context().close();
+
+  console.log('Tuyen duyệt đề xuất của Trang (từ chối 1 tài sản)');
+  p=await open(b,'Tuyen','tt.tuyen');
+  r=await p.evaluate(()=>document.querySelector('#v216-ao .n').textContent);
+  r==='1'?pass('nút Tài sản báo 1 đề xuất chờ duyệt'):fail('số '+r);
+  await p.click('#v216-ao'); await p.waitForSelector('#ao-box .ao-card');
+  r=await p.evaluate(()=>document.querySelector('#ao-box .ao-tabs .on').textContent);
+  /Chờ tôi duyệt/.test(r)?pass('mở thẳng tab Chờ tôi duyệt'):fail(r);
+  await p.click('#ao-box .ao-row:nth-child(2) .ao-seg .no');
+  await p.click('#ao-box .ao-act .pri'); r=await p.evaluate(()=>document.querySelector('#ao-box .ao-act .ask').textContent);
+  /lý do/.test(r)?pass('từ chối bắt buộc lý do'):fail('không chặn lý do');
+  await p.fill('#ao-box input.r','Kho chỉ còn 4 đèn, đã cho NPP mượn');
+  await shot(p,'duyet.jpg','#ao-box');
+  await p.click('#ao-box .ao-act .pri'); await p.waitForTimeout(1500);
+  const dec=O.ao.log.find(x=>x[0]==='aoDecide'); const D=dec?JSON.parse(dec[1].decisions):[];
+  D.length===2&&D[0].status==='Approved'&&D[1].status==='Rejected'&&/Kho/.test(D[1].comment)?pass('gửi quyết định từng tài sản'):fail(JSON.stringify(D));
+  r=await p.evaluate(()=>document.querySelector('#v216-ao .n').className);
+  /z/.test(r)?pass('hết số chờ duyệt'):fail('số còn '+r);
+  p._errs.length?fail('lỗi JS '+p._errs.join(' | ')):pass('không lỗi JS');
+  await p.context().close();
+
+  console.log('Điện thoại: ⋯ ▸ Mang tài sản ra ngoài; link #taisan');
+  p=await open(b,'Hoa','vtt.hoa',true,'#taisan');
+  r=await p.evaluate(()=>!!document.getElementById('ao-box'));
+  r?pass('link #taisan mở bảng'):fail('không mở bảng');
+  await p.evaluate(()=>closeModal());
+  await p.click('#v215-more'); r=await p.evaluate(()=>[...document.querySelectorAll('#v215-sheet .v215-it')].map(x=>x.textContent).join('|'));
+  /Mang tài sản ra ngoài/.test(r)?pass('có mục trong ⋯'):fail(r);
+  await shot(p,'dien-thoai.jpg');
+  r=await p.evaluate(()=>{ const b=document.getElementById('v216-ao'); return b?getComputedStyle(b).display:'none'; });
+  r==='none'?pass('ẩn nút trên thanh trên cùng điện thoại'):fail('display '+r);
+  p._errs.length?fail('lỗi JS '+p._errs.join(' | ')):pass('không lỗi JS');
+  await b.close(); srv.close();
+  console.log(ok?'\nTẤT CẢ ĐẠT':'\nCÓ LỖI'); process.exit(ok?0:1);
+})().catch(e=>{ console.error(e); process.exit(1); });
