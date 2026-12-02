@@ -8,6 +8,16 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-02-v21.3", version:"v21.3", date:"2026-12-02",
+    title:"Email duyệt và giao việc mở thẳng đúng công việc",
+    summary:"Email xin duyệt nội dung, xin gia hạn, việc được giao có link <b>Mở công việc</b>: bấm là Report Hub mở đúng phòng ban và cuộn tới công việc đó.",
+    items:[
+      { type:"imp", icon:"@", title:"Link Mở công việc trong email", text:"Bấm <b>Mở công việc</b> trong email ⇒ Report Hub mở tab Cập nhật công việc, đổi phòng ban nếu cần và tô sáng đúng công việc (kể cả việc của người khác). Bộ lọc bạn đã chọn không bị đổi." }
+    ],
+    en:{ title:"Approval and assignment emails open the exact task",
+      items:[ { title:"Open task link in emails", text:"Click <b>Open task</b> in an email ⇒ Report Hub opens Task updates, switches department if needed and highlights that task (including other people's tasks). Your saved filters stay unchanged." } ] }
+  },
+  {
     id:"2026-12-02-v21.2", version:"v21.2", date:"2026-12-02",
     title:"Cài Report Hub như ứng dụng trên máy tính và điện thoại",
     summary:"Bấm <b>Cài app</b> trên thanh trên cùng (hoặc menu tài khoản) để cài Report Hub. Mở từ biểu tượng <b>MMH Report</b> như một ứng dụng, tự cập nhật.",
