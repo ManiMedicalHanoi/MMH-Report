@@ -157,7 +157,7 @@ const ADMU=()=>_ADMU||(_ADMU=ROSTER.map((r,i)=>{ const local=ROSTER_NAMES[r.pic]
 Object.keys(ROSTER_NAMES).forEach(k=>{ AUTH_USERS[ROSTER_NAMES[k]]=k; });
 async function install(page, o){
   o=o||{};
-  const KK=JSON.parse(JSON.stringify(KEY)); let seq=50;   /* dữ liệu task có trạng thái: thêm / xoá / sửa được ghi nhớ như backend thật */
+  const KK=JSON.parse(JSON.stringify(o.mkt||KEY)); let seq=50;   /* dữ liệu task có trạng thái: thêm / xoá / sửa được ghi nhớ như backend thật */
   const lag=o.lag||0; let staleCopy=null, staleUntil=0;
   const snap=()=>{ if(o.staleMs){ if(!staleCopy||Date.now()>staleUntil) staleCopy=JSON.parse(JSON.stringify(KK)); staleUntil=Date.now()+o.staleMs; } };   /* giả lập backend còn đệm dữ liệu cũ */
   let LOCKP=Promise.resolve();   /* như LockService: lệnh ghi xử lý lần lượt */

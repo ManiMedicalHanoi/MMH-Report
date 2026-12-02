@@ -258,3 +258,9 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
   `V216.open(tab)` = hộp `#ao-box` 4 tab: Đề xuất mới (ngày mang ra / trả, mục đích, tài sản + SL theo danh sách của file) · Chờ tôi duyệt (Duyệt / Từ chối từng tài sản, từ chối cần lý do) · Đề xuất của tôi (huỷ khi còn chờ, hỏi lại trong thẻ) · Đang ở ngoài.
   Backend **management ▸ `MMH_AssetOut.gs`** (mmh-backend): `aoMeta` / `aoPropose` / `aoDecide` / `aoCancel` qua `jsonpTo(GAS_URLS.management)` (tk tự gắn) ⇒ ghi file "MMH Hanoi office equipment-assets Approval" + email như menu trong file
   (PIC ⇒ HOD Tuyen / Hoa ⇒ Giám đốc). Mock `ao*` trong `tools/guide/mock.js` (`o.ao`); test + ảnh `NODE_PATH=$(npm root -g) node tools/guide/t216.js [--shots]`; tour `taisan`.
+- **v21.7 (02/12/2026, khối `v217-css` + `v217-js`) — Cập nhật công việc "việc của tôi" đúng nghĩa (người dùng rà soát UX)**: lỗi — `renderDetailList` xét lọc Nhân sự và lọc thời gian RIÊNG cho từng Key task
+  ⇒ có sub của mình ở tuần khác + sub người khác trong tuần là Key task người khác hiện ra (thẻ trống). Nay `window.renderDetailList` bọc: chế độ "Việc của tôi" (`detail`, có lọc Nhân sự, `V189.on` tắt) ⇒ `V217.classify`:
+  Key task mình phụ trách / vừa thêm = như cũ; Key task người khác chỉ khi có sub của mình trong khoảng + trạng thái đang lọc ⇒ dải tiêu đề gọn `.v217-ctx` (ẩn kết quả, tiến độ, nút sửa / xoá của key);
+  `keyRelated` (việc mình tạo / giao, v21.4) ⇒ nhóm thu gọn "Việc tôi đã tạo / giao" `.v217-grp` cuối danh sách (việc vừa thêm vẫn ở danh sách chính, đủ sub). Điện thoại: thanh nổi `#v217-bar`
+  (Phạm vi `scopeSheet` · ‹ khoảng › `timeSheet` · Tìm `body.v217-q` · Lọc = `body.v215-fo`), ẩn `.detail-timerow` / `#v215-flt`, tự ẩn khi cuộn xuống (`body.v217-hid`). `NT.open` chờ `#kpn` đóng; `#rhn-toast` trên điện thoại nằm trên nút ＋.
+  Test + ảnh: `NODE_PATH=$(npm root -g) node tools/guide/t217.js [--shots]` (dữ liệu `tools/guide/rv_data.js`, mock `o.mkt` thay dữ liệu Marketing).
