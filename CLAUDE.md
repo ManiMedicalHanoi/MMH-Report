@@ -246,4 +246,5 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
 - **v21.2 (02/12/2026, khối `v212-css` + `v212-js`) — cài được như ứng dụng (PWA, cùng cách CRM v34.4)**: `manifest.webmanifest` + biểu tượng `media/app/` (logo MANI + chữ REPORT) + `sw.js` ở gốc repo
   (mạng trước cho trang / js / json, ảnh trả bản lưu rồi tải mới; Apps Script / tên miền khác / PDF không đụng; đổi quy tắc ⇒ tăng `V`; gỡ khẩn cấp: dòng ghi đầu file). Nút **Cài app** `#v212-pwa` trong `#tb-tools`
   (điện thoại chỉ biểu tượng) + menu tài khoản; `window.MMHApp.install()` (Chrome / Edge / Android ⇒ hộp cài, iPhone / Safari Mac ⇒ hướng dẫn). Test: `NODE_PATH=$(npm root -g) node tools/guide/t212.js [--shots]` (CDP getInstallabilityErrors).
+- **v21.3 (02/12/2026, khối `v213-js`)**: link email `#task=<marketing|backoffice|management>:<số>` ⇒ `V213.open(src, no)`: đổi phòng ban nếu cần, Cập nhật công việc, bỏ lọc người + thời gian (KHÔNG lưu `mmh_dtm`), `gotoSub` tô sáng. Dùng trong email xin gia hạn / duyệt nội dung (mmh-backend `MMH_TaskFlow.gs` ▸ `tkfTaskUrl_`) và việc được giao (`RH_Assign.gs`). Test `tools/guide/t213.js`.
 
