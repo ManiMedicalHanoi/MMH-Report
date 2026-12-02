@@ -12,6 +12,7 @@ async function open(b,opt){
   const p=await ctx.newPage(); p._errs=[]; p.on('pageerror',e=>p._errs.push(e.message));
   await p.addInitScript(()=>{ try{ if(sessionStorage.getItem('__i')) return; }catch(_){ return; } sessionStorage.setItem('__i','1'); localStorage.setItem('mmh_pic','Giang'); localStorage.setItem('mmh_src','marketing'); localStorage.setItem('mmh_upd_seen_all','1');
     localStorage.setItem('mmh_tk',JSON.stringify({tk:'mocktk.mmh.product',exp:Date.now()+90*864e5,user:{email:'mmh.product@manimedicalhanoi.com',local:'mmh.product',pic:'Giang',level:'staff',admin:false}})); });
+  await p.clock.setFixedTime(new Date('2026-10-15T09:00:00+07:00'));   /* tránh popup hạn KPI (ngày 01–10) che nút */
   await M.install(p,{noChecks:true});
   await p.goto('http://localhost:'+PORT+'/');
   await p.evaluate(()=>{ if(window.UPD) UPD.active=function(){ return []; }; if(window.ASG) ASG.unseen=function(){ return []; }; });
@@ -43,7 +44,7 @@ async function open(b,opt){
   const b2=await (require('playwright').webkit).launch().catch(()=>null);
   const dev=devices['iPhone 13'];
   p=await open(b2||b, Object.assign({},dev,{locale:'vi-VN'}));
-  const mb=await p.evaluate(()=>{ const x=document.getElementById('v212-pwa'); return x&&x.offsetParent?Math.round(x.getBoundingClientRect().width):0; });
+  const mb=await p.evaluate(()=>{ const x=document.getElementById('v212-pwa'); if(!x||!x.offsetParent) return 0; const r=x.getBoundingClientRect(); return r.right<=innerWidth?Math.round(r.width):0; });   /* v21.5: phải NẰM TRONG màn hình */
   mb?pass('điện thoại: nút Cài app (biểu tượng, rộng '+mb+'px)'):fail('điện thoại: không thấy nút Cài app');
   await p.evaluate(()=>MMHApp.install()); await p.waitForTimeout(500);
   const g=await p.evaluate(()=>{ const x=document.getElementById('v212-guide'); return x?x.textContent:''; });
