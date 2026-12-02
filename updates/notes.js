@@ -8,6 +8,16 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-02-v21.4", version:"v21.4", date:"2026-12-02",
+    title:"Sửa lỗi Key task giao cho người khác bị ẩn sau khi thêm sub-task",
+    summary:"Key task bạn <b>tạo hoặc giao</b> cho người khác luôn hiện ở Cập nhật công việc, kèm mọi sub-task, kể cả khi bạn không phải PIC.",
+    items:[
+      { type:"fix", icon:"✓", title:"Không còn mất Key task sau khi điền sub-task", text:"Trước đây: tạo Key task giao cho người khác, thêm / điền sub-task xong thì Key task biến mất khỏi danh sách (bị lọc \"chỉ việc của tôi\"). Nay việc do bạn tạo / giao luôn hiện; việc còn mở không bị ẩn theo tuần." }
+    ],
+    en:{ title:"Fixed: key tasks assigned to others disappeared after adding a sub-task",
+      items:[ { title:"Key tasks no longer vanish", text:"Previously a key task you created for someone else disappeared after you added or filled a sub-task (filtered by \"my tasks only\"). Tasks you created or assigned now always show; open ones are not hidden by the week filter." } ] }
+  },
+  {
     id:"2026-12-02-v21.3", version:"v21.3", date:"2026-12-02",
     title:"Email duyệt và giao việc mở thẳng đúng công việc",
     summary:"Email xin duyệt nội dung, xin gia hạn, việc được giao có link <b>Mở công việc</b>: bấm là Report Hub mở đúng phòng ban và cuộn tới công việc đó.",
