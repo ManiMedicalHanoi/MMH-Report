@@ -63,18 +63,22 @@ TOUR.add([
     { el:".ref-btn", do:q10, t:"File tham chiếu", x:"Đính kèm file (báo giá, slide, ảnh…) để người khác mở ngay từ thẻ việc." },
     { el:"#q10-save", do:q10, t:"Lưu", x:"Bấm <b>Lưu</b>. Thẻ cập nhật ngay, mạng yếu thì app tự gửi lại." }
    ] },
- { id:"teamsubs", v:2, d:"2026-12-01", g:"Công việc", ic:"task", t:"Cập nhật công việc · xem cả key task", x:"Mặc định tuần này, chỉ việc của bạn; bật để xem cả key task, kéo để đổi thứ tự sub-task.",
+ { id:"teamsubs", v:3, d:"2026-12-02", g:"Công việc", ic:"task", t:"Cập nhật công việc · việc của tôi", x:"Mặc định chỉ việc của bạn trong tuần này; Key task của người khác chỉ hiện dải tiêu đề gọn; việc bạn giao nằm trong nhóm riêng.",
    steps:[
-    { el:"#v189-team", do:function(){ try{ switchTab("detail"); if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem cả key task", x:"Mặc định chỉ hiện <b>sub-task của bạn</b> trong <b>tuần này</b>. Bật để thấy mọi sub-task của những key task bạn tham gia (Management bật sẵn)." },
-    { el:".v210-grip", when:function(){ return window.innerWidth>720; }, t:"Kéo đổi thứ tự", x:"Giữ biểu tượng ⋮⋮ cạnh số thứ tự rồi kéo lên / xuống để xếp sub-task theo ý bạn. Thứ tự lưu trên máy của bạn." },
+    { el:function(){ return TOUR.find(window.innerWidth<=720?"#v217-bar .sc":"#v189-team"); }, do:function(){ try{ switchTab("detail"); if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem việc của ai",
+      x:"Mặc định chỉ hiện <b>sub-task của bạn</b> trong <b>tuần này</b>. Chọn <b>Cùng Key task với tôi</b> để thấy cả việc đồng đội trong Key task bạn tham gia; trưởng nhóm có thêm <b>Chọn nhân sự</b> và <b>Cả nhóm</b>." },
+    { el:".kt-panel.v217-ctx .kt-head", when:function(){ return !!q(".kt-panel.v217-ctx"); }, t:"Key task của người khác", x:"Chỉ hiện tên và người phụ trách để biết việc của bạn thuộc đâu. Phía dưới là <b>sub-task của bạn</b>." },
+    { el:".v217-grp", when:function(){ return !!q(".v217-grp"); }, t:"Việc tôi đã tạo / giao", x:"Key task bạn tạo hoặc giao cho người khác (còn mở) nằm gọn ở cuối danh sách. Bấm để xem." },
+    { el:".v210-grip", when:function(){ return window.innerWidth>720 && !!q(".v210-grip"); }, t:"Kéo đổi thứ tự", x:"Giữ biểu tượng ⋮⋮ cạnh số thứ tự rồi kéo lên / xuống để xếp sub-task theo ý bạn. Thứ tự lưu trên máy của bạn." },
     { el:".sub-row .sr-main", t:"Cập nhật kết quả", x:"Bấm vào dòng để mở hộp sửa (trạng thái, %, hạn, kết quả). Ô kết quả cạnh tên việc sửa thẳng được." }
    ] },
- { id:"dienthoai", v:1, d:"2026-12-02", g:"Bắt đầu", ic:"task", t:"Dùng Report Hub trên điện thoại", x:"Thanh trên cùng gọn, nút ⋯ chứa các chức năng phụ, Bộ lọc và Tuỳ chọn thu gọn để nhìn rõ công việc.",
+ { id:"dienthoai", v:2, d:"2026-12-02", g:"Bắt đầu", ic:"task", t:"Dùng Report Hub trên điện thoại", x:"Thanh trên cùng gọn, nút ⋯ chứa các chức năng phụ, Bộ lọc và Tuỳ chọn thu gọn để nhìn rõ công việc.",
    when:function(){ return !!(window.V215 && V215.mob()); },
    steps:[
     { el:"#v215-more", t:"Nút ⋯ (Thêm)", x:"Các chức năng phụ nằm ở đây: <b>Cài app lên điện thoại</b>, Chờ duyệt, Việc đã giao, Bảng tin hoạt động, Thông báo cập nhật, Hướng dẫn, Màu giao diện." },
     { el:"#v212-pwa", when:function(){ return !!q("#v212-pwa"); }, t:"Cài app", x:"Bấm biểu tượng tải xuống để cài <b>MMH Report</b> lên màn hình chính. Android ⇒ <b>Cài đặt</b>; iPhone ⇒ <b>Chia sẻ ▸ Thêm vào MH chính</b>." },
-    { el:"#v215-flt", do:function(){ try{ switchTab("detail"); }catch(_){} }, wait:700, t:"Bộ lọc", x:"Trang <b>Cập nhật công việc</b>: Loại việc, Nhân sự, Tài liệu tham chiếu, Xem cả key task, Nhắc việc ưu tiên nằm trong nút <b>Bộ lọc</b> (số = bộ lọc đang bật). Bấm lại để thu gọn." },
+    { el:"#v217-bar", when:function(){ return window.innerWidth<=720; }, do:function(){ try{ switchTab("detail"); }catch(_){} }, wait:700, t:"Thanh lọc nổi", x:"Trang <b>Cập nhật công việc</b>: 1 thanh nổi gồm <b>Của tôi</b> (xem việc của ai) · <b>‹ tuần ›</b> (bấm giữa để chọn Hôm nay / Tuần / Tháng / Mọi thời gian) · <b>Tìm</b> · <b>Lọc</b>. Cuộn xuống thanh tự ẩn, cuộn lên hiện lại." },
+    { el:"#v217-bar [data-a=flt]", when:function(){ return window.innerWidth<=720; }, t:"Lọc", x:"Loại việc, Nhân sự, Trạng thái, Tài liệu tham chiếu, Nhắc việc ưu tiên nằm trong nút <b>Lọc</b> (số = bộ lọc đang bật). Bấm lại để thu gọn." },
     { el:"#v215-ctl", do:function(){ try{ switchTab("calendar"); }catch(_){} }, wait:700, t:"Tuỳ chọn của Lịch", x:"Trang <b>Lịch</b>: Đề xuất công tác, Gửi email, Toàn màn hình, tiến độ và bộ lọc nằm trong nút <b>Tuỳ chọn</b>." }
    ] },
  { id:"caiapp", v:1, d:"2026-12-02", g:"Bắt đầu", ic:"task", t:"Cài Report Hub như ứng dụng", x:"Nút Cài app: máy tính Chrome / Edge, Android, iPhone.",

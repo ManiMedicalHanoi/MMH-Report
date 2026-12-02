@@ -8,6 +8,24 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-02-v21.7", version:"v21.7", date:"2026-12-02",
+    title:"Cập nhật công việc: chỉ việc của tôi, thanh lọc nổi gọn trên điện thoại",
+    summary:"Trang <b>Cập nhật công việc</b> mặc định chỉ hiện việc của bạn. Key task của người khác chỉ hiện dải tiêu đề gọn. Trên điện thoại, mọi bộ lọc gom vào 1 thanh nổi để nhường chỗ cho nội dung công việc.",
+    items:[
+      { type:"fix", icon:"✓", title:"Không còn thấy Key task của người khác", text:"Trước đây chỉ cần có 1 sub-task của bạn (kể cả ở tuần khác) là cả Key task của người khác hiện ra, có khi là thẻ trống. Nay Key task của người khác chỉ hiện khi <b>có sub-task của bạn trong khoảng đang xem</b>, và chỉ là dải tiêu đề gọn (tên · người phụ trách), không có ô kết quả, nút sửa / xoá của Key task.", img:"updates/v21.7/viecuatoi.jpg" },
+      { type:"new", icon:"◉", title:"Chọn xem việc của ai", text:"Bấm <b>Của tôi</b> ⇒ <b>Việc của tôi</b> (mặc định) · <b>Cùng Key task với tôi</b> (thêm việc đồng đội, chỉ xem). Trưởng nhóm có thêm <b>Chọn nhân sự</b> và <b>Cả nhóm</b>.", img:"updates/v21.7/phamvi.jpg" },
+      { type:"imp", icon:"▽", title:"Điện thoại: 1 thanh lọc nổi", text:"Thanh nổi trong suốt: <b>Của tôi</b> · <b>‹ tuần ›</b> (bấm giữa để chọn Hôm nay / Tuần / Tháng / Mọi thời gian) · <b>Tìm</b> · <b>Lọc</b>. Cuộn xuống thanh tự ẩn, cuộn lên hiện lại. Danh sách công việc bắt đầu cao hơn khoảng 1/10 màn hình." },
+      { type:"imp", icon:"≡", title:"Việc tôi đã tạo / giao", text:"Key task bạn tạo hoặc giao cho người khác (còn mở) nằm trong nhóm thu gọn ở cuối danh sách. Bấm để xem. Việc vừa thêm vẫn hiện ngay đầu danh sách như trước.", img:"updates/v21.7/dagiao.jpg" },
+      { type:"fix", icon:"!", title:"Hộp nhắc không chồng nhau", text:"Đầu tháng, <b>Thư nhắc việc</b> chờ hộp nhắc <b>Báo cáo KPI</b> đóng rồi mới hiện. Thông báo nhỏ \"Bạn có n thông báo mới\" không còn đè thanh dưới trên điện thoại." }
+    ],
+    en:{ title:"Task updates: my tasks only, a compact floating filter bar on phones",
+      items:[ { title:"Other people's key tasks no longer clutter the list", text:"A key task owned by someone else now appears only when <b>one of your sub-tasks falls in the period you are viewing</b>, and only as a compact title strip (name · owner) without its result box or edit / delete buttons." },
+              { title:"Choose whose tasks to show", text:"Tap <b>Mine</b> ⇒ <b>My tasks</b> (default) · <b>Key tasks I take part in</b> (teammates' tasks, view only). Team leaders also get <b>Pick people</b> and <b>Whole team</b>." },
+              { title:"Phone: one floating filter bar", text:"A translucent bar: <b>Mine</b> · <b>‹ week ›</b> (tap the middle for Today / Week / Month / All time) · <b>Search</b> · <b>Filter</b>. It hides while you scroll down and comes back when you scroll up." },
+              { title:"Tasks I created / assigned", text:"Open key tasks you created or assigned to others sit in a collapsed group at the end of the list. Tasks you have just added still show at the top." },
+              { title:"Reminders no longer overlap", text:"The task reminder letter now waits for the KPI report reminder to close. The small \"new notifications\" toast no longer covers the phone's bottom bar." } ] }
+  },
+  {
     id:"2026-12-02-v21.6", version:"v21.6", date:"2026-12-02",
     title:"Đề xuất mang tài sản ra khỏi công ty ngay trên Report Hub",
     summary:"Đề xuất mang laptop, máy chiếu, đèn, tay khoan… ra ngoài và duyệt ngay trên Report Hub — không cần mở file theo dõi tài sản. Luồng duyệt và email giữ như cũ.",
