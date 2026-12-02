@@ -240,3 +240,7 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
   ⑤ Tổng quan: bỏ thống kê Sales (`salesChartsHTML` = ""), `.v210-ovl` danh sách Quá hạn / Đang thực hiện, `.v210-miss` deadline bị miss theo PIC (`tkfMiss`). ⑥ KPI: bỏ thẻ "Từng người", `teamCmp(per)` bảng `.kp-cmp` (tháng ⇒ quý lũy kế + FY; quý ⇒ từng tháng; FY ⇒ Q1–Q4).
   ⑦ Lịch: ô chọn người `.v210-pp` (tìm nhân sự, có việc xếp trước). Email quá hạn 7:00 + tổng hợp tuần HOD: Training Hub `tkKick` — **mặc định TẮT** (`TKK_ON`), xem CLAUDE.md mmh-backend.
   Test + ảnh: `NODE_PATH=$(npm root -g) node tools/guide/t210.js [--shots]` (mock `tkf*`, `o.mgmt`).
+- **v21.1 (02/12/2026, khối `v211-css` + `v211-js`)**: nút đỏ **Quá hạn n** `#v211-od` trong `#tb-tools` (việc quá hạn của tôi: phòng ban đang xem + `S.crossTasks` phòng khác) ⇒ `V211.open(src)` = bảng Việc quá hạn có sẵn (`c10OverdueOpen`), phòng ban khác có nút chuyển đầu bảng.
+  Link email 7:00 `#quahan=<marketing|backoffice|management>` mở thẳng bảng (đổi phòng ban nếu cần). **Xin gia hạn tạm tắt**: `DLX.check` / nút / hộp chỉ chạy khi `tkfBoard` trả `dueOn` (`html.dlx-on`; bật lại = Script Property `TKF_DUE_ON` = 1 ở 3 backend).
+  Ảnh nhúng email `docs/mail/quahan.jpg` (+ `updates/v21.1/quahan.jpg`) dựng bằng `NODE_PATH=$(npm root -g) node tools/guide/t211.js --shots` — đổi giao diện bảng Việc quá hạn ⇒ chụp lại.
+

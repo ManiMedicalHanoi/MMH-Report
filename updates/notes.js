@@ -8,6 +8,22 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-02-v21.1", version:"v21.1", date:"2026-12-02",
+    title:"Nút Quá hạn trên thanh trên cùng, tạm tắt xin gia hạn",
+    summary:"Bấm nút đỏ <b>Quá hạn</b> để mở bảng việc quá hạn của bạn và hoàn thành ngay. Link trong email 7:00 mở thẳng bảng này. <b>Xin gia hạn</b> tạm tắt: đổi hạn ghi thẳng như trước.",
+    items:[
+      { type:"new", icon:"!", title:"Nút Quá hạn trên thanh trên cùng", text:"Có việc quá hạn ⇒ nút đỏ <b>Quá hạn</b> kèm số việc. Bấm ⇒ bảng <b>Việc quá hạn</b>: <b>✓ Hoàn thành</b> (bấm 2 lần), <b>📅 Gia hạn</b>, <b>✏️</b> sửa chi tiết. Việc ở phòng ban khác có nút chuyển ngay trong bảng.", img:"updates/v21.1/quahan.jpg" },
+      { type:"imp", icon:"@", title:"Email quá hạn 7:00 mở thẳng bảng Việc quá hạn", text:"Email cảnh báo mỗi sáng có link <b>Mở danh sách việc quá hạn</b> và ảnh hướng dẫn. Bấm link ⇒ Report Hub mở đúng phòng ban và hiện bảng để cập nhật." },
+      { type:"imp", icon:"⏸", title:"Tạm tắt Xin gia hạn deadline", text:"Đổi hạn muộn hơn không cần chờ duyệt nữa: sửa hạn là lưu ngay như trước. Xin duyệt nội dung (Thiết kế / Content) vẫn giữ." }
+    ],
+    en:{ title:"Overdue button on the top bar, deadline extension approval paused",
+      items:[
+        { title:"Overdue button on the top bar", text:"When you have overdue tasks, a red <b>Overdue</b> button shows the count. Click it to open the <b>Overdue tasks</b> list: <b>✓ Complete</b> (click twice), <b>📅 Extend</b>, <b>✏️</b> edit details. Tasks in other departments have a switch button in the list." },
+        { title:"7:00 overdue email opens the list directly", text:"The morning email has an <b>Open overdue list</b> link and a how-to picture. Click it ⇒ Report Hub opens the right department with the list ready to update." },
+        { title:"Deadline extension approval paused", text:"Moving a deadline later no longer waits for approval: change the date and it saves right away. Content review (Design / Content) stays." }
+      ] }
+  },
+  {
     id:"2026-12-01-v21.0", version:"v21.0", date:"2026-12-01",
     title:"Cập nhật công việc gọn hơn, xin gia hạn có duyệt, duyệt nội dung qua email",
     summary:"Cập nhật công việc mặc định <b>tuần này</b> và chỉ việc của bạn. Dời hạn muộn hơn cần người duyệt. Task Thiết kế / Content gửi Giang duyệt. Tổng quan, KPI, Lịch làm việc gọn hơn. Sửa lỗi sub-task mới tự hiện <b>Completed</b>.",

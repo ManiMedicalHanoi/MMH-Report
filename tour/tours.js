@@ -66,9 +66,16 @@ TOUR.add([
     { el:".v210-grip", when:function(){ return window.innerWidth>720; }, t:"Kéo đổi thứ tự", x:"Giữ biểu tượng ⋮⋮ cạnh số thứ tự rồi kéo lên / xuống để xếp sub-task theo ý bạn. Thứ tự lưu trên máy của bạn." },
     { el:".sub-row .sr-main", t:"Cập nhật kết quả", x:"Bấm vào dòng để mở hộp sửa (trạng thái, %, hạn, kết quả). Ô kết quả cạnh tên việc sửa thẳng được." }
    ] },
- { id:"duyetviec", v:1, d:"2026-12-01", g:"Công việc", ic:"mail", t:"Xin gia hạn deadline & xin duyệt nội dung", x:"Dời hạn muộn hơn cần người duyệt; task Thiết kế / Content gửi Giang duyệt qua email.",
+ { id:"quahan", v:1, d:"2026-12-02", g:"Công việc", ic:"task", t:"Hoàn thành nhanh việc quá hạn", x:"Nút đỏ Quá hạn trên thanh trên cùng mở bảng việc quá hạn của bạn; email 7:00 có link mở thẳng bảng này.",
    steps:[
-    { el:function(){ return q(".sub-row .sr-main"); }, do:function(){ try{ switchTab("detail"); }catch(_){} }, wait:700, t:"Xin gia hạn", x:"Đổi hạn <b>muộn hơn</b> ⇒ app mở hộp <b>Xin gia hạn deadline</b>: chọn hạn mới, ghi lý do ⇒ <b>Gửi yêu cầu</b>. Người duyệt: Trưởng bộ phận; việc do Giám đốc giao hoặc của Trưởng bộ phận ⇒ Giám đốc. Hạn chỉ đổi sau khi được duyệt." },
+    { el:"#v211-od", when:function(){ return !!q("#v211-od"); }, t:"Nút Quá hạn", x:"Có việc quá hạn ⇒ nút đỏ <b>Quá hạn</b> kèm số việc. Link <b>Mở danh sách việc quá hạn</b> trong email 7:00 cũng mở thẳng bảng này." },
+    { el:"#od-modal", do:function(){ try{ V211.open(); }catch(_){} }, wait:900, t:"Bảng Việc quá hạn", x:"Mọi việc quá hạn của bạn ở phòng ban đang xem, quá hạn lâu nhất lên đầu. Việc ở phòng ban khác: bấm nút tên phòng ban đầu bảng." },
+    { el:"#od-modal .od-done", when:function(){ return !!q("#od-modal .od-done"); }, t:"Hoàn thành", x:"Bấm <b>✓ Hoàn thành</b> 2 lần để xác nhận. Lỡ tay ⇒ <b>Hoàn tác</b>." },
+    { el:"#od-modal .od-ext", when:function(){ return !!q("#od-modal .od-ext"); }, t:"Gia hạn · sửa chi tiết", x:"<b>📅 Gia hạn</b>: chọn hạn mới. <b>✏️</b>: mở hộp sửa để ghi kết quả, %." }
+   ] },
+ { id:"duyetviec", v:2, d:"2026-12-02", g:"Công việc", ic:"mail", t:"Xin duyệt nội dung", x:"Task Thiết kế / Content gửi Giang duyệt qua email. (Xin gia hạn deadline đang tạm tắt.)",
+   steps:[
+    { el:function(){ return q(".sub-row .sr-main"); }, when:function(){ return !!(window.V211 && V211.dlxOn()); }, do:function(){ try{ switchTab("detail"); }catch(_){} }, wait:700, t:"Xin gia hạn", x:"Đổi hạn <b>muộn hơn</b> ⇒ app mở hộp <b>Xin gia hạn deadline</b>: chọn hạn mới, ghi lý do ⇒ <b>Gửi yêu cầu</b>. Người duyệt: Trưởng bộ phận; việc do Giám đốc giao hoặc của Trưởng bộ phận ⇒ Giám đốc. Hạn chỉ đổi sau khi được duyệt." },
     { el:"#v210-btn", when:function(){ return !!q("#v210-btn"); }, t:"Chờ duyệt", x:"Nút <b>Chờ duyệt</b> trên thanh trên cùng: <b>Cần tôi duyệt</b> (Duyệt / Từ chối, ghi nhận xét) và <b>Yêu cầu của tôi</b> (xem trạng thái, huỷ yêu cầu). Email cũng có link mở thẳng yêu cầu." },
     { el:function(){ return q(".sub-row .sr-main"); }, do:function(){ try{ if(window.V210 && V210.closePanel) V210.closePanel(); switchTab("detail"); }catch(_){} }, wait:600, t:"Xin duyệt nội dung", x:"Task <b>Thiết kế / Content</b> (Marketing): mở hộp sửa ▸ <b>Xin duyệt nội dung</b> ▸ dán link bản thiết kế / bài viết ⇒ email tới <b>Giang</b>. Giang bấm <b>Duyệt</b> hoặc <b>Yêu cầu chỉnh sửa</b> kèm nhận xét; nhận xét được ghi vào cột Kết quả." }
    ] },
