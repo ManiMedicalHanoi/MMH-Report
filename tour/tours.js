@@ -6,7 +6,10 @@
    ════════════════════════════════════════════════════════════════════════════════════════ */
 (function(){
 /* điện thoại: số phiên bản ẩn ⇒ chỉ vào nút Thông báo cập nhật (mở được cả lịch sử); chọn ngôn ngữ chỉ có trên máy tính */
-function ver(){ return TOUR.find("#ver-badge") || TOUR.find("#tt-news"); }
+function ver(){ return TOUR.find("#ver-badge") || TOUR.find("#tt-news") || TOUR.find("#v215-more"); }
+/* v21.5: điện thoại — nút phụ trên thanh trên cùng nằm trong nút ⋯ (#v215-more); nút phụ của Lịch nằm trong Tuỳ chọn */
+function mo(s){ return function(){ return TOUR.find(s) || TOUR.find("#v215-more"); }; }
+function calOpt(){ cal(); try{ if(window.V215 && V215.mob()) V215.opt(true); }catch(_){} }
 function wide(){ return window.innerWidth>720; }
 function q(s){ return document.querySelector(s); }
 function q10(){ /* mở hộp Cập nhật nhanh của 1 việc thường (không phải công tác); đã mở thì giữ nguyên */
@@ -23,7 +26,7 @@ function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth(
 function trnMine(){ try{ var p=(window.S&&S.user&&S.user.pic)||""; return (window.MC&&MC.ev||[]).filter(function(e){ return e.k==="training" && e.sid && e.n && String(e.n.trainer||"").indexOf(p)>=0; })[0]||null; }catch(_){ return null; } }
 function me(){ try{ return window.AUTH && AUTH.user && AUTH.user(); }catch(_){ return null; } }
 TOUR.add([
- { id:"start", v:3, d:"2026-10-13", g:"Bắt đầu", ic:"start", t:"Làm quen Report Hub", x:"Các khu vực chính trên màn hình và chỗ tìm mọi chức năng.",
+ { id:"start", v:4, d:"2026-12-02", g:"Bắt đầu", ic:"start", t:"Làm quen Report Hub", x:"Các khu vực chính trên màn hình và chỗ tìm mọi chức năng.",
    steps:[
     { el:ver, t:"Số phiên bản", x:"Bấm số phiên bản để xem lại mọi <b>thông báo cập nhật</b> từ trước tới nay." },
     { el:".src-tab", do:cal, t:"Chọn phòng ban", x:"Đổi giữa <b>Marketing &amp; Sales</b>, <b>Back Office</b> và <b>Management</b>. Mỗi phòng ban có danh sách việc riêng." },
@@ -66,6 +69,14 @@ TOUR.add([
     { el:".v210-grip", when:function(){ return window.innerWidth>720; }, t:"Kéo đổi thứ tự", x:"Giữ biểu tượng ⋮⋮ cạnh số thứ tự rồi kéo lên / xuống để xếp sub-task theo ý bạn. Thứ tự lưu trên máy của bạn." },
     { el:".sub-row .sr-main", t:"Cập nhật kết quả", x:"Bấm vào dòng để mở hộp sửa (trạng thái, %, hạn, kết quả). Ô kết quả cạnh tên việc sửa thẳng được." }
    ] },
+ { id:"dienthoai", v:1, d:"2026-12-02", g:"Bắt đầu", ic:"task", t:"Dùng Report Hub trên điện thoại", x:"Thanh trên cùng gọn, nút ⋯ chứa các chức năng phụ, Bộ lọc và Tuỳ chọn thu gọn để nhìn rõ công việc.",
+   when:function(){ return !!(window.V215 && V215.mob()); },
+   steps:[
+    { el:"#v215-more", t:"Nút ⋯ (Thêm)", x:"Các chức năng phụ nằm ở đây: <b>Cài app lên điện thoại</b>, Chờ duyệt, Việc đã giao, Bảng tin hoạt động, Thông báo cập nhật, Hướng dẫn, Màu giao diện." },
+    { el:"#v212-pwa", when:function(){ return !!q("#v212-pwa"); }, t:"Cài app", x:"Bấm biểu tượng tải xuống để cài <b>MMH Report</b> lên màn hình chính. Android ⇒ <b>Cài đặt</b>; iPhone ⇒ <b>Chia sẻ ▸ Thêm vào MH chính</b>." },
+    { el:"#v215-flt", do:function(){ try{ switchTab("detail"); }catch(_){} }, wait:700, t:"Bộ lọc", x:"Trang <b>Cập nhật công việc</b>: Loại việc, Nhân sự, Tài liệu tham chiếu, Xem cả key task, Nhắc việc ưu tiên nằm trong nút <b>Bộ lọc</b> (số = bộ lọc đang bật). Bấm lại để thu gọn." },
+    { el:"#v215-ctl", do:function(){ try{ switchTab("calendar"); }catch(_){} }, wait:700, t:"Tuỳ chọn của Lịch", x:"Trang <b>Lịch</b>: Đề xuất công tác, Gửi email, Toàn màn hình, tiến độ và bộ lọc nằm trong nút <b>Tuỳ chọn</b>." }
+   ] },
  { id:"caiapp", v:1, d:"2026-12-02", g:"Bắt đầu", ic:"task", t:"Cài Report Hub như ứng dụng", x:"Nút Cài app: máy tính Chrome / Edge, Android, iPhone.",
    steps:[
     { el:"#v212-pwa", when:function(){ return !!q("#v212-pwa"); }, t:"Cài app", x:"Bấm <b>Cài app</b>. Chrome / Edge / Android ⇒ hộp cài của trình duyệt ⇒ <b>Cài đặt</b>. iPhone ⇒ hướng dẫn <b>Chia sẻ ▸ Thêm vào MH chính</b>. Mở app từ biểu tượng <b>MMH Report</b>." }
@@ -77,10 +88,10 @@ TOUR.add([
     { el:"#od-modal .od-done", when:function(){ return !!q("#od-modal .od-done"); }, t:"Hoàn thành", x:"Bấm <b>✓ Hoàn thành</b> 2 lần để xác nhận. Lỡ tay ⇒ <b>Hoàn tác</b>." },
     { el:"#od-modal .od-ext", when:function(){ return !!q("#od-modal .od-ext"); }, t:"Gia hạn · sửa chi tiết", x:"<b>📅 Gia hạn</b>: chọn hạn mới. <b>✏️</b>: mở hộp sửa để ghi kết quả, %." }
    ] },
- { id:"duyetviec", v:2, d:"2026-12-02", g:"Công việc", ic:"mail", t:"Xin duyệt nội dung", x:"Task Thiết kế / Content gửi Giang duyệt qua email. (Xin gia hạn deadline đang tạm tắt.)",
+ { id:"duyetviec", v:3, d:"2026-12-02", g:"Công việc", ic:"mail", t:"Xin gia hạn · xin duyệt nội dung", x:"Từ 04/12/2026 dời hạn muộn hơn phải được duyệt; task Thiết kế / Content gửi Giang duyệt qua email.",
    steps:[
     { el:function(){ return q(".sub-row .sr-main"); }, when:function(){ return !!(window.V211 && V211.dlxOn()); }, do:function(){ try{ switchTab("detail"); }catch(_){} }, wait:700, t:"Xin gia hạn", x:"Đổi hạn <b>muộn hơn</b> ⇒ app mở hộp <b>Xin gia hạn deadline</b>: chọn hạn mới, ghi lý do ⇒ <b>Gửi yêu cầu</b>. Người duyệt: Trưởng bộ phận; việc do Giám đốc giao hoặc của Trưởng bộ phận ⇒ Giám đốc. Hạn chỉ đổi sau khi được duyệt." },
-    { el:"#v210-btn", when:function(){ return !!q("#v210-btn"); }, t:"Chờ duyệt", x:"Nút <b>Chờ duyệt</b> trên thanh trên cùng: <b>Cần tôi duyệt</b> (Duyệt / Từ chối, ghi nhận xét) và <b>Yêu cầu của tôi</b> (xem trạng thái, huỷ yêu cầu). Email cũng có link mở thẳng yêu cầu." },
+    { el:function(){ return (window.V215 && V215.mob()) ? q("#v215-more") : q("#v210-btn"); }, when:function(){ return !!((window.V215 && V215.mob()) ? q("#v215-more") : q("#v210-btn")); }, t:"Chờ duyệt", x:"Nút <b>Chờ duyệt</b> trên thanh trên cùng (điện thoại: nút <b>⋯</b> ▸ Chờ duyệt): <b>Cần tôi duyệt</b> (Duyệt / Từ chối, ghi nhận xét) và <b>Yêu cầu của tôi</b> (xem trạng thái, huỷ yêu cầu). Email cũng có link mở thẳng yêu cầu." },
     { el:function(){ return q(".sub-row .sr-main"); }, do:function(){ try{ if(window.V210 && V210.closePanel) V210.closePanel(); switchTab("detail"); }catch(_){} }, wait:600, t:"Xin duyệt nội dung", x:"Task <b>Thiết kế / Content</b> (Marketing): mở hộp sửa ▸ <b>Xin duyệt nội dung</b> ▸ dán link bản thiết kế / bài viết ⇒ email tới <b>Giang</b>. Giang bấm <b>Duyệt</b> hoặc <b>Yêu cầu chỉnh sửa</b> kèm nhận xét; nhận xét được ghi vào cột Kết quả." }
    ] },
  { id:"svmail", v:1, d:"2026-11-18", g:"Công việc", ic:"mail", t:"Gửi email khảo sát cho Marketing", x:"Task khảo sát bác sĩ có nút gửi email + mã QR cho Team Marketing, gửi xong task tự hoàn thành.",
@@ -92,13 +103,13 @@ TOUR.add([
       t:"Xem trước email", x:"Mục tiêu, số câu, nhóm câu hỏi, link khảo sát, link kết quả và nguyên văn email: To <b>Thương, Trang</b> · CC <b>Tuyên, Nguyễn Hà</b>, kèm mã QR (PNG, SVG)." },
     { el:"#svm-ft", t:"Xác nhận & gửi", x:"Bấm <b>Xác nhận hoàn thành &amp; gửi email</b> ⇒ <b>Gửi email</b>. Email đi và task trên Report Hub tự chuyển <b>Completed</b>. Chỉ người tạo khảo sát hoặc Admin / Giám đốc / Trưởng bộ phận gửi được." }
    ] },
- { id:"calendar", v:2, d:"2026-12-01", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo tuần / tháng, lọc người, xem việc quá hạn.",
+ { id:"calendar", v:3, d:"2026-12-02", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo tuần / tháng, lọc người, xem việc quá hạn.",
    steps:[
     { el:function(){ var b=q("[onclick=\"c10Face('cal')\"]"); return b&&b.parentElement; }, do:cal, t:"Hôm nay và Pending", x:"<b>Today task</b> = việc theo lịch. <b>Pending</b> = việc còn tồn, chưa xong." },
     { el:"[onclick=\"c10Nav(0)\"]", t:"Chuyển tuần", x:"Dùng ‹ › để lùi / tới, bấm <b>Hôm nay</b> để quay về tuần hiện tại." },
     { el:".c10-pbtn", t:"Xem của ai", x:"Chọn <b>Chỉ tôi</b> hoặc thêm người khác (theo quyền của bạn). Danh sách có ô <b>Tìm nhân sự</b>, người có việc trong kỳ xếp trước." },
     { el:function(){ var b=q("[onclick=\"c10View('month')\"]"); return b&&b.parentElement; }, t:"Kiểu xem", x:"Đổi giữa <b>Tháng</b>, <b>Tuần</b> và <b>Danh sách</b>." },
-    { el:".c10-odbtn", t:"Việc quá hạn", x:"Việc quá hạn không rải trên lịch mà gom ở nút đỏ này. Bấm để xem và xử lý." },
+    { el:".c10-odbtn", do:calOpt, wait:400, t:"Việc quá hạn", x:"Việc quá hạn không rải trên lịch mà gom ở nút đỏ này. Bấm để xem và xử lý." },
     { el:".c10-wadd", t:"Thêm việc vào ngày", x:"Bấm <b>＋ Thêm việc</b> dưới một ngày để tạo việc đúng ngày đó." }
    ] },
  { id:"mmhcal", v:1, d:"2026-10-11", g:"Lịch & sự kiện", ic:"cal", t:"MMH Calendar", x:"Lịch chung: công tác, đào tạo, sự kiện offline, bài đăng.",
@@ -130,15 +141,15 @@ TOUR.add([
     { el:"#rhn-btn", t:"Nút Nhắc tôi", x:"Số đỏ = thông báo chưa xem: bạn được <b>@nhắc tên</b> trong thảo luận / biên bản họp, được <b>giao việc</b>, có việc <b>chờ bạn duyệt</b> hoặc bị <b>trả lại</b> ở app Sự kiện MKT." },
     { el:"#rhn-pop", do:function(){ try{ RHN.open(); }catch(_){} }, wait:600, t:"Danh sách thông báo", x:"Mới nhất ở trên, chấm xanh = chưa xem. Bấm 1 dòng ⇒ mở đúng việc / biên bản / thảo luận ở app Sự kiện MKT (tab mới)." }
    ] },
- { id:"assign", v:1, d:"2026-10-11", g:"Giao việc", ic:"mail", t:"Việc đã giao & trao đổi", x:"Theo dõi việc mình giao, việc được giao và trả lời trong app.",
+ { id:"assign", v:2, d:"2026-12-02", g:"Giao việc", ic:"mail", t:"Việc đã giao & trao đổi", x:"Theo dõi việc mình giao, việc được giao và trả lời trong app.",
    steps:[
-    { el:"#tt-at", t:"Việc đã giao", x:"Mở danh sách việc bạn giao cho người khác và việc người khác giao cho bạn." },
+    { el:mo("#tt-at"), t:"Việc đã giao", x:"Mở danh sách việc bạn giao cho người khác và việc người khác giao cho bạn (điện thoại: nút <b>⋯</b> ▸ Việc đã giao)." },
     { el:function(){ var b=q("#at button.on"); return b&&b.parentElement; }, do:function(){ try{ AT.open(); }catch(_){} }, t:"Hai danh sách", x:"<b>Tôi đã giao</b>: xem người nhận đã xem / đã xong chưa. <b>Giao cho tôi</b>: việc người khác giao cho bạn." },
     { el:"#at h3", t:"Trao đổi", x:"Bấm nhãn trên mỗi việc để đọc và trả lời. Bên kia nhận email ngay." }
    ] },
- { id:"trip", v:1, d:"2026-10-11", g:"Công tác", ic:"trip", t:"Đề xuất công tác", x:"Điền đề xuất, hệ thống gửi email xin duyệt tới Giám đốc.",
+ { id:"trip", v:2, d:"2026-12-02", g:"Công tác", ic:"trip", t:"Đề xuất công tác", x:"Điền đề xuất, hệ thống gửi email xin duyệt tới Giám đốc.",
    steps:[
-    { el:"[onclick=\"tripProposeOpen()\"]", do:cal, t:"Nút Đề xuất công tác", x:"Ở <b>Lịch làm việc</b>, bấm <b>Đề xuất công tác</b>." },
+    { el:"[onclick=\"tripProposeOpen()\"]", do:calOpt, wait:400, t:"Nút Đề xuất công tác", x:"Ở <b>Lịch làm việc</b>, bấm <b>Đề xuất công tác</b> (điện thoại: trong nút <b>Tuỳ chọn</b>)." },
     { el:"#tp-start", do:function(){ try{ tripProposeOpen(); }catch(_){} }, wait:700, t:"Ngày đi và ngày về", x:"Số ngày công tác tự tính." },
     { el:"#ms-dest", t:"Điểm đến và người đi cùng", x:"Gõ để tìm tỉnh / thành. Chọn được nhiều điểm đến và nhiều người đi cùng." },
     { el:"#tp-purpose", t:"Mục đích và kết quả mong đợi", x:"Viết rõ đi để làm gì và mong đạt được gì." },
@@ -178,14 +189,14 @@ TOUR.add([
     { el:"[onclick=\"switchTab('meet')\"]", t:"Mục Biên bản họp", x:"Mở ở cột trái." },
     { el:"#tab-meet", do:function(){ try{ switchTab("meet"); }catch(_){} }, wait:700, t:"Soạn biên bản", x:"Ghi nội dung, người tham dự, việc cần làm. Lưu xong có thể gửi email cho người tham dự." }
    ] },
- { id:"news", v:2, d:"2026-10-11", g:"Cá nhân hoá", ic:"help", t:"Thông báo cập nhật", x:"Xem app vừa có gì mới.",
+ { id:"news", v:3, d:"2026-12-02", g:"Cá nhân hoá", ic:"help", t:"Thông báo cập nhật", x:"Xem app vừa có gì mới.",
    steps:[
-    { el:"#tt-news", t:"Thông báo cập nhật", x:"Mỗi lần app cập nhật, thông báo tự hiện trong 7 ngày. Bấm đây để xem lại bất cứ lúc nào." },
+    { el:mo("#tt-news"), t:"Thông báo cập nhật", x:"Mỗi lần app cập nhật, thông báo tự hiện trong 7 ngày. Bấm đây để xem lại bất cứ lúc nào (điện thoại: nút <b>⋯</b> ▸ Thông báo cập nhật)." },
     { el:ver, when:wide, t:"Lịch sử phiên bản", x:"Bấm số phiên bản để xem mọi bản cập nhật trước đây." }
    ] },
- { id:"theme", v:2, d:"2026-10-11", g:"Cá nhân hoá", ic:"gear", t:"Màu giao diện & ngôn ngữ", x:"Chọn 1 trong 10 tông màu, đổi VN / EN.",
+ { id:"theme", v:3, d:"2026-12-02", g:"Cá nhân hoá", ic:"gear", t:"Màu giao diện & ngôn ngữ", x:"Chọn 1 trong 10 tông màu, đổi VN / EN.",
    steps:[
-    { el:"#th-btn", t:"Màu giao diện", x:"Chọn tông màu bạn thích. Lựa chọn lưu trên máy này." },
+    { el:mo("#th-btn"), t:"Màu giao diện", x:"Chọn tông màu bạn thích. Lựa chọn lưu trên máy này (điện thoại: nút <b>⋯</b> ▸ Màu giao diện)." },
     { el:"#lang-switch", when:wide, t:"Ngôn ngữ", x:"Đổi giữa tiếng Việt và tiếng Anh." }
    ] },
  { id:"admin", v:1, d:"2026-10-11", g:"Quản trị", ic:"user", t:"Phân quyền người dùng", x:"Dành cho Admin: bật / tắt chức năng cho từng người.",
@@ -196,10 +207,10 @@ TOUR.add([
     { el:"#adm .tg", do:function(){ var r=q("#adm tr.r"); if(r && !q("#adm .tg")) r.click(); }, wait:500, t:"Bật / tắt chức năng", x:"Công tắc viền vàng = khác quyền mặc định của vai trò." },
     { el:"#af-save", t:"Lưu", x:"Lưu quyền. Có nút <b>Đăng xuất khỏi mọi máy</b> cho từng người." }
    ] },
- { id:"rpstat", v:3, d:"2026-11-17", g:"Quản trị", ic:"doc", t:"Thống kê gửi báo cáo", x:"Ai gửi báo cáo tuần đúng hạn / sớm / muộn — xuất Excel.",
+ { id:"rpstat", v:4, d:"2026-12-02", g:"Quản trị", ic:"doc", t:"Thống kê gửi báo cáo", x:"Ai gửi báo cáo tuần đúng hạn / sớm / muộn — xuất Excel.",
    when:function(){ return !!(window.RPSTAT && RPSTAT.can()); },
    steps:[
-    { el:"#rps-btn", t:"Thống kê báo cáo", x:"Nút trên thanh trên cùng (Admin, Director, HOD hoặc người được cấp quyền). Ctrl+K gõ \"thống kê\" cũng mở được." },
+    { el:mo("#rps-btn"), t:"Thống kê báo cáo", x:"Nút trên thanh trên cùng, điện thoại: nút <b>⋯</b> (Admin, Director, HOD hoặc người được cấp quyền). Ctrl+K gõ \"thống kê\" cũng mở được." },
     { el:"#rps-ov .rps-row", do:function(){ try{ RPSTAT.open(); }catch(_){} }, wait:800, t:"Chọn tháng", x:"Chọn từ tháng – đến tháng. Mỗi PIC · tuần lấy <b>email gần nhất</b>: phải gửi <b>trong ngày làm việc cuối của tuần</b> (lịch MMH VN / Thái Lan 2026–2027). Sớm hơn = Gửi sớm, sau 23:59 = Muộn. Báo cáo KPI tháng / quý không tính." },
     { el:"#rps-xls", t:"Xuất Excel", x:"File gồm: theo tháng, theo quý, chi tiết từng tuần, lịch làm việc VN / Thái Lan." }
    ] },

@@ -8,6 +8,20 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-02-v21.5", version:"v21.5", date:"2026-12-02",
+    title:"Giao diện điện thoại gọn hơn, có nút Cài app",
+    summary:"Trên điện thoại: thanh trên cùng chỉ còn nút chính, các chức năng phụ vào nút <b>⋯</b>; bộ lọc và tuỳ chọn được thu gọn để nhìn rõ công việc; nút <b>Cài app</b> luôn hiện.",
+    items:[
+      { type:"imp", icon:"⋯", title:"Thanh trên cùng gọn, nút ⋯ (Thêm)", text:"Thanh trên cùng còn: Lịch · Tìm · Nhắc tôi · Quá hạn · <b>Cài app</b> · <b>⋯</b>. Bấm <b>⋯</b> ⇒ Cài app lên điện thoại, Chờ duyệt, Việc đã giao, Bảng tin, Thông báo cập nhật, Hướng dẫn, Màu giao diện. Trước đây các nút tràn ra ngoài màn hình nên không thấy nút Cài app.", img:"updates/v21.5/them.jpg" },
+      { type:"imp", icon:"▽", title:"Cập nhật công việc: nút Bộ lọc", text:"Loại việc, Nhân sự, Tài liệu tham chiếu, Xem cả key task, Nhắc việc ưu tiên nằm trong nút <b>Bộ lọc</b> cạnh ô tìm kiếm (số = bộ lọc đang bật). Danh sách công việc hiện ngay dưới, không phải cuộn qua các nút.", img:"updates/v21.5/congviec.jpg" },
+      { type:"imp", icon:"≡", title:"Lịch: nút Tuỳ chọn", text:"Trang Lịch chỉ còn <b>Thêm việc</b>, <b>Gửi báo cáo</b> và <b>Tuỳ chọn</b>. Bấm <b>Tuỳ chọn</b> ⇒ Đề xuất công tác, Gửi email, Toàn màn hình, tiến độ, bộ lọc.", img:"updates/v21.5/lich.jpg" }
+    ],
+    en:{ title:"Cleaner phone layout with an Install app button",
+      items:[ { title:"Compact top bar and ⋯ (More) button", text:"The top bar keeps Calendar · Search · Mentions · Overdue · <b>Install app</b> · <b>⋯</b>. Tap <b>⋯</b> for Install app, Approvals, Assigned tasks, Activity feed, What's new, User guide and Theme colour. Previously the buttons overflowed the screen, so Install app could not be seen." },
+              { title:"Task updates: Filters button", text:"Task type, People, Reference documents, Show whole key task and Priority reminders sit in the <b>Filters</b> button next to search (the number shows active filters). The task list now starts right below." },
+              { title:"Calendar: Options button", text:"The Calendar page keeps <b>Add task</b>, <b>Send report</b> and <b>Options</b>. Tap <b>Options</b> for business trip proposal, email, full screen, progress and filters." } ] }
+  },
+  {
     id:"2026-12-02-v21.4", version:"v21.4", date:"2026-12-02",
     title:"Sửa lỗi Key task giao cho người khác bị ẩn sau khi thêm sub-task",
     summary:"Key task bạn <b>tạo hoặc giao</b> cho người khác luôn hiện ở Cập nhật công việc, kèm mọi sub-task, kể cả khi bạn không phải PIC.",
