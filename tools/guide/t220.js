@@ -66,6 +66,15 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   await p.click('.kt-panel[data-kno="30"] .v221-ka button.ok'); await p.waitForTimeout(800);
   r=await p.evaluate(()=>({st:S.keyTasks.find(k=>k.no==='30').status, posts:window.__posts}));
   ok(r.st==='Completed' && r.posts.some(x=>/updateSub/.test(x)&&/Completed/.test(x)), tag+'bấm lần 2 ⇒ Key task Completed, gửi updateSub');
+  /* v22.2: Tài liệu tham chiếu có dải báo + nút về danh sách; Lịch tháng */
+  await p.evaluate(()=>{ switchTab('detail'); if(!S.docTab) toggleDocTab(); }); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>!!document.querySelector('.v222-docban') && !document.querySelector('#detail-list .kt-panel')), tag+'Tài liệu tham chiếu: có dải báo đang xem');
+  await p.evaluate(()=>{ const b=document.querySelector('.v222-docban button'); b.click(); }); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>!S.docTab && !!document.querySelector('#detail-list .kt-panel')), tag+'bấm Về danh sách công việc ⇒ hiện lại Key task');
+  await p.evaluate(()=>{ toggleDocTab(); switchTab('calendar'); switchTab('detail'); }); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>!S.docTab), tag+'rời trang ⇒ tự tắt Tài liệu tham chiếu');
+  if(!mob){ await p.evaluate(()=>{ [...document.querySelectorAll('.v222-vw button')].find(b=>/Lịch tháng/.test(b.textContent)).click(); }); await p.waitForTimeout(600);
+    ok(await p.evaluate(()=>S.tab==='calendar' && C10.view==='month'), tag+'Lịch tháng ⇒ Lịch làm việc dạng Tháng'); }
   if(SHOTS){ fs.mkdirSync(root+'/tools/guide/shots',{recursive:true}); await p.evaluate(no=>{ const e=document.querySelector('.kt-panel[data-kno="'+no+'"]'); if(e) e.scrollIntoView({block:'center'}); },self); await p.waitForTimeout(300); await p.screenshot({path:root+'/tools/guide/shots/t220_'+(mob?'m':'d')+'.png'}); }
   await ctx.close();
  }
