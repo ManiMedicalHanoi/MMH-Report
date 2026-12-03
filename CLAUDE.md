@@ -264,3 +264,8 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
   `keyRelated` (việc mình tạo / giao, v21.4) ⇒ nhóm thu gọn "Việc tôi đã tạo / giao" `.v217-grp` cuối danh sách (việc vừa thêm vẫn ở danh sách chính, đủ sub). Điện thoại: thanh nổi `#v217-bar`
   (Phạm vi `scopeSheet` · ‹ khoảng › `timeSheet` · Tìm `body.v217-q` · Lọc = `body.v215-fo`), ẩn `.detail-timerow` / `#v215-flt`, tự ẩn khi cuộn xuống (`body.v217-hid`). `NT.open` chờ `#kpn` đóng; `#rhn-toast` trên điện thoại nằm trên nút ＋.
   Test + ảnh: `NODE_PATH=$(npm root -g) node tools/guide/t217.js [--shots]` (dữ liệu `tools/guide/rv_data.js`, mock `o.mkt` thay dữ liệu Marketing).
+- **v21.8 (03/12/2026, khối `v218-css` + `v218-js`; backend `MMH_KeyDelete.gs` ở 3 phòng ban) — theo quyết định của người dùng sau rà soát v21.7**: ① nút xoá cả Key task (`delKey`, `.kt-actions`) chỉ khi
+  `V218.canDelKey(k)` = Admin / HOD / Giám đốc / người phụ trách key / người tạo (ActivityLog "tạo Key Task" hoặc `mmh_mykeys_<src>_<pic>` ghi ở apiPost addKey) — máy chủ `kdCheck_` chặn cùng luật.
+  ② Tổng quan: nhân viên (`!canViewOthers()`) ⇒ `S.ovPics=[mình]` cố định, `ovFilterBar` chỉ còn "Việc của tôi" + Loại việc, ẩn "← Tất cả PIC" (`body.v218-staff`).
+  ③ Số trên tab phòng ban đang mở = việc chưa xong của tôi tính tại máy (`V218.myLocal`, cùng luật backend `myTasksFor`) ⇒ `S.crossCount[S.source]`, khớp dòng "x việc chưa xong"; điện thoại ẩn `.sd-src` lặp.
+  ④ Báo cáo tuần: `#v195-src` chỉ hiện ở chế độ toàn màn hình máy tính (`body.v18-fv`); `.rp-key-pct` ghi "· n việc". Test: `NODE_PATH=$(npm root -g) node tools/guide/t218.js [--shots]`.

@@ -8,6 +8,22 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-03-v21.8", version:"v21.8", date:"2026-12-03",
+    title:"Tổng quan chỉ việc của tôi, số đếm thống nhất, xoá Key task chặt hơn",
+    summary:"Nhân viên mở <b>Tổng quan</b> chỉ thấy việc của mình. Số trên tab phòng ban và dòng \"việc chưa xong\" nay cùng một cách đếm. Chỉ người phụ trách, người tạo, HOD, Giám đốc mới xoá được cả Key task.",
+    items:[
+      { type:"imp", icon:"◉", title:"Tổng quan: việc của tôi", text:"Nhân viên mở <b>Tổng quan</b> ⇒ số liệu, danh sách Quá hạn / Đang thực hiện và Deadline bị miss chỉ gồm việc của mình. Trưởng nhóm, HOD, Giám đốc vẫn chọn xem từng người như cũ.", img:"updates/v21.8/tongquan.jpg" },
+      { type:"fix", icon:"#", title:"Số đếm thống nhất", text:"Số trên tab phòng ban (Marketing & Sales, Back Office, Management) = <b>số việc chưa xong của bạn</b> ở phòng đó, khớp dòng \"x việc chưa xong\". Trước đây tab đang mở lại đếm số Key task khớp bộ lọc (gồm cả việc đã xong)." },
+      { type:"imp", icon:"≡", title:"Báo cáo tuần gọn hơn", text:"Bỏ hàng chọn phòng ban lặp lại trong khung (đã có tab phòng ban phía trên). % cạnh mỗi Key task ghi rõ tính trên bao nhiêu việc trong báo cáo, vd. <b>0% · 1 việc</b>.", img:"updates/v21.8/baocao.jpg" },
+      { type:"fix", icon:"!", title:"Xoá cả Key task", text:"Chỉ <b>người phụ trách Key task, người tạo, HOD, Giám đốc</b> (và Admin) mới thấy nút xoá Key task. Hệ thống cũng chặn ở máy chủ. Sub-task của mình vẫn xoá được như cũ." }
+    ],
+    en:{ title:"Overview shows my tasks, consistent counts, stricter key-task deletion",
+      items:[ { title:"Overview: my tasks", text:"Staff opening <b>Overview</b> now see only their own figures, overdue / in-progress lists and missed deadlines. Team leaders, HODs and the Director can still pick people as before." },
+              { title:"Consistent counts", text:"The number on each department tab = <b>your open tasks</b> in that department, matching the \"x open tasks\" line. The active tab used to count key tasks matching the filter, completed ones included." },
+              { title:"Tidier weekly report", text:"The duplicate department row inside the report box is gone (the department tabs are above). The % next to each key task now says how many tasks it covers, e.g. <b>0% · 1 task</b>." },
+              { title:"Deleting a whole key task", text:"Only the <b>key-task owner, its creator, HODs and the Director</b> (and the Admin) see the delete button for a key task. The server enforces it too. You can still delete your own sub-tasks." } ] }
+  },
+  {
     id:"2026-12-02-v21.7", version:"v21.7", date:"2026-12-02",
     title:"Cập nhật công việc: chỉ việc của tôi, thanh lọc nổi gọn trên điện thoại",
     summary:"Trang <b>Cập nhật công việc</b> mặc định chỉ hiện việc của bạn. Key task của người khác chỉ hiện dải tiêu đề gọn. Trên điện thoại, mọi bộ lọc gom vào 1 thanh nổi để nhường chỗ cho nội dung công việc.",
