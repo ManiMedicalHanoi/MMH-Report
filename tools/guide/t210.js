@@ -80,9 +80,9 @@ async function open(b,pic,src){
   } else console.log('  (bỏ qua) không có task Thiết kế / Content của Minh Trang trong dữ liệu giả');
   /* Tổng quan */
   await p.evaluate(()=>switchTab('overview')); await p.waitForTimeout(1500);
-  const ov=await p.evaluate(()=>({ovl:!!document.querySelector('.v210-ovl'), sales:salesChartsHTML()}));
+  const ov=await p.evaluate(()=>({ovl:!!document.querySelector('.v219-lst,.v210-ovl'), sales:salesChartsHTML()}));
   await shot(p,'tongquan');
-  ov.ovl?pass('Tổng quan có danh sách Quá hạn / Đang thực hiện'):fail('Tổng quan thiếu danh sách');
+  ov.ovl?pass('Tổng quan có danh sách việc (v21.9: dải 5 con số + 1 danh sách)'):fail('Tổng quan thiếu danh sách');
   !ov.sales?pass('đã bỏ thống kê Sales'):fail('còn thống kê Sales');
   /* KPI */
   await p.evaluate(()=>switchTab('kpi')); await p.waitForTimeout(2500);
