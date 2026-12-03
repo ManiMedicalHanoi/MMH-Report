@@ -285,3 +285,6 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
   bỏ hàng riêng `.sub-add-wrap`. Hoàn thành = bấm 2 lần (`V221.done`): key chưa có sub ⇒ `v10SaveFields` dòng ảo; key có sub mà mọi sub đã xong ⇒ `updateSub` status Completed dòng key; còn sub mở (từ bảng Việc quá hạn) ⇒ xong cả các sub mình sửa được.
   ③ Máy tính: cột Kết quả rộng hơn (lưới `minmax(210px,1.15fr) minmax(300px,2.2fr) 40px 62px 152px 112px`), kết quả key 3 dòng (key 1 dòng: 6 dòng), thanh trượt tiến độ 56 px.
   ④ `isOverdue`: Key task mọi sub-task (trừ huỷ) đã xong ⇒ KHÔNG quá hạn (dù ô trạng thái key trên sheet chưa đổi — backend lượt 7:00 ghi lại). Bảng Việc quá hạn: dòng Key task có ✓ Hoàn thành. Test `tools/guide/t220.js`.
+- **v22.2 (03/12/2026, khối `v222-css` + `v222-js`) — Giám đốc: "vào Cập nhật mà chỉ hiện mỗi sub" + "thêm view calendar tháng"**: nguyên nhân = đang bật nút **Tài liệu tham chiếu** (`S.docTab`, `renderDocs`: danh sách phẳng việc có link, trông như bộ lọc).
+  Nay chế độ đó có dải `.v222-docban` "Đang xem Tài liệu tham chiếu … ← Về danh sách công việc" (`V222.docOff`), rời trang ⇒ `switchTab` tự tắt `S.docTab`. Thanh thời gian Cập nhật công việc có `.v222-vw` **Danh sách · Lịch tháng**
+  (`V222.cal`: Lịch làm việc `C10.view="month"`, tháng đang xem, người đang lọc `S.detailPics`). Test trong `tools/guide/t220.js`.
