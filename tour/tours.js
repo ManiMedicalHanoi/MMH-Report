@@ -35,9 +35,9 @@ TOUR.add([
     { el:"#tb-tools", t:"Thanh công cụ", x:"Hướng dẫn, Thông báo cập nhật, Việc đã giao, Màu giao diện và đổi ngôn ngữ VN / EN." },
     { el:".tb-user", t:"Tài khoản", x:"Bấm tên của bạn để xem tài khoản hoặc đăng xuất." }
    ] },
- { id:"addtask", v:2, d:"2026-10-13", g:"Công việc", ic:"task", t:"Thêm Key task và Sub-task", x:"Tạo đầu việc chính, thêm việc phụ, chọn người làm và hạn.",
+ { id:"addtask", v:3, d:"2026-12-03", g:"Công việc", ic:"task", t:"Thêm Key task và Sub-task", x:"Tạo đầu việc chính, thêm việc phụ, chọn người làm và hạn.",
    steps:[
-    { el:".c10-btn.pri", do:cal, t:"Nút Thêm việc", x:"Ở <b>Lịch làm việc</b>, bấm <b>＋ Thêm việc</b>. Có thể bấm thẳng vào một ngày trên lịch để thêm việc cho ngày đó." },
+    { el:function(){ return innerWidth<=720 ? q("#fab-btn") : q(".c10-btn.pri"); }, do:cal, t:"Nút Thêm việc", x:"Ở <b>Lịch làm việc</b>, bấm <b>＋ Thêm việc</b> (điện thoại: nút <b>＋</b> tròn ở góc dưới). Có thể bấm dấu <b>+</b> cạnh một ngày để thêm việc cho ngày đó." },
     { el:"#ksm-key", do:function(){ try{ c10Add(today()); }catch(_){} }, t:"Key task mới", x:"Chọn <b>Key task mới</b> khi đây là một đầu việc chính (vd. một dự án, một chương trình)." },
     { el:"#ksm-sub", t:"Hoặc Sub-task", x:"Chọn <b>Sub-task</b> để thêm việc phụ vào một Key task có sẵn." },
     { el:"#c10a-name", t:"Tên công việc", x:"Viết ngắn, rõ việc cần làm. Ví dụ: <b>Chốt danh mục Key SKUs Dental FY68</b>. Gõ tên trùng / gần giống key có sẵn ⇒ app gợi ý ngay để thêm thành sub-task." },
@@ -107,14 +107,14 @@ TOUR.add([
       t:"Xem trước email", x:"Mục tiêu, số câu, nhóm câu hỏi, link khảo sát, link kết quả và nguyên văn email: To <b>Thương, Trang</b> · CC <b>Tuyên, Nguyễn Hà</b>, kèm mã QR (PNG, SVG)." },
     { el:"#svm-ft", t:"Xác nhận & gửi", x:"Bấm <b>Xác nhận hoàn thành &amp; gửi email</b> ⇒ <b>Gửi email</b>. Email đi và task trên Report Hub tự chuyển <b>Completed</b>. Chỉ người tạo khảo sát hoặc Admin / Giám đốc / Trưởng bộ phận gửi được." }
    ] },
- { id:"calendar", v:3, d:"2026-12-02", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo tuần / tháng, lọc người, xem việc quá hạn.",
+ { id:"calendar", v:4, d:"2026-12-03", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo tuần / tháng, lọc người, xem việc quá hạn.",
    steps:[
     { el:function(){ var b=q("[onclick=\"c10Face('cal')\"]"); return b&&b.parentElement; }, do:cal, t:"Hôm nay và Pending", x:"<b>Today task</b> = việc theo lịch. <b>Pending</b> = việc còn tồn, chưa xong." },
     { el:"[onclick=\"c10Nav(0)\"]", t:"Chuyển tuần", x:"Dùng ‹ › để lùi / tới, bấm <b>Hôm nay</b> để quay về tuần hiện tại." },
     { el:".c10-pbtn", t:"Xem của ai", x:"Chọn <b>Chỉ tôi</b> hoặc thêm người khác (theo quyền của bạn). Danh sách có ô <b>Tìm nhân sự</b>, người có việc trong kỳ xếp trước." },
     { el:function(){ var b=q("[onclick=\"c10View('month')\"]"); return b&&b.parentElement; }, t:"Kiểu xem", x:"Đổi giữa <b>Tháng</b>, <b>Tuần</b> và <b>Danh sách</b>." },
     { el:".c10-odbtn", do:calOpt, wait:400, t:"Việc quá hạn", x:"Việc quá hạn không rải trên lịch mà gom ở nút đỏ này. Bấm để xem và xử lý." },
-    { el:".c10-wadd", t:"Thêm việc vào ngày", x:"Bấm <b>＋ Thêm việc</b> dưới một ngày để tạo việc đúng ngày đó." }
+    { el:".v219-dadd", t:"Thêm việc vào ngày", x:"Bấm dấu <b>+</b> cạnh tên ngày để tạo việc đúng ngày đó. Trên điện thoại, ngày không có việc thu gọn thành 1 dòng." }
    ] },
  { id:"mmhcal", v:1, d:"2026-10-11", g:"Lịch & sự kiện", ic:"cal", t:"MMH Calendar", x:"Lịch chung: công tác, đào tạo, sự kiện offline, bài đăng.",
    steps:[

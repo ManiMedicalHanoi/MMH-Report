@@ -269,3 +269,9 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
   ② Tổng quan: nhân viên (`!canViewOthers()`) ⇒ `S.ovPics=[mình]` cố định, `ovFilterBar` chỉ còn "Việc của tôi" + Loại việc, ẩn "← Tất cả PIC" (`body.v218-staff`).
   ③ Số trên tab phòng ban đang mở = việc chưa xong của tôi tính tại máy (`V218.myLocal`, cùng luật backend `myTasksFor`) ⇒ `S.crossCount[S.source]`, khớp dòng "x việc chưa xong"; điện thoại ẩn `.sd-src` lặp.
   ④ Báo cáo tuần: `#v195-src` chỉ hiện ở chế độ toàn màn hình máy tính (`body.v18-fv`); `.rp-key-pct` ghi "· n việc". Test: `NODE_PATH=$(npm root -g) node tools/guide/t218.js [--shots]`.
+- **v21.9 (03/12/2026, khối `v219-css` + `v219-js`) — Tổng quan + Lịch gọn (người dùng duyệt đề xuất điểm 5 rà soát UX; không làm thông báo cập nhật / hướng dẫn mới)**:
+  ① `timeFilterBar` (Tổng quan, Tiến độ) = 1 dòng: ô chọn `.v219-md` Theo ngày · Tuần · Tháng · Khoảng ngày (`v219Mode`) + ‹ khoảng › + "Về hiện tại" khi khoảng không chứa hôm nay; ô Từ / Đến chỉ hiện khi `S.dateMode="range"`.
+  ② Tổng quan: thẻ số `.flip-row` + 2 danh sách `.v210-ovl` ẩn ⇒ dải `.v219-cnt` 5 con số (Quá hạn · Hôm nay · Đang làm · Đã xong · Tổng việc, `V219.groups`, cùng luật v21.0 `isOverdue` + Key task quá hạn của Owner)
+  bấm ⇒ 1 danh sách `.v219-lst` (`S.v219k`, mặc định Quá hạn khi có, ≤ 30 dòng + Xem thêm). ③ Lịch tuần: ô `.c10-wadd` dưới từng ngày ẩn ⇒ dấu + `.v219-dadd` cạnh tiêu đề ngày; điện thoại: ngày trống `.v219-emp` thu 1 dòng
+  "Không có việc", ẩn nút "+ Thêm việc" trên đầu, nút ＋ nổi trên trang Lịch (`toggleFab` bọc) = `c10Add` ngày đang xem (hôm nay nếu trong tuần / tháng đang xem, không thì ngày đầu). Máy tính: ẩn `#v215-ctl` (nút Tuỳ chọn của điện thoại lộ ra với biểu tượng vỡ).
+  Test: `NODE_PATH=$(npm root -g) node tools/guide/t219.js`.
