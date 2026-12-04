@@ -8,6 +8,18 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-04-v22.3", version:"v22.3", date:"2026-12-04",
+    title:"Ai cũng gửi được báo cáo tháng; bỏ việc của app Sự kiện khỏi quá hạn",
+    summary:"Mọi người có nút <b>Xuất PDF báo cáo tháng</b> ở trang Báo cáo tháng. Việc tự sinh của app Sự kiện MKT không còn bị tính là quá hạn trên Report Hub.",
+    items:[
+      { type:"fix", icon:"✉", title:"Gửi báo cáo tháng", text:"Trang <b>Báo cáo tháng</b> ⇒ <b>Xuất PDF báo cáo tháng</b> ⇒ chọn Gửi thử cho chính tôi · Gửi cho team · Tải 2 file PDF. Trước đây chỉ Team Leader thấy nút này." },
+      { type:"fix", icon:"!", title:"Quá hạn đúng thực tế", text:"Việc tự sinh của app Sự kiện MKT và bài đăng sự kiện đồng bộ không còn tính vào nút <b>Quá hạn</b>, email quá hạn 7:00 và trừ điểm KBI. Chuông <b>Nhắc tôi</b> cũng không còn nhận nhắc việc quá hạn của app này." }
+    ],
+    en:{ title:"Everyone can send the monthly report; event-app tasks no longer count as overdue",
+      items:[ { title:"Send the monthly report", text:"<b>Monthly report</b> page ⇒ <b>Export monthly PDF</b> ⇒ test to myself · send to team · download 2 PDFs. Only team leaders saw this button before." },
+              { title:"Real overdue counts", text:"Auto-generated tasks of the MKT Event app and synced event posts no longer count in <b>Overdue</b>, the 7:00 overdue email or KBI deductions. The <b>Mentions</b> bell no longer gets this app's overdue reminders." } ] }
+  },
+  {
     id:"2026-12-03-v21.8", version:"v21.8", date:"2026-12-03",
     title:"Tổng quan chỉ việc của tôi, số đếm thống nhất, xoá Key task chặt hơn",
     summary:"Nhân viên mở <b>Tổng quan</b> chỉ thấy việc của mình. Số trên tab phòng ban và dòng \"việc chưa xong\" nay cùng một cách đếm. Chỉ người phụ trách, người tạo, HOD, Giám đốc mới xoá được cả Key task.",
