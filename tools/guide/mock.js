@@ -271,7 +271,9 @@ async function install(page, o){
       {n:'20261019 Dental Products_Seminar_Dr. Nguyen Thanh Dung, Dr. Hau_Ho Chi Minh',s:'2026-10-19',e:'2026-10-19',ym:'202610',t:'Seminar',sg:'Dental',pd:'Dental Products',pl:'Ho Chi Minh',k:'Dr. Nguyen Thanh Dung',src:'R',f:'https://drive.google.com/drive/folders/demoEventFolder',np:3},
       {n:'20261024 Composite_Seminar_Dr. Nguyen Van Thuy_Vietnam Cuba',s:'2026-10-24',e:'2026-10-24',ym:'202610',t:'Seminar',sg:'Dental',pd:'Composite',pl:'Ha Noi',k:'Dr. Nguyen Van Thuy',src:'R',f:'',np:2},
       {n:'20261111 Dental Products_Workshop_Dr. Nguyen Thanh Dung, Haiphong Medical University_Hai Phong',s:'2026-11-11',e:'2026-11-11',ym:'202611',t:'Workshop',sg:'Dental',pd:'Dental Products',pl:'Hai Phong',k:'Dr. Nguyen Thanh Dung',src:'P',f:'',np:1},
-      {n:'20261113-15 Ophthalmic Products_Exhibition_VOS_Da Nang',s:'2026-11-13',e:'2026-11-15',ym:'202611',t:'Exhibition',sg:'Surgical/Eyeless',pd:'Ophthalmic Products',pl:'Da Nang',k:'',src:'P',f:'',np:0}]}; }
+      {n:'20261113-15 Ophthalmic Products_Exhibition_VOS_Da Nang',s:'2026-11-13',e:'2026-11-15',ym:'202611',t:'Exhibition',sg:'Surgical/Eyeless',pd:'Ophthalmic Products',pl:'Da Nang',k:'',src:'P',f:'',np:0},
+      {n:'20261204 Jizai_Workshop_Dr. Demo A_Ha Noi',s:'2026-12-04',e:'2026-12-04',ym:'202612',t:'Workshop',sg:'Dental',pd:'Jizai',pl:'Ha Noi',k:'Dr. Demo A',src:'R',f:'https://drive.google.com/drive/folders/demoEv2',np:2,ps:'Fixed',as:'As planned',pr:'Nam Dung'},
+      {n:'20261210-12 Dental Products_Exhibition_Demo Expo_Ho Chi Minh',s:'2026-12-10',e:'2026-12-12',ym:'202612',t:'Exhibition',sg:'Dental',pd:'Dental Products',pl:'Ho Chi Minh',k:'',src:'R',f:'',np:0,ps:'Fixed',as:'As planned'}]}; }
     else if(a==='adsReport'){ if(body.op==='upload'){ const C=[
         {name:'2.10.2026 - Event - Demo Seminar A',label:'Demo Seminar A',type:'Event',month:202610,reach:12000,impr:40000,results:30,spend:2500000,cpr:83333,mir:30/12000,start:'2026-10-02',end:'2026-10-12',adsets:[]},
         {name:'2.10.2026 - Product - Demo CTKM',label:'Demo CTKM',type:'Product',month:202610,reach:10000,impr:36000,results:45,spend:2000000,cpr:44444,mir:45/10000,start:'2026-10-02',end:'2026-10-12',adsets:[]},
@@ -283,7 +285,7 @@ async function install(page, o){
     else if(a==='addKey'){ if(lag) await new Promise(r=>setTimeout(r,lag)); snap(); const no=String(++seq); KK.push({no,row:+no*10,keyTask:body.keyTask,pic:body.pic,status:body.status||'To Do',type:body.type||'',start:body.start,planned:body.planned,subs:[]}); d={ok:true,no,row:+no*10,task:{}}; }
     else if(a==='deleteKey'){ if(lag) await new Promise(r=>setTimeout(r,lag)); snap(); const i=KK.findIndex(k=>k.no===String(body.no)); if(i>=0) KK.splice(i,1); d={ok:true}; }
     else if(a==='deleteSub'){ if(lag) await new Promise(r=>setTimeout(r,lag)); snap(); KK.forEach(k=>{ k.subs=(k.subs||[]).filter(x=>x.no!==String(body.no)); }); d={ok:true}; }
-    else if(/^(updateSub|updateProgress)$/.test(a)){ KK.forEach(k=>(k.subs||[]).forEach(x=>{ if(x.no===String(body.no)){ if(body.status) x.status=body.status; if(body.progress!=null) x.progress=+body.progress; } })); d={ok:true,v:'mv'+Date.now()}; }   /* ⭐ v19.8: lệnh ghi trả vân tay như máy chủ thật */
+    else if(/^(updateSub|updateProgress)$/.test(a)){ KK.forEach(k=>(k.subs||[]).forEach(x=>{ if(x.no===String(body.no)){ if(body.status) x.status=body.status; if(body.progress!=null) x.progress=+body.progress; if(body.tm!==undefined) x.tm=body.tm; } })); d={ok:true,v:'mv'+Date.now(),tm:body.tm}; }   /* ⭐ v19.8: lệnh ghi trả vân tay như máy chủ thật */
     else if(a==='roster') d={ok:true,picList:ROSTER};
     else if(a==='rhAuthStart'){ const e=String(body.email||'').toLowerCase(), l=e.split('@')[0];
       if(!/^(mani\.inc|manimedicalhanoi\.com)$/.test(e.split('@')[1]||'')) d={ok:false,code:'EMAIL',error:'Chỉ dùng email công ty: @mani.inc hoặc @manimedicalhanoi.com.'};

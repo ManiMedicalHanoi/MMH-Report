@@ -8,6 +8,22 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-07-v22.4", version:"v22.4", date:"2026-12-07",
+    title:"Lịch theo giờ như Google Calendar, giờ trống, sự kiện MKT trên lịch, kéo thả Key task",
+    summary:"Lịch làm việc có thêm kiểu xem <b>Ngày</b> và <b>Tuần theo giờ</b>: việc có giờ làm hiện đúng khung giờ, thấy ngay hôm nay còn giờ trống nào. Lịch sự kiện MKT hiện trên lịch. Cập nhật công việc kéo thả được Key task.",
+    items:[
+      { type:"new", icon:"◷", title:"Lịch theo giờ", text:"<b>Lịch làm việc</b> ⇒ chọn <b>Ngày</b> hoặc <b>Tuần theo giờ</b>. Việc có giờ làm hiện đúng khung giờ; xem riêng lịch của mình thì vùng xanh nhạt và dòng <b>Trống</b> cho biết giờ còn rảnh (8:00–17:30). Bấm chỗ trống để thêm việc đúng giờ, kéo thẻ để đổi giờ.", img:"updates/v22.4/ngay.jpg" },
+      { type:"new", icon:"⏱", title:"Ô Giờ làm (không bắt buộc)", text:"Khi thêm / sửa việc có ô <b>Giờ làm (từ – đến)</b>. Ai không cần thì để trống. Trên Google Sheet giờ làm nằm ở cột cuối <b>Giờ làm (từ – đến)</b>, gõ được dạng 09:00-10:30." },
+      { type:"new", icon:"★", title:"Sự kiện MKT trên lịch", text:"Lịch hiện thẻ <b>SK</b> theo dữ liệu Event Report (file MKT Offline + app Sự kiện MKT). Bấm thẻ để xem thời gian, địa điểm, sản phẩm, trạng thái. Tắt / bật ở ô <b>Sự kiện MKT</b>.", img:"updates/v22.4/sukien.jpg" },
+      { type:"imp", icon:"⇅", title:"Kéo thả Key task", text:"<b>Cập nhật công việc</b> ⇒ giữ biểu tượng ⋮⋮ ở đầu Key task (hoặc cạnh sub-task) rồi kéo lên / xuống để xếp theo ý bạn. Thứ tự lưu trên máy; bấm <b>Về thứ tự mặc định</b> để trả lại." }
+    ],
+    en:{ title:"Hour-based calendar like Google Calendar, free time, MKT events on the calendar, drag key tasks",
+      items:[ { title:"Hour-based calendar", text:"<b>Work calendar</b> ⇒ pick <b>Day</b> or <b>Week by hour</b>. Tasks with working hours sit in their time slot; on your own calendar the light green area and the <b>Free</b> line show your free hours (8:00–17:30). Click an empty slot to add a task at that time, drag a card to move it." },
+              { title:"Working hours field (optional)", text:"Adding / editing a task now has <b>Working hours (from – to)</b>. Leave it empty if you don't need it. In the Google Sheet it is the last column <b>Giờ làm (từ – đến)</b>, typed like 09:00-10:30." },
+              { title:"MKT events on the calendar", text:"The calendar shows <b>SK</b> cards from the Event Report data (MKT Offline file + MKT Event app). Click a card for time, place, products and status. Toggle with <b>MKT events</b>." },
+              { title:"Drag key tasks", text:"<b>Update tasks</b> ⇒ hold the ⋮⋮ handle on a key task (or next to a sub-task) and drag up / down. The order is saved on this device; <b>Reset to default order</b> restores it." } ] }
+  },
+  {
     id:"2026-12-04-v22.3", version:"v22.3", date:"2026-12-04",
     title:"Ai cũng gửi được báo cáo tháng; bỏ việc của app Sự kiện khỏi quá hạn",
     summary:"Mọi người có nút <b>Xuất PDF báo cáo tháng</b> ở trang Báo cáo tháng. Việc tự sinh của app Sự kiện MKT không còn bị tính là quá hạn trên Report Hub.",

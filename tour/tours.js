@@ -63,12 +63,13 @@ TOUR.add([
     { el:".ref-btn", do:q10, t:"File tham chiếu", x:"Đính kèm file (báo giá, slide, ảnh…) để người khác mở ngay từ thẻ việc." },
     { el:"#q10-save", do:q10, t:"Lưu", x:"Bấm <b>Lưu</b>. Thẻ cập nhật ngay, mạng yếu thì app tự gửi lại." }
    ] },
- { id:"teamsubs", v:3, d:"2026-12-02", g:"Công việc", ic:"task", t:"Cập nhật công việc · việc của tôi", x:"Mặc định chỉ việc của bạn trong tuần này; Key task của người khác chỉ hiện dải tiêu đề gọn; việc bạn giao nằm trong nhóm riêng.",
+ { id:"teamsubs", v:4, d:"2026-12-07", g:"Công việc", ic:"task", t:"Cập nhật công việc · việc của tôi", x:"Mặc định chỉ việc của bạn trong tuần này; Key task của người khác chỉ hiện dải tiêu đề gọn; việc bạn giao nằm trong nhóm riêng.",
    steps:[
     { el:function(){ return TOUR.find(window.innerWidth<=720?"#v217-bar .sc":"#v189-team"); }, do:function(){ try{ switchTab("detail"); if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem việc của ai",
       x:"Mặc định chỉ hiện <b>sub-task của bạn</b> trong <b>tuần này</b>. Chọn <b>Cùng Key task với tôi</b> để thấy cả việc đồng đội trong Key task bạn tham gia; trưởng nhóm có thêm <b>Chọn nhân sự</b> và <b>Cả nhóm</b>." },
     { el:".kt-panel.v217-ctx .kt-head", when:function(){ return !!q(".kt-panel.v217-ctx"); }, t:"Key task của người khác", x:"Chỉ hiện tên và người phụ trách để biết việc của bạn thuộc đâu. Phía dưới là <b>sub-task của bạn</b>." },
     { el:".v217-grp", when:function(){ return !!q(".v217-grp"); }, t:"Việc tôi đã tạo / giao", x:"Key task bạn tạo hoặc giao cho người khác (còn mở) nằm gọn ở cuối danh sách. Bấm để xem." },
+    { el:".v224-kgrip", when:function(){ return window.innerWidth>720 && !!q(".v224-kgrip"); }, t:"Kéo đổi vị trí Key task", x:"Giữ biểu tượng ⋮⋮ ở đầu Key task rồi kéo lên / xuống để xếp theo ý bạn. Bấm <b>Về thứ tự mặc định</b> để trả lại." },
     { el:".v210-grip", when:function(){ return window.innerWidth>720 && !!q(".v210-grip"); }, t:"Kéo đổi thứ tự", x:"Giữ biểu tượng ⋮⋮ cạnh số thứ tự rồi kéo lên / xuống để xếp sub-task theo ý bạn. Thứ tự lưu trên máy của bạn." },
     { el:".sub-row .sr-main", t:"Cập nhật kết quả", x:"Bấm vào dòng để mở hộp sửa (trạng thái, %, hạn, kết quả). Ô kết quả cạnh tên việc sửa thẳng được." }
    ] },
@@ -107,12 +108,14 @@ TOUR.add([
       t:"Xem trước email", x:"Mục tiêu, số câu, nhóm câu hỏi, link khảo sát, link kết quả và nguyên văn email: To <b>Thương, Trang</b> · CC <b>Tuyên, Nguyễn Hà</b>, kèm mã QR (PNG, SVG)." },
     { el:"#svm-ft", t:"Xác nhận & gửi", x:"Bấm <b>Xác nhận hoàn thành &amp; gửi email</b> ⇒ <b>Gửi email</b>. Email đi và task trên Report Hub tự chuyển <b>Completed</b>. Chỉ người tạo khảo sát hoặc Admin / Giám đốc / Trưởng bộ phận gửi được." }
    ] },
- { id:"calendar", v:4, d:"2026-12-03", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo tuần / tháng, lọc người, xem việc quá hạn.",
+ { id:"calendar", v:5, d:"2026-12-07", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo ngày / tuần theo giờ / tuần / tháng, giờ trống, sự kiện MKT, lọc người, việc quá hạn.",
    steps:[
     { el:function(){ var b=q("[onclick=\"c10Face('cal')\"]"); return b&&b.parentElement; }, do:cal, t:"Hôm nay và Pending", x:"<b>Today task</b> = việc theo lịch. <b>Pending</b> = việc còn tồn, chưa xong." },
     { el:"[onclick=\"c10Nav(0)\"]", t:"Chuyển tuần", x:"Dùng ‹ › để lùi / tới, bấm <b>Hôm nay</b> để quay về tuần hiện tại." },
     { el:".c10-pbtn", t:"Xem của ai", x:"Chọn <b>Chỉ tôi</b> hoặc thêm người khác (theo quyền của bạn). Danh sách có ô <b>Tìm nhân sự</b>, người có việc trong kỳ xếp trước." },
-    { el:function(){ var b=q("[onclick=\"c10View('month')\"]"); return b&&b.parentElement; }, t:"Kiểu xem", x:"Đổi giữa <b>Tháng</b>, <b>Tuần</b> và <b>Danh sách</b>." },
+    { el:function(){ var b=q("[onclick=\"c10View('month')\"]"); return b&&b.parentElement; }, t:"Kiểu xem", x:"<b>Ngày</b> và <b>Tuần theo giờ</b> = lịch theo giờ như Google Calendar: việc có giờ làm hiện đúng khung giờ, xem riêng mình thì vùng xanh nhạt là <b>giờ trống</b> (8:00–17:30). Ngoài ra có <b>Tuần</b>, <b>Tháng</b>, <b>Danh sách</b>."  },
+    { el:".v224-col", when:function(){ return !!q(".v224-col"); }, do:function(){ try{ cal(); c10View("day"); }catch(_){} }, wait:700, t:"Đặt giờ cho việc", x:"Bấm vào chỗ trống trong cột ngày để thêm việc đúng giờ đó. Kéo thẻ việc lên / xuống để đổi giờ. Khi sửa việc có thêm ô <b>Giờ làm (từ – đến)</b>, không bắt buộc." },
+    { el:".v224-evtog", when:function(){ return !!q(".v224-evtog"); }, do:calOpt, wait:400, t:"Sự kiện MKT", x:"Bật để hiện lịch sự kiện (file MKT Offline + app Sự kiện MKT) trên lịch. Bấm thẻ <b>SK</b> để xem chi tiết sự kiện." },
     { el:".c10-odbtn", do:calOpt, wait:400, t:"Việc quá hạn", x:"Việc quá hạn không rải trên lịch mà gom ở nút đỏ này. Bấm để xem và xử lý." },
     { el:".v219-dadd", t:"Thêm việc vào ngày", x:"Bấm dấu <b>+</b> cạnh tên ngày để tạo việc đúng ngày đó. Trên điện thoại, ngày không có việc thu gọn thành 1 dòng." }
    ] },
