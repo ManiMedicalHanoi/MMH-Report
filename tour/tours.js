@@ -115,7 +115,7 @@ TOUR.add([
     { el:".c10-pbtn", t:"Xem của ai", x:"Chọn <b>Chỉ tôi</b> hoặc thêm người khác (theo quyền của bạn). Danh sách có ô <b>Tìm nhân sự</b>, người có việc trong kỳ xếp trước." },
     { el:function(){ var b=q("[onclick=\"c10View('month')\"]"); return b&&b.parentElement; }, t:"Kiểu xem", x:"<b>Ngày</b> và <b>Tuần theo giờ</b> = lịch theo giờ như Google Calendar: việc có giờ làm hiện đúng khung giờ, xem riêng mình thì vùng xanh nhạt là <b>giờ trống</b> (8:00–17:30). Ngoài ra có <b>Tuần</b>, <b>Tháng</b>, <b>Danh sách</b>."  },
     { el:".v224-col", when:function(){ return !!q(".v224-col"); }, do:function(){ try{ cal(); c10View("day"); }catch(_){} }, wait:700, t:"Đặt giờ cho việc", x:"Bấm vào chỗ trống trong cột ngày để thêm việc đúng giờ đó. Kéo thẻ việc lên / xuống để đổi giờ. Khi sửa việc có thêm ô <b>Giờ làm (từ – đến)</b>, không bắt buộc." },
-    { el:".v224-evtog", when:function(){ return !!q(".v224-evtog"); }, t:"Sự kiện MKT", x:"Bật để hiện lịch sự kiện (file MKT Offline + app Sự kiện MKT) trên lịch. Bấm thẻ <b>SK</b> để xem chi tiết sự kiện." },
+    { el:".v224-evtog", when:function(){ return !!q(".v224-evtog"); }, do:calOpt, wait:400, t:"Sự kiện MKT", x:"Bật để hiện lịch sự kiện (file MKT Offline + app Sự kiện MKT) trên lịch. Bấm thẻ <b>SK</b> để xem chi tiết sự kiện." },
     { el:".c10-odbtn", do:calOpt, wait:400, t:"Việc quá hạn", x:"Việc quá hạn không rải trên lịch mà gom ở nút đỏ này. Bấm để xem và xử lý." },
     { el:".v219-dadd", t:"Thêm việc vào ngày", x:"Bấm dấu <b>+</b> cạnh tên ngày để tạo việc đúng ngày đó. Trên điện thoại, ngày không có việc thu gọn thành 1 dòng." }
    ] },
