@@ -278,6 +278,8 @@ async function install(page, o){
       {n:'20261201-03 Dental Products_Exhibition_Demo University_Ha Noi',s:'2026-12-01',e:'2026-12-03',ym:'202612',t:'Exhibition',sg:'Dental',pd:'Dental Products',pl:'Ha Noi',k:'Demo University',src:'R',f:'',np:0},
       {n:'20261201-03 Dental Products_Exhibition_Demo National University',s:'2026-12-01',e:'2026-12-31',ym:'202612',t:'Exhibition',sg:'Dental',pd:'Dental Products',pl:'Ha Noi',k:'',src:'P',f:'',np:0,ax:1},
       {n:'20261130-1202 Composite_Workshop_Dr. Demo B_Ha Noi',s:'2026-11-01',e:'2026-11-30',ym:'202611',t:'Workshop',sg:'Dental',pd:'Composite',pl:'Ha Noi',k:'Dr. Demo B',src:'P',f:'',np:0,ax:1},
+      {n:'Dental Suture_Seminar_Dr. Demo D_Ha Noi',s:'2026-12-01',e:'2026-12-31',ym:'202612',t:'Seminar',sg:'Dental',pd:'Dental Suture',pl:'Ha Noi',k:'Dr. Demo D',src:'R',f:'',np:0,ax:1},
+      {n:'20261216 Composite_Workshop_App Only Demo',s:'2026-12-16',e:'2026-12-16',ym:'202612',t:'Workshop',src:'APP',eh:'EV261216-DEMO',u:'',f:'',np:0},
       {n:'Bleaching_Seminar_Dr. Demo C_Ha Noi',s:'2026-12-01',e:'2026-12-31',ym:'202612',t:'Seminar',sg:'Dental',pd:'Bleaching',pl:'Ha Noi',k:'Dr. Demo C',src:'P',f:'',np:0,ax:1}]}; }
     else if(a==='adsReport'){ if(body.op==='upload'){ const C=[
         {name:'2.10.2026 - Event - Demo Seminar A',label:'Demo Seminar A',type:'Event',month:202610,reach:12000,impr:40000,results:30,spend:2500000,cpr:83333,mir:30/12000,start:'2026-10-02',end:'2026-10-12',adsets:[]},

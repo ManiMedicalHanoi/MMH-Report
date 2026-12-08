@@ -8,6 +8,16 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-08-v22.6", version:"v22.6", date:"2026-12-08",
+    title:"Lịch chỉ hiện sự kiện MKT từ REPORT_EVENT",
+    summary:"Thẻ <b>SK</b> trên Lịch làm việc nay chỉ lấy sự kiện ở sheet <b>REPORT_EVENT</b> của file MKT Offline — không còn sự kiện kế hoạch (PLAN_EVENT).",
+    items:[
+      { type:"imp", icon:"★", title:"Sự kiện MKT theo REPORT_EVENT", text:"<b>Lịch làm việc</b> ⇒ thẻ <b>SK</b> chỉ gồm sự kiện ở sheet REPORT_EVENT (file MKT Offline), hiện đúng các ngày diễn ra. Sự kiện REPORT_EVENT chưa điền ô Date nằm ở nút <b>n chưa có ngày</b> cạnh ô Sự kiện MKT.", img:"updates/v22.6/lich.jpg" }
+    ],
+    en:{ title:"Calendar shows MKT events from REPORT_EVENT only",
+      items:[ { title:"MKT events from REPORT_EVENT", text:"<b>Work calendar</b> ⇒ <b>SK</b> cards now come only from the REPORT_EVENT sheet of the MKT Offline file, on the event days. REPORT_EVENT rows without a Date are listed under <b>n without date</b> next to the MKT events box." } ] }
+  },
+  {
     id:"2026-12-08-v22.5", version:"v22.5", date:"2026-12-08",
     title:"Sửa lỗi: sự kiện MKT hiện trên mọi ngày của lịch",
     summary:"Sự kiện kế hoạch chưa điền ngày ở file MKT Offline không còn hiện lặp từ ngày 01 đến 31 trên Lịch làm việc.",

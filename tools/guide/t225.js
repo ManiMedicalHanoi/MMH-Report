@@ -1,4 +1,4 @@
-/* v22.5 — Lịch: sự kiện MKT chưa có ngày (PLAN_EVENT, ô Date trống) không còn hiện mọi ngày 01–31.
+/* v22.5 / v22.6 — Lịch: chỉ sự kiện REPORT_EVENT; sự kiện chưa có ngày không còn hiện mọi ngày 01–31.
    Chạy: NODE_PATH=$(npm root -g) node tools/guide/t225.js [--shots] */
 const {chromium}=require('playwright'), path=require('path'), fs=require('fs');
 const root=path.join(__dirname,'..','..'), M=require(root+'/tools/guide/mock.js'), DATA=JSON.parse(JSON.stringify(require(root+'/tools/guide/rv_data.js')));
@@ -22,23 +22,24 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   ok(!has('2026-12-08',/Bleaching|Demo National|Demo University/), 'Tháng: 08/12 không còn sự kiện cả tháng ('+(m['2026-12-08']||[]).join(' | ')+')');
   ok(!has('2026-12-20',/Bleaching/) && !has('2026-12-31',/Bleaching|National/), 'Tháng: sự kiện chưa có ngày không hiện 20/12, 31/12');
   ok(has('2026-12-01',/Demo University/) && has('2026-12-03',/Demo University/) && !has('2026-12-04',/Demo University/), 'Tháng: sự kiện 01–03/12 chỉ hiện 01→03');
-  ok(!Object.values(m).some(a=>a.some(t=>/Demo National/.test(t))), 'Tháng: bản PLAN trùng sự kiện REPORT (cùng ngày, loại, sản phẩm) không vẽ 2 lần');
-  ok(has('2026-12-01',/Demo B/) && has('2026-12-02',/Demo B/) && !has('2026-12-03',/Demo B/), 'Tháng: "20261130-1202" lấy ngày từ tên ⇒ 30/11 → 02/12');
+  const all=Object.values(m).flat().join(' | ');
+  ok(!/Demo National|Demo B|Bleaching|App Only/.test(all), 'Tháng: không có sự kiện PLAN_EVENT / chỉ trên app Sự kiện');
+  ok(!/Demo D/.test(all), 'Tháng: sự kiện REPORT chưa có ngày không vẽ lên ô ngày');
   const nd=await p.evaluate(()=>(document.querySelector('.v225-nd')||{}).textContent||'');
   ok(/1 chưa có ngày/.test(nd), 'nút "'+nd.trim()+'" cạnh ô Sự kiện MKT');
   await p.evaluate(()=>document.querySelector('.v225-nd').click()); await p.waitForTimeout(300);
   const md=await p.evaluate(()=>(document.querySelector('.v224-evbox')||{}).textContent||'');
-  ok(/Bleaching_Seminar/.test(md) && !/Demo University/.test(md), 'bấm ⇒ danh sách sự kiện chưa có ngày');
+  ok(/Demo D/.test(md) && !/Bleaching|Demo University/.test(md), 'bấm ⇒ danh sách sự kiện REPORT chưa có ngày');
   if(SHOTS){ fs.mkdirSync(root+'/tools/guide/shots',{recursive:true}); await p.evaluate(()=>closeModal()); await p.waitForTimeout(200); await p.screenshot({path:root+'/tools/guide/shots/v225_month.png'}); }
   await p.evaluate(()=>closeModal());
   await p.evaluate(()=>{ c10View('week'); }); await p.waitForTimeout(800);
   m=await cnt('.c10-week .c10-wc[data-day]');
-  ok(Object.keys(m).length===7 && !Object.values(m).some(a=>a.some(t=>/Bleaching|National/.test(t))), 'Tuần 07–13/12: không còn sự kiện lặp mỗi ngày');
+  ok(Object.keys(m).length===7 && !Object.values(m).some(a=>a.some(t=>/Bleaching|National|Demo D/.test(t))), 'Tuần 07–13/12: không còn sự kiện lặp mỗi ngày');
   ok(has('2026-12-10',/Demo Expo/) && has('2026-12-12',/Demo Expo/), 'Tuần: sự kiện 10–12/12 vẫn hiện đúng');
   if(SHOTS) await p.screenshot({path:root+'/tools/guide/shots/v225_week.png'});
   await p.evaluate(()=>{ c10View('tweek'); }); await p.waitForTimeout(800);
   const tw=await p.evaluate(()=>[...document.querySelectorAll('.v224-ad .v224-evc .t')].map(x=>x.textContent).join('|'));
-  ok(!/Bleaching|National/.test(tw), 'Tuần theo giờ: dải Cả ngày không có sự kiện chưa có ngày');
+  ok(!/Bleaching|National|Demo D/.test(tw), 'Tuần theo giờ: dải Cả ngày không có sự kiện chưa có ngày');
   ok(!errs.length, 'không lỗi JS'+(errs.length?': '+errs.join(' · '):''));
   await b.close(); srv.close(); console.log(fail?('\n'+fail+' lỗi'):'\nTất cả đều đạt'); process.exit(fail?1:0);
 })();
