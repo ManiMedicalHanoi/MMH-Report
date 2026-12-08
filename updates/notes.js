@@ -8,6 +8,15 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-08-v22.7", version:"v22.7", date:"2026-12-08",
+    title:"Báo cáo KPI: tỷ lệ nhỏ (MIR) hiện đúng số",
+    summary:"Mục tiêu / Thực tế dạng % rất nhỏ (Message Inquiry Rate 0,30% · 0,40%) không còn bị làm tròn thành 0%.",
+    items:[
+      { type:"fix", icon:"✓", title:"MIR hiện 2 chữ số thập phân", text:"<b>Báo cáo KPI tháng / quý</b> ⇒ Mục tiêu và Thực tế dưới 10% hiện 2 chữ số thập phân (vd. 0,3% ⇒ 0.3%, 0,03% ⇒ 0.03%). Mục tiêu MIR theo tháng trong file KPI đã sửa về 0,30% (Event) và 0,40% (Product)." }
+    ],
+    en:{ title:"KPI report: small rates (MIR) shown correctly", items:[ { title:"MIR with 2 decimals", text:"Targets and actuals below 10% now show 2 decimals instead of rounding to 0%." } ] }
+  },
+  {
     id:"2026-12-08-v22.6", version:"v22.6", date:"2026-12-08",
     title:"Lịch chỉ hiện sự kiện MKT từ REPORT_EVENT",
     summary:"Thẻ <b>SK</b> trên Lịch làm việc nay chỉ lấy sự kiện ở sheet <b>REPORT_EVENT</b> của file MKT Offline — không còn sự kiện kế hoạch (PLAN_EVENT).",
