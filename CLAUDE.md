@@ -294,3 +294,6 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
   `apiPost` add / update gắn `tm` ("HH:mm-HH:mm"), backend ghi cột "Giờ làm (từ – đến)" (tự tạo cuối sheet WEEKLY lần đầu dùng), weekly trả `tm`.
   ② Sự kiện MKT trên lịch (ô `Sự kiện MKT`, `localStorage.mmh_c10_ev`): `EVL` (evList, nay có `ps` / `as` / `pr`) ⇒ thẻ `.v224-evc` "SK" ở Tháng / Tuần / lưới giờ (cả ngày; REPORT_EVENT không có giờ), bấm ⇒ `V224.ev(i)`.
   ③ Cập nhật công việc: kéo ⋮⋮ `.v224-kgrip` đổi vị trí Key task (`localStorage.mmh_keyord_<src>_<pic>` theo tên key, dải `.v224-ordtip` "Về thứ tự mặc định"); nút kéo sub-task `.v210-grip` to hơn. Test + ảnh: `NODE_PATH=$(npm root -g) node tools/guide/t224.js [--shots]`.
+- **v22.5 (08/12/2026, sửa khối `v224-js`; backend marketing `Event_Sync.gs` 08/12) — sự kiện MKT hiện MỌI ngày 01–31**: dòng PLAN_EVENT không có ô Date ⇒ `evList` trả cả tháng (`ax:1`) ⇒ thẻ SK lặp mỗi ngày.
+  App: `evRange(e)` — `ax` ⇒ lấy ngày từ tên ("yyyymmdd[-dd|-mmdd]"), không có ⇒ không vẽ lên ô ngày (`evNoDate`, nút `.v225-nd` "n chưa có ngày" cạnh ô Sự kiện MKT ⇒ `V224.evNoDate`); `evDupPlan` bỏ bản PLAN trùng sự kiện REPORT / APP (cùng ngày bắt đầu + loại + sản phẩm).
+  Backend `evsDates_(date, month, name)` cũng lấy ngày từ tên (`nameDate`, app Sự kiện vẫn không tự tạo sự kiện từ dòng này) + sửa đọc "-mmdd". Test `tools/guide/t225.js [--shots]`.

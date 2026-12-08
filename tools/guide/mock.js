@@ -273,7 +273,12 @@ async function install(page, o){
       {n:'20261111 Dental Products_Workshop_Dr. Nguyen Thanh Dung, Haiphong Medical University_Hai Phong',s:'2026-11-11',e:'2026-11-11',ym:'202611',t:'Workshop',sg:'Dental',pd:'Dental Products',pl:'Hai Phong',k:'Dr. Nguyen Thanh Dung',src:'P',f:'',np:1},
       {n:'20261113-15 Ophthalmic Products_Exhibition_VOS_Da Nang',s:'2026-11-13',e:'2026-11-15',ym:'202611',t:'Exhibition',sg:'Surgical/Eyeless',pd:'Ophthalmic Products',pl:'Da Nang',k:'',src:'P',f:'',np:0},
       {n:'20261204 Jizai_Workshop_Dr. Demo A_Ha Noi',s:'2026-12-04',e:'2026-12-04',ym:'202612',t:'Workshop',sg:'Dental',pd:'Jizai',pl:'Ha Noi',k:'Dr. Demo A',src:'R',f:'https://drive.google.com/drive/folders/demoEv2',np:2,ps:'Fixed',as:'As planned',pr:'Nam Dung'},
-      {n:'20261210-12 Dental Products_Exhibition_Demo Expo_Ho Chi Minh',s:'2026-12-10',e:'2026-12-12',ym:'202612',t:'Exhibition',sg:'Dental',pd:'Dental Products',pl:'Ho Chi Minh',k:'',src:'R',f:'',np:0,ps:'Fixed',as:'As planned'}]}; }
+      {n:'20261210-12 Dental Products_Exhibition_Demo Expo_Ho Chi Minh',s:'2026-12-10',e:'2026-12-12',ym:'202612',t:'Exhibition',sg:'Dental',pd:'Dental Products',pl:'Ho Chi Minh',k:'',src:'R',f:'',np:0,ps:'Fixed',as:'As planned'},
+      /* v22.5: dòng PLAN_EVENT không có ô Date ⇒ backend cũ trả cả tháng (ax:1) */
+      {n:'20261201-03 Dental Products_Exhibition_Demo University_Ha Noi',s:'2026-12-01',e:'2026-12-03',ym:'202612',t:'Exhibition',sg:'Dental',pd:'Dental Products',pl:'Ha Noi',k:'Demo University',src:'R',f:'',np:0},
+      {n:'20261201-03 Dental Products_Exhibition_Demo National University',s:'2026-12-01',e:'2026-12-31',ym:'202612',t:'Exhibition',sg:'Dental',pd:'Dental Products',pl:'Ha Noi',k:'',src:'P',f:'',np:0,ax:1},
+      {n:'20261130-1202 Composite_Workshop_Dr. Demo B_Ha Noi',s:'2026-11-01',e:'2026-11-30',ym:'202611',t:'Workshop',sg:'Dental',pd:'Composite',pl:'Ha Noi',k:'Dr. Demo B',src:'P',f:'',np:0,ax:1},
+      {n:'Bleaching_Seminar_Dr. Demo C_Ha Noi',s:'2026-12-01',e:'2026-12-31',ym:'202612',t:'Seminar',sg:'Dental',pd:'Bleaching',pl:'Ha Noi',k:'Dr. Demo C',src:'P',f:'',np:0,ax:1}]}; }
     else if(a==='adsReport'){ if(body.op==='upload'){ const C=[
         {name:'2.10.2026 - Event - Demo Seminar A',label:'Demo Seminar A',type:'Event',month:202610,reach:12000,impr:40000,results:30,spend:2500000,cpr:83333,mir:30/12000,start:'2026-10-02',end:'2026-10-12',adsets:[]},
         {name:'2.10.2026 - Product - Demo CTKM',label:'Demo CTKM',type:'Product',month:202610,reach:10000,impr:36000,results:45,spend:2000000,cpr:44444,mir:45/10000,start:'2026-10-02',end:'2026-10-12',adsets:[]},
