@@ -1,0 +1,44 @@
+/* v22.5 — Lịch: sự kiện MKT chưa có ngày (PLAN_EVENT, ô Date trống) không còn hiện mọi ngày 01–31.
+   Chạy: NODE_PATH=$(npm root -g) node tools/guide/t225.js [--shots] */
+const {chromium}=require('playwright'), path=require('path'), fs=require('fs');
+const root=path.join(__dirname,'..','..'), M=require(root+'/tools/guide/mock.js'), DATA=JSON.parse(JSON.stringify(require(root+'/tools/guide/rv_data.js')));
+const http=require('http'), PORT=8865, SHOTS=process.argv.includes('--shots');
+const TY={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json'};
+const srv=http.createServer((q,r)=>{ const f=path.join(root,decodeURIComponent(q.url.split('?')[0])); fs.readFile(f,(e,d)=>{ if(e){r.writeHead(404);r.end();} else {r.writeHead(200,{'Content-Type':TY[path.extname(f)]||'application/octet-stream'});r.end(d);} }); }).listen(PORT);
+let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; };
+(async()=>{ const b=await chromium.launch(); const errs=[];
+  const ctx=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:SHOTS?2:1,locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'}); const p=await ctx.newPage();
+  p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(()=>{ try{ if(sessionStorage.getItem('__i')) return; }catch(_){ return; } sessionStorage.setItem('__i','1'); localStorage.setItem('mmh_pic','Giang'); localStorage.setItem('mmh_src','marketing'); localStorage.setItem('mmh_upd_seen_all','1');
+   localStorage.setItem('mmh_tk',JSON.stringify({tk:'mocktk.mmh.product',exp:Date.now()+90*864e5,user:{email:'mmh.product@x.com',local:'mmh.product',pic:'Giang',level:'lead',admin:true}})); });
+  await p.clock.setFixedTime(new Date('2026-12-08T09:20:00+07:00')); await M.install(p,{noChecks:true,mkt:DATA});
+  await p.goto('http://127.0.0.1:'+PORT+'/index.html'); await p.evaluate(()=>{ if(window.UPD) UPD.active=()=>[]; if(window.ASG) ASG.unseen=()=>[]; });
+  await p.waitForFunction(()=>window.S&&S.user&&document.getElementById('app').style.display==='block',null,{timeout:20000}); await p.waitForTimeout(3000);
+  await p.addStyleTag({content:'#kpn,#nt-letter,#rhn-toast{display:none!important}'});
+  const cnt=(sel)=>p.evaluate(s=>{ const o={}; document.querySelectorAll(s).forEach(c=>{ o[c.getAttribute('data-day')]=[...c.querySelectorAll('.v224-evc .t')].map(x=>x.textContent); }); return o; },sel);
+  await p.evaluate(()=>{ switchTab('calendar'); C10.pics=['Giang']; C10.ref=new Date('2026-12-08T00:00:00'); c10View('month'); }); await p.waitForTimeout(1200);
+  let m=await cnt('.c10-cal .dc[data-day]');
+  const has=(d,re)=>(m[d]||[]).some(t=>re.test(t));
+  ok(!has('2026-12-08',/Bleaching|Demo National|Demo University/), 'Tháng: 08/12 không còn sự kiện cả tháng ('+(m['2026-12-08']||[]).join(' | ')+')');
+  ok(!has('2026-12-20',/Bleaching/) && !has('2026-12-31',/Bleaching|National/), 'Tháng: sự kiện chưa có ngày không hiện 20/12, 31/12');
+  ok(has('2026-12-01',/Demo University/) && has('2026-12-03',/Demo University/) && !has('2026-12-04',/Demo University/), 'Tháng: sự kiện 01–03/12 chỉ hiện 01→03');
+  ok(!Object.values(m).some(a=>a.some(t=>/Demo National/.test(t))), 'Tháng: bản PLAN trùng sự kiện REPORT (cùng ngày, loại, sản phẩm) không vẽ 2 lần');
+  ok(has('2026-12-01',/Demo B/) && has('2026-12-02',/Demo B/) && !has('2026-12-03',/Demo B/), 'Tháng: "20261130-1202" lấy ngày từ tên ⇒ 30/11 → 02/12');
+  const nd=await p.evaluate(()=>(document.querySelector('.v225-nd')||{}).textContent||'');
+  ok(/1 chưa có ngày/.test(nd), 'nút "'+nd.trim()+'" cạnh ô Sự kiện MKT');
+  await p.evaluate(()=>document.querySelector('.v225-nd').click()); await p.waitForTimeout(300);
+  const md=await p.evaluate(()=>(document.querySelector('.v224-evbox')||{}).textContent||'');
+  ok(/Bleaching_Seminar/.test(md) && !/Demo University/.test(md), 'bấm ⇒ danh sách sự kiện chưa có ngày');
+  if(SHOTS){ fs.mkdirSync(root+'/tools/guide/shots',{recursive:true}); await p.evaluate(()=>closeModal()); await p.waitForTimeout(200); await p.screenshot({path:root+'/tools/guide/shots/v225_month.png'}); }
+  await p.evaluate(()=>closeModal());
+  await p.evaluate(()=>{ c10View('week'); }); await p.waitForTimeout(800);
+  m=await cnt('.c10-week .c10-wc[data-day]');
+  ok(Object.keys(m).length===7 && !Object.values(m).some(a=>a.some(t=>/Bleaching|National/.test(t))), 'Tuần 07–13/12: không còn sự kiện lặp mỗi ngày');
+  ok(has('2026-12-10',/Demo Expo/) && has('2026-12-12',/Demo Expo/), 'Tuần: sự kiện 10–12/12 vẫn hiện đúng');
+  if(SHOTS) await p.screenshot({path:root+'/tools/guide/shots/v225_week.png'});
+  await p.evaluate(()=>{ c10View('tweek'); }); await p.waitForTimeout(800);
+  const tw=await p.evaluate(()=>[...document.querySelectorAll('.v224-ad .v224-evc .t')].map(x=>x.textContent).join('|'));
+  ok(!/Bleaching|National/.test(tw), 'Tuần theo giờ: dải Cả ngày không có sự kiện chưa có ngày');
+  ok(!errs.length, 'không lỗi JS'+(errs.length?': '+errs.join(' · '):''));
+  await b.close(); srv.close(); console.log(fail?('\n'+fail+' lỗi'):'\nTất cả đều đạt'); process.exit(fail?1:0);
+})();

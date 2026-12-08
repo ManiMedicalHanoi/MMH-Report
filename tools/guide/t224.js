@@ -64,7 +64,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   ok(r.cols===7, tag+'Tuần theo giờ: 7 cột ngày');
   ok(/2026-12-04/.test(r.ev), tag+'sự kiện MKT ở dải Cả ngày ('+r.ev+')');
   if(SHOTS) await p.screenshot({path:root+'/tools/guide/shots/v224_week'+(mob?'_m':'')+'.png'});
-  await p.evaluate(()=>{ document.querySelector('.v224-ad .v224-evc').click(); }); await p.waitForTimeout(400);
+  await p.evaluate(()=>{ [...document.querySelectorAll('.v224-ad .v224-evc')].find(x=>/Jizai/.test(x.textContent)).click(); }); await p.waitForTimeout(400);
   r=await p.evaluate(()=>{ const m=document.querySelector('.v224-evbox'); return m?m.textContent:''; });
   ok(/Jizai_Workshop/.test(r) && /Nam Dung/.test(r) && /Fixed/.test(r), tag+'bấm sự kiện ⇒ chi tiết (đối tác, trạng thái)');
   if(SHOTS && !mob) await p.screenshot({path:root+'/tools/guide/shots/v224_ev.png'});

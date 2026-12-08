@@ -8,6 +8,16 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-08-v22.5", version:"v22.5", date:"2026-12-08",
+    title:"Sửa lỗi: sự kiện MKT hiện trên mọi ngày của lịch",
+    summary:"Sự kiện kế hoạch chưa điền ngày ở file MKT Offline không còn hiện lặp từ ngày 01 đến 31 trên Lịch làm việc.",
+    items:[
+      { type:"fix", icon:"★", title:"Sự kiện MKT đúng ngày", text:"<b>Lịch làm việc</b> ⇒ thẻ <b>SK</b> chỉ hiện đúng các ngày diễn ra. Sự kiện kế hoạch chưa điền ô Date lấy ngày từ tên (vd. \"20261201-03 …\" ⇒ 01–03/12); không có ngày thì không hiện trên lịch mà nằm ở nút <b>n chưa có ngày</b> cạnh ô Sự kiện MKT. Sự kiện ghi 2 lần (kế hoạch + báo cáo) chỉ hiện 1 thẻ.", img:"updates/v22.5/lich.jpg" }
+    ],
+    en:{ title:"Fix: MKT events shown on every day of the calendar",
+      items:[ { title:"MKT events on the right days", text:"<b>Work calendar</b> ⇒ <b>SK</b> cards now show only on the event days. Planned events without a Date take the date from their name (e.g. \"20261201-03 …\" ⇒ 01–03 Dec); events with no date are listed under <b>n without date</b> next to the MKT events box. Events recorded twice (plan + report) show once." } ] }
+  },
+  {
     id:"2026-12-07-v22.4", version:"v22.4", date:"2026-12-07",
     title:"Lịch theo giờ như Google Calendar, giờ trống, sự kiện MKT trên lịch, kéo thả Key task",
     summary:"Lịch làm việc có thêm kiểu xem <b>Ngày</b> và <b>Tuần theo giờ</b>: việc có giờ làm hiện đúng khung giờ, thấy ngay hôm nay còn giờ trống nào. Lịch sự kiện MKT hiện trên lịch. Cập nhật công việc kéo thả được Key task.",
