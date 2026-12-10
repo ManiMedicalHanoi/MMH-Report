@@ -23381,5 +23381,324 @@ if(window.DICT_EN) Object.assign(DICT_EN,{ "Ngày":"Day","Tuần theo giờ":"We
   "Đang xếp Key task theo thứ tự bạn đã kéo thả.":"Key tasks are in the order you dragged them.","Cả ngày":"All day" });
 })();
 </script>
+<style id="v228-css">
+/* v22.8 (10/12/2026) — Lịch làm việc: việc có giờ xếp theo giờ (việc trước, việc sau) + hiện giờ trên thẻ; VIỆC CHUNG nhiều người (task họp). */
+.v228-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 4px}
+.v228-tm{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--t-ink,#003047);background:var(--t-soft,#F0F7FF);border:1px solid var(--t-line,#CFE2F3);border-radius:6px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.v228-co{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#5B4A12;background:#FFF7E0;border:1px solid #F0DFA8;border-radius:6px;padding:1px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c10-ev .v228-ct{font-weight:800;font-size:10.5px;color:var(--t-ink,#003047);margin-right:3px;font-variant-numeric:tabular-nums;flex:none}
+.c10-ev .v228-cc,.v224-it .v228-cc{font-size:10.5px;margin-right:3px;flex:none}
+.v228-cof{margin:2px 0 12px}
+.v228-cof>label{display:block;font-size:11.5px;font-weight:800;color:var(--sub,#5B6B7B);text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px}
+.v228-cof>label small{font-weight:600;text-transform:none;letter-spacing:0;color:var(--faint,#8A98A8);margin-left:4px;font-size:11px}
+.v228-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v228-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--t-line,#CFE2F3);background:var(--t-soft,#F0F7FF);color:var(--t-ink,#003047);border-radius:999px;padding:3px 4px 3px 10px;font-size:13px;font-weight:700}
+.v228-chip button{border:none;background:none;color:var(--sub,#5B6B7B);cursor:pointer;font-size:13px;width:20px;height:20px;border-radius:50%;line-height:1}
+.v228-chip button:hover{background:#fff;color:#C0504D}
+.v228-add{height:32px;border:1.5px dashed var(--fld-line,#C3CDD8);border-radius:999px;padding:0 10px;font:inherit;font-size:13px;color:var(--sub,#5B6B7B);background:#fff;max-width:220px}
+.v228-hint{font-size:12px;color:var(--faint,#8A98A8);margin-top:5px}
+.v228-box dl{display:grid;grid-template-columns:118px 1fr;gap:7px 12px;margin:0 0 12px;font-size:13.5px}
+.v228-box dt{color:var(--sub,#5B6B7B);font-weight:700}
+.v228-box dd{margin:0;color:var(--ink,#1F3347)}
+.v228-box .v228-ppl{display:flex;flex-wrap:wrap;gap:5px}
+.v228-box .v228-ppl span{border:1px solid var(--border,#E6EAEF);border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;background:#fff}
+.v228-box .v228-ppl span.me{border-color:var(--t-pri,#3A5CAA);color:var(--t-pri,#3A5CAA)}
+.v228-box .v228-note{font-size:12.5px;color:var(--sub,#5B6B7B);background:var(--t-soft,#F0F7FF);border:1px solid var(--t-line,#CFE2F3);border-radius:9px;padding:8px 11px;margin-bottom:12px}
+.v228-box textarea{width:100%;min-height:84px;border:1.5px solid var(--fld-line,#C3CDD8);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical}
+.v228-done{background:#1E6B3A!important;border-color:#1E6B3A!important;color:#fff!important}
+</style>
+<script id="v228-js">
+/* v22.8 (10/12/2026) — Giám đốc: "nội dung lịch có thể hiển thị giống kiểu Google Calendar việc trước việc sau được không;
+   task meeting có thể thêm được nhiều PIC, 1 người ấn hoàn thành là ok, nhưng có task meeting thì ai cũng nắm được là có task chung đó".
+   ① Lịch (Tuần · Tháng · Danh sách ngày): trong mỗi ngày, việc CÓ GIỜ xếp trước theo giờ bắt đầu (việc trước ⇒ việc sau), rồi tới việc chưa có giờ;
+      thẻ hiện giờ "09:00 – 10:30" (giờ của ô "Giờ làm", v22.4).
+   ② VIỆC CHUNG: ô "Người cùng tham gia" trong hộp thêm / sửa việc (cùng chỗ ô Giờ làm) ⇒ apiPost gửi `co` = "Tên, Tên"
+      (máy chủ MMH_WkCo.gs: cột "Người cùng tham gia" cuối sheet WEEKLY, báo chuông cho người mới được thêm).
+      Việc hiện trên lịch của MỌI người tham gia (thẻ "👥 Việc chung"); người tham gia mở thẻ ⇒ hộp Việc chung: ✓ Hoàn thành cho cả nhóm / ghi kết quả
+      (máy chủ chỉ cho người tham gia đổi trạng thái · % · kết quả). Email quá hạn, KPI, KBI chỉ tính cho PIC chủ trì. */
+(function(){
+var V=window.V228={ cur:null, pend:null };
+function S_(){ return window.S||{}; }
+function es(x){ return (typeof esc==="function")?esc(x):String(x==null?"":x).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function J(x){ return String(x==null?"":x).replace(/\\/g,"\\\\").replace(/'/g,"\\'"); }
+function low(x){ return String(x==null?"":x).trim().toLowerCase(); }
+function me(){ return (S_().user&&S_().user.pic)||""; }
+function rn(no){ try{ return String(realNo(no)); }catch(_){ return String(no); } }
+function findKey(no){ var r=null; (S_().keyTasks||[]).forEach(function(k){ if(!r && String(k.no)===String(no)) r=k; }); return r; }
+function arr(a){ if(!a) return []; if(Array.isArray(a)) return a.filter(Boolean); return String(a).split(/\s*[,;]\s*/).filter(Boolean); }
+function coOf(s,k){
+  if(!s) return [];
+  var a=s.co;
+  if((!a||!arr(a).length) && s.__isKeyRow){ var kk=k||findKeyOfSub(s.no); a=kk&&kk.co; }
+  var own=low((typeof picOf==="function")?picOf(s):s.pic);
+  return arr(a).filter(function(n){ return low(n)!==own; });
+}
+function isCo(s, pics, k){ var c=coOf(s,k).map(low); return (pics||[]).some(function(p){ return c.indexOf(low(p))>=0; }); }
+/* tôi là người cùng tham gia (không phải PIC chủ trì, không có quyền sửa việc của PIC đó) */
+function coMe(s){ if(!s || !isCo(s,[me()])) return false; try{ return !_ce(s.pic); }catch(_){ return true; } }
+V.coOf=coOf; V.isCo=isCo; V.coMe=coMe;
+
+/* ═════════ ① XẾP THEO GIỜ + HIỆN GIỜ TRÊN THẺ ═════════ */
+function tmA(o){ try{ var T=window.V224; if(!T) return null; var p=T.parse(T.tmOf(o.s,o.k)); return p?p.a:null; }catch(_){ return null; } }
+function tmTxt(s,k){ try{ var T=window.V224, t=T?T.tmOf(s,k):""; return t?String(t).replace("-"," – "):""; }catch(_){ return ""; } }
+var _ds=window.c10DaySort;
+if(typeof _ds==="function") window.c10DaySort=function(a,b){
+  if(!!a.ghost!==!!b.ghost) return a.ghost?1:-1;
+  var x=tmA(a), y=tmA(b);
+  if(x!==y){ if(x===null) return 1; if(y===null) return -1; return x-y; }
+  return _ds(a,b);
+};
+function coLbl(s,k){
+  var c=coOf(s,k); if(!c.length) return "";
+  var own=(typeof picOf==="function")?picOf(s):s.pic, mine=coMe(s);
+  var t=mine?("👥 "+own+" chủ trì"):("👥 Chung · "+(c.length+1)+" người");
+  return '<span class="v228-co" title="'+es("Việc chung — chủ trì: "+own+" · cùng tham gia: "+c.join(", ")+" · 1 người bấm Hoàn thành là xong cho cả nhóm")+'">'+es(t)+'</span>';
+}
+function afterOpenTag(h, ins){ var i=h.indexOf(">"); return i<0?h:h.slice(0,i+1)+ins+h.slice(i+1); }
+function noDrag(h){ return h.replace(/ draggable="true" ondragstart="c10Drag\(event,\\?'[^"]*\)"/,""); }
+var _cc=window.c10Card;
+if(typeof _cc==="function") window.c10Card=function(o){
+  var h=_cc.apply(this,arguments);
+  try{
+    if(!o || o.ghost) return h;
+    var t=tmTxt(o.s,o.k), c=coLbl(o.s,o.k);
+    if(coMe(o.s)) h=noDrag(h);
+    if(t||c) h=afterOpenTag(h,'<div class="v228-top">'+(t?'<span class="v228-tm" title="Giờ làm">🕘 '+es(t)+'</span>':'')+c+'</div>');
+  }catch(_){}
+  return h;
+};
+var _ch=window.c10Chip;
+if(typeof _ch==="function") window.c10Chip=function(o){
+  var h=_ch.apply(this,arguments);
+  try{
+    if(!o || o.ghost) return h;
+    var t=tmTxt(o.s,o.k), c=coOf(o.s,o.k).length;
+    if(coMe(o.s)) h=noDrag(h);
+    var ins=(t?'<span class="v228-ct">'+es(t.split(" – ")[0])+'</span>':'')+(c?'<span class="v228-cc" title="Việc chung">👥</span>':'');
+    if(ins){ var i=h.indexOf('<span class="t">'); if(i>=0) h=h.slice(0,i)+ins+h.slice(i); }
+  }catch(_){}
+  return h;
+};
+/* pending / quá hạn: thẻ việc chung không kéo được, không có nút sửa của PIC (mở thẻ ⇒ hộp Việc chung) */
+var _pc=window.c10PendCard;
+if(typeof _pc==="function") window.c10PendCard=function(o){
+  var h=_pc.apply(this,arguments);
+  try{ if(o && coOf(o.s,o.k).length){ var i=h.indexOf('<div class="t">'); if(i>=0) h=h.slice(0,i)+'<div class="v228-top">'+coLbl(o.s,o.k)+'</div>'+h.slice(i); } }catch(_){}
+  return h;
+};
+
+/* ═════════ ② VIỆC CHUNG HIỆN TRÊN LỊCH CỦA MỌI NGƯỜI THAM GIA ═════════ */
+function sel(){ try{ return c10Pics()||[]; }catch(_){ return []; } }
+function passFilters(s){
+  var C=window.C10||{};
+  if(C.hideDone && (isDone(s.status)||isCancelled(s.status))) return false;
+  if(C.onlyIP && !(isInProgress(s.status||"") && !c10IsOD(s))) return false;
+  return true;
+}
+function extra(inc, fn){
+  var P=sel(); if(!P.length) return;
+  (S_().keyTasks||[]).forEach(function(k){ (k.subs||[]).forEach(function(s){
+    if(inc.has(s) || !isCo(s,P,k) || !passFilters(s)) return;
+    fn(k,s);
+  }); });
+}
+var _ci=window.c10Items;
+if(typeof _ci==="function") window.c10Items=function(){
+  var out=_ci.apply(this,arguments);
+  try{
+    var inc=new Set(out.map(function(o){ return o.s; }));
+    extra(inc,function(k,s){
+      var rd=c10CalDate(s); out.push({k:k,s:s,d:rd,co:true});
+      var gd=c10GhostDate(s,rd); if(gd) out.push({k:k,s:s,d:gd,ghost:true,co:true});
+    });
+  }catch(e){ try{ console.warn("v228 c10Items",e); }catch(_){} }
+  return out;
+};
+var _cr=window.c10ItemsInRange;
+if(typeof _cr==="function") window.c10ItemsInRange=function(allPeople){
+  var out=_cr.apply(this,arguments);
+  if(allPeople) return out;
+  try{
+    var rg=c10Range(), inc=new Set(out.map(function(o){ return o.s; }));
+    extra(inc,function(k,s){
+      var d;
+      if(isTripRow(s)) return;
+      d=c10CalDate(s); if(!d || d<rg.from || d>rg.to) return;
+      out.push({k:k,s:s,d:d,co:true});
+    });
+  }catch(_){}
+  return out;
+};
+var _sl=window.c10Sel;
+if(typeof _sl==="function") window.c10Sel=function(s){ if(_sl.apply(this,arguments)) return true; try{ return isCo(s,sel()); }catch(_){ return false; } };
+
+/* quyền: người tham gia được lưu trạng thái / % / kết quả của việc chung (đúng như máy chủ cho phép) */
+var _ce=window.canEditPic;
+if(typeof _ce==="function") window.canEditPic=function(pic){
+  if(_ce.apply(this,arguments)) return true;
+  var c=V.cur; return !!(c && low(pic)===low(c.pic) && isCo(c,[me()]));
+};
+var _sf=window.v10SaveFields;
+if(typeof _sf==="function") window.v10SaveFields=function(no, patch){
+  var s=null; try{ s=findSub(no); }catch(_){}
+  if(!s || !coMe(s)) return _sf.apply(this,arguments);
+  var keep={}, args=[].slice.call(arguments);
+  Object.keys(patch||{}).forEach(function(f){ if(/^(status|progress|result)$/.test(f)) keep[f]=patch[f]; });
+  if(!Object.keys(keep).length){ toast("🔒 Việc chung: chỉ "+((typeof picOf==="function")?picOf(s):s.pic)+" (chủ trì) đổi được tên, ngày, giờ, người tham gia"); return; }
+  args[1]=keep; V.cur=s;
+  try{ return _sf.apply(this,args); } finally{ V.cur=null; }
+};
+/* mở thẻ việc chung (tôi là người tham gia) ⇒ hộp Việc chung */
+var _co=window.c10Open;
+if(typeof _co==="function") window.c10Open=function(no){
+  var s=null; try{ s=findSub(realNo(no)); }catch(_){}
+  if(s && coMe(s) && !vIsSync(s)) return V.open(realNo(no));
+  return _co.apply(this,arguments);
+};
+V.open=function(no){
+  var s=findSub(no), k=findKeyOfSub(no); if(!s) return;
+  var own=(typeof picOf==="function")?picOf(s):s.pic, co=coOf(s,k), done=isDone(s.status), t=tmTxt(s,k), m=me();
+  var ppl='<span>'+es(own)+' · chủ trì</span>'+co.map(function(n){ return '<span class="'+(low(n)===low(m)?"me":"")+'">'+es(n)+'</span>'; }).join("");
+  var dd=(s.start?fmtVNFull(toISO(s.start)):"—")+(effDate(s)&&toISO(effDate(s))!==toISO(s.start)?' → '+fmtVNFull(toISO(effDate(s))):'');
+  showModal('<div class="modal-box"><div class="modal-head"><h3>👥 Việc chung</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body v228-box">'
+    +'<h3 style="font-size:16px;color:var(--t-ink,#003047);margin:0 0 12px">'+es(s.name||s.subTask||"")+'</h3>'
+    +'<dl><dt>Ngày</dt><dd>'+es(dd)+'</dd>'+(t?'<dt>Giờ</dt><dd>'+es(t)+'</dd>':'')
+    +(s.__isKeyRow?'':'<dt>Key task</dt><dd>'+es(k?k.keyTask:"")+'</dd>')
+    +'<dt>Người tham gia</dt><dd><div class="v228-ppl">'+ppl+'</div></dd>'
+    +'<dt>Trạng thái</dt><dd>'+es(s.status||"To Do")+' · '+subPct(s)+'%</dd></dl>'
+    +'<div class="v228-note">Một người bấm <b>Hoàn thành</b> là xong cho cả nhóm. Tên, ngày, giờ và người tham gia do <b>'+es(own)+'</b> (chủ trì) sửa.</div>'
+    +'<div class="field"><label>Kết quả / Ghi chú / Link</label><textarea id="v228-res" placeholder="Biên bản, kết luận, link tài liệu…">'+es(s.result||"")+'</textarea>'+attChips(s.result,6)+'</div>'
+    +'<div class="modal-footer"><button class="btn-secondary" onclick="closeModal()">Đóng</button>'
+    +'<button class="btn-secondary" id="v228-save" onclick="V228.save(\''+J(no)+'\',0)">💾 Lưu kết quả</button>'
+    +(done?'':'<button class="btn-primary v228-done" id="v228-ok" onclick="V228.save(\''+J(no)+'\',1)">✓ Hoàn thành cho cả nhóm</button>')
+    +'</div></div></div>');
+};
+V.save=function(no, finish){
+  var s=findSub(no); if(!s) return;
+  var rs=(document.getElementById("v228-res")||{}).value, p={};
+  if(rs!=null && rs!==(s.result||"")) p.result=rs;
+  if(finish) p=Object.assign(p, v10StatusPatch(s,"Completed"));
+  closeModal();
+  if(!Object.keys(p).length) return;
+  v10SaveFields(no, p, s.__srvName||s.name||s.subTask);
+  toast(finish?"✓ Đã hoàn thành “"+(s.name||s.subTask||"")+"” cho cả nhóm":"✓ Đã lưu kết quả");
+  try{ if(S_().tab==="calendar") renderCalendarTab(); else if(typeof rerenderKeepScroll==="function") rerenderKeepScroll(); }catch(_){}
+};
+
+/* lịch theo giờ (v22.4): đánh dấu việc chung trên lưới giờ */
+var _rc=window.renderCalendarTab;
+if(typeof _rc==="function") window.renderCalendarTab=function(){
+  var r=_rc.apply(this,arguments);
+  try{
+    document.querySelectorAll("#tab-calendar .v224-it[data-tno]").forEach(function(it){
+      var s=findSub(it.getAttribute("data-tno")); if(!s || !coOf(s).length || it.querySelector(".v228-cc")) return;
+      var nm=it.querySelector(".nm"); if(nm) nm.insertAdjacentHTML("afterbegin",'<span class="v228-cc" title="Việc chung">👥</span>');
+      if(coMe(s)) it.setAttribute("data-can","0");
+    });
+  }catch(_){}
+  return r;
+};
+
+/* ═════════ ③ Ô "NGƯỜI CÙNG THAM GIA" trong hộp thêm / sửa việc ═════════ */
+var FORM={ "ed-start":"ed", "q10-start":"q10", "ek-start":"ek", "as-start":"as", "ak-start":"ak", "c10a-start":"c10a" };
+var NAME={ as:"as-name", ak:"ak-name", c10a:"c10a-name", ed:"ed-name", q10:"q10-name", ek:"ek-name" };
+function people(){
+  var out=[], seen={};
+  try{
+    var g=picListCrossSource().filter(function(x){ return x.src===S_().source; })[0];
+    (g?g.names:picListAll()).forEach(function(n){ if(n && !seen[low(n)]){ seen[low(n)]=1; out.push(n); } });
+  }catch(_){}
+  return out.sort(function(a,b){ return a.localeCompare(b); });
+}
+function curList(box){ return [].map.call(box.querySelectorAll(".v228-chip"),function(c){ return c.getAttribute("data-n"); }); }
+function paint(box){
+  var L=curList(box), sel=box.querySelector(".v228-add");
+  var opts=people().filter(function(n){ return L.map(low).indexOf(low(n))<0; });
+  sel.innerHTML='<option value="">＋ Thêm người…</option>'+opts.map(function(n){ return '<option>'+es(n)+'</option>'; }).join("");
+}
+function chip(n){ return '<span class="v228-chip" data-n="'+es(n)+'">'+es(n)+'<button type="button" title="Bỏ">✕</button></span>'; }
+function inject(){
+  var box=document.querySelector(".modal-box"); if(!box || box.querySelector(".v228-cof")) return;
+  var id=null; Object.keys(FORM).some(function(k){ if(box.querySelector("#"+k)){ id=k; return true; } return false; });
+  if(!id) return;
+  var ctx=FORM[id], no="", cur=[];
+  try{
+    if(ctx==="ed" && S_().editCtx){ no=String(S_().editCtx.no); cur=coOf(findSub(no), findKeyOfSub(no)); }
+    else if(ctx==="q10" && window.Q10){ no=String(Q10.no); cur=coOf(findSub(no), findKeyOfSub(no)); }
+    else if(ctx==="ek"){ var b=box.querySelector("#ek-save"), m=b && String(b.getAttribute("onclick")||"").match(/saveEditKey\('((?:[^'\\]|\\.)*)'\)/);
+      if(m){ no=m[1].replace(/\\(.)/g,"$1"); var kk=findKey(no); cur=arr(kk&&kk.co); } }
+  }catch(_){}
+  var after=box.querySelector(".v224-tm"), el=box.querySelector("#"+id), row=after||el.closest(".field-row")||el.closest(".field");
+  if(!row) return;
+  var d=document.createElement("div"); d.className="v228-cof"; d.setAttribute("data-ctx",ctx); d.setAttribute("data-no",no); d.setAttribute("data-init",cur.join(", "));
+  d.innerHTML='<label>Người cùng tham gia<small>không bắt buộc · việc chung, vd. họp</small></label>'
+    +'<div class="v228-chips">'+cur.map(chip).join("")+'<select class="v228-add" aria-label="Thêm người cùng tham gia"></select></div>'
+    +'<div class="v228-hint">Việc hiện trên lịch của mọi người được chọn và báo vào chuông của họ. 1 người bấm Hoàn thành là xong cho cả nhóm.</div>';
+  row.parentNode.insertBefore(d,row.nextSibling);
+  paint(d);
+  d.addEventListener("change",function(e){
+    if(!e.target.classList.contains("v228-add") || !e.target.value) return;
+    e.target.insertAdjacentHTML("beforebegin",chip(e.target.value)); try{ window._modalTouched=true; }catch(_){} paint(d);
+  });
+  d.addEventListener("click",function(e){
+    var b=e.target.closest(".v228-chip button"); if(!b) return;
+    b.parentNode.remove(); paint(d);
+  });
+}
+function readBox(){
+  var d=document.querySelector(".modal-box .v228-cof"); if(!d) return null;
+  var ctx=d.getAttribute("data-ctx"), ni=document.getElementById(NAME[ctx]||"");
+  return { ctx:ctx, no:d.getAttribute("data-no")||"", init:d.getAttribute("data-init")||"", co:curList(d).join(", "), name:ni?String(ni.value||"").trim():"", t:Date.now() };
+}
+V.read=readBox;
+var _sm=window.showModal;
+if(typeof _sm==="function") window.showModal=function(){ var r=_sm.apply(this,arguments); try{ inject(); setTimeout(inject,80); }catch(_){} return r; };
+var _cm=window.closeModal;
+if(typeof _cm==="function") window.closeModal=function(){
+  try{
+    var ev=window.event, tg=ev&&ev.target&&ev.target.closest?ev.target.closest("button"):null;
+    var save=tg && (tg.classList.contains("btn-primary") || /-save$/.test(tg.id||""));
+    var r=readBox();
+    if(r && save && r.co!==r.init){
+      V.pend=r;
+      /* chỉ đổi người tham gia ⇒ hộp không gửi lệnh nào ⇒ tự gửi riêng */
+      if(/^(ed|q10|ek)$/.test(r.ctx) && r.no) setTimeout(function(){ if(V.pend===r){ V.pend=null; V.setCo(r.no, r.co, r.ctx==="ek"); } }, 1700);
+    }
+  }catch(_){}
+  return _cm.apply(this,arguments);
+};
+var ADD={ addSub:1, addKey:1 }, UPD={ updateSub:1, updateKey:1 };
+function setLocal(no, co, isKey){
+  var a=arr(co), s=isKey?null:findSub(no), k=isKey?findKey(no):findKeyOfSub(no);
+  if(s){ s.co=a; if(s.__isKeyRow && k) k.co=a; }
+  else if(k){ k.co=a; (k.subs||[]).forEach(function(x){ if(x.__isKeyRow) x.co=a; }); }
+}
+function attach(b){
+  if(!b || !(ADD[b.action]||UPD[b.action]) || b.co!==undefined) return;
+  var live=readBox(), P=null;
+  [live, V.pend].forEach(function(x){
+    if(P || !x || x.co===x.init || Date.now()-x.t>120000) return;
+    if(UPD[b.action] && x.no && rn(x.no)===rn(b.no)) P=x;
+    else if(ADD[b.action] && /^(as|ak|c10a)$/.test(x.ctx) && x.name && (x.name===String(b.name||"").trim() || x.name===String(b.keyTask||"").trim())) P=x;
+  });
+  if(!P) return;
+  b.co=P.co; if(P===V.pend) V.pend=null;
+  try{
+    if(UPD[b.action]) setLocal(rn(b.no), P.co, b.action==="updateKey");
+    else if(b.__tmp){ var t=b.__tmp; setTimeout(function(){ (S_().keyTasks||[]).forEach(function(k){ if(k.no===t) k.co=arr(P.co); (k.subs||[]).forEach(function(s){ if(s.no===t) s.co=arr(P.co); }); }); try{ if(S_().tab==="calendar") renderCalendarTab(); }catch(_){} },0); }
+  }catch(_){}
+}
+var _ap=window.apiPost;
+if(typeof _ap==="function") window.apiPost=function(b){ try{ attach(b); }catch(_){} return _ap.apply(this,arguments); };
+V.setCo=function(no, co, isKey){
+  var s=isKey?null:findSub(no), k=isKey?findKey(no):findKeyOfSub(no); if(!s && !k) return;
+  setLocal(no, co, isKey);
+  try{ if(S_().tab==="calendar") renderCalendarTab(); }catch(_){}
+  toast(co?"✓ Người cùng tham gia: "+co:"✓ Đã bỏ người cùng tham gia");
+  apiPost({ action:isKey?"updateKey":"updateSub", no:no, co:co, actor:me(), expect:s?(s.__srvName||s.name||s.subTask||""):(k.__srvName||k.keyTask||"") })
+    .catch(function(e){ toast("⚠️ Chưa lưu được người tham gia: "+(e&&e.message||e)); });
+};
+})();
+</script>
 </body>
 </html>
