@@ -47,6 +47,13 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   ok(r.w>=1100 && /bản nháp/.test(r.rs||'') && r.a, 'hộp Key task rộng ('+r.w+'px), sub-task có cột Kết quả + link');
   ok(await p.evaluate(()=>!!document.querySelector('.v229-kbox')), 'bấm tên Key task ở Cập nhật công việc ⇒ mở riêng hộp Key task');
   if(SHOTS){ const m=await p.$('.modal-box'); await m.screenshot({path:OUT+'/v229_key2.png'}); }
+  /* v23.2: sắp xếp trong hộp Key task */
+  r=await p.evaluate(()=>[...document.querySelectorAll('.v229-sr.hd .v232-sh')].map(x=>x.textContent));
+  ok(r.length===3 && r.some(x=>/Bắt đầu/.test(x)), 'hộp Key task: cột Bắt đầu, 3 cột sắp xếp '+r.join(' | '));
+  await p.evaluate(()=>V229.msort('due')); await p.waitForTimeout(200); await p.evaluate(()=>V229.msort('due')); await p.waitForTimeout(200);
+  r=await p.evaluate(()=>[...document.querySelectorAll('.v229-sr:not(.hd)')].map(x=>x.querySelectorAll('.dl')[1].textContent));
+  ok(r.length<2 || r.every((x,i)=>!i||x==='—'||r[i-1]==='—'||x.split('/').reverse().join('')<=r[i-1].split('/').reverse().join('')), 'bấm Hạn 2 lần ⇒ hạn giảm dần '+r.join(','));
+  await p.evaluate(()=>V229.msort('no'));
   await p.evaluate(()=>closeModal()); await p.waitForTimeout(300);
   const gord=()=>p.evaluate(()=>[...document.querySelectorAll('#detail-list .v229-grp')[0].querySelectorAll('.kt-panel[data-kno]')].map(x=>x.getAttribute('data-kno')));
   const g0=await gord();
@@ -54,6 +61,18 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
     await p.evaluate(()=>renderDetail()); await p.waitForTimeout(500); const g1=await gord();
     ok(g1[0]===g0[g0.length-1], 'đang nhóm: kéo Key task lên đầu nhóm vẫn được, giữ sau khi vẽ lại ('+g1.join(',')+')');
     await p.evaluate(()=>V224.ordReset()); await p.waitForTimeout(400); }
+  /* kéo sub-task bằng ô số thứ tự */
+  const kp=await p.evaluate(()=>{ const pn=[...document.querySelectorAll('#detail-list .kt-panel[data-kno]')].find(x=>x.querySelectorAll('.sub-list>.sub-row').length>=2); return pn&&pn.getAttribute('data-kno'); });
+  const so=()=>p.evaluate(k=>[...document.querySelectorAll('.kt-panel[data-kno="'+k+'"] .sub-list>.sub-row')].map(x=>x.id),kp);
+  const s0=await so();
+  if(s0.length>=2){ await p.evaluate(SYN('#'+s0[s0.length-1].replace('.','\\.')+' .sr-main>.sr-no','#'+s0[0].replace('.','\\.'))); await p.waitForTimeout(500);
+    await p.evaluate(()=>renderDetail()); await p.waitForTimeout(500); const s1=await so();
+    ok(s1[0]===s0[s0.length-1], 'kéo sub-task bằng ô số thứ tự ⇒ lên đầu, giữ sau khi vẽ lại ('+s1.join(',')+')'); }
+  await p.evaluate(()=>V229.dsort('due')); await p.waitForTimeout(500);
+  r=await p.evaluate(()=>{ const out=[]; document.querySelectorAll('#detail-list .sub-list').forEach(sl=>{ const d=[...sl.querySelectorAll(':scope>.sub-row')].map(x=>{ const s=findSub(x.id.slice(4)); return s?String(toISO(effDate(s))||'~'):'~'; }); out.push(d.join(',')); }); return out; });
+  ok(r.every(x=>{ const a=x.split(','); return a.every((v,i)=>!i||a[i-1]<=v); }), 'Sắp xếp "Hạn gần nhất" ⇒ sub-task theo hạn tăng dần '+r.slice(0,3).join(' | '));
+  if(SHOTS) await p.screenshot({path:OUT+'/v232_sort.png'});
+  await p.evaluate(()=>V229.dsort('')); await p.waitForTimeout(400);
   await p.evaluate(()=>V229.allKeys(false)); await p.waitForTimeout(600);
   r=await p.evaluate(()=>document.querySelectorAll('#detail-list .kt-body.open').length);
   ok(r===0, 'Thu gọn tất cả ⇒ chỉ còn dòng Key task');

@@ -8,6 +8,17 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-10-v23.2", version:"v23.2", date:"2026-12-10",
+    title:"Sắp xếp theo hạn / ngày bắt đầu / số thứ tự, kéo sub-task dễ hơn",
+    summary:"Hộp Key task rộng hơn, có cột <b>Bắt đầu</b>, bấm tiêu đề cột để sắp xếp. Trang Cập nhật công việc có nút <b>Sắp xếp</b> (Hạn gần nhất · Ngày bắt đầu · Số thứ tự Key task) và hiện ngày bắt đầu dưới hạn.",
+    items:[
+      { type:"imp", icon:"📂", title:"Hộp Key task: cột Bắt đầu, sắp xếp", text:"Hộp rộng gần hết màn hình. Bảng sub-task có cột <b>Bắt đầu</b>; bấm tiêu đề <b>Sub-task</b> (số thứ tự), <b>Bắt đầu</b> hoặc <b>Hạn</b> để sắp xếp, bấm lần nữa để đảo chiều. App nhớ cách sắp xếp cho lần sau.", img:"updates/v23.2/hop-key-task.jpg" },
+      { type:"new", icon:"⇅", title:"Sắp xếp ở Cập nhật công việc", text:"Nút <b>⇅</b> cạnh Thu gọn / Mở tất cả: <b>Hạn gần nhất</b>, <b>Ngày bắt đầu</b>, <b>Số thứ tự Key task</b> — xếp cả Key task và sub-task bên trong (trong từng nhóm loại việc). Muốn tự xếp: kéo ⋮⋮ như cũ, app tự về <b>Thứ tự tự xếp</b>. Cột Deadline có thêm dòng nhỏ <b>từ dd/mm</b> = ngày bắt đầu.", img:"updates/v23.2/sap-xep.jpg" },
+      { type:"imp", icon:"↕️", title:"Kéo sub-task dễ hơn", text:"Trong 1 Key task, giữ chuột vào <b>số thứ tự sub-task</b> (vd. 25.5) hoặc nút <b>⋮⋮</b> rồi kéo lên / xuống để đổi vị trí. Không còn bị bôi đen chữ khi kéo. Thứ tự lưu trên máy của bạn." }
+    ],
+    en:{ title:"Sort by deadline / start date / number, start dates shown", items:[ { title:"Key task box: Start column, sorting", text:"Wider box with a Start column; click Sub-task, Start or Deadline headers to sort." }, { title:"Sort on the Task update page", text:"⇅ button: nearest deadline, start date, Key task number. Dragging ⋮⋮ switches back to your own order. Start date shown under the deadline." } ] }
+  },
+  {
     id:"2026-12-10-v23.1", version:"v23.1", date:"2026-12-10",
     title:"Hộp Key task to hơn, xem kết quả từng sub-task, sửa lỗi nhóm theo loại việc",
     summary:"Bấm tên Key task ⇒ hộp mở rộng gần hết màn hình; bảng sub-task có thêm cột <b>Kết quả</b> để nắm tình hình mà không phải mở từng việc.",
