@@ -23585,7 +23585,8 @@ if(typeof _rc==="function") window.renderCalendarTab=function(){ var r=_rc.apply
 /* hộp Key task */
 .v229-kbox .v229-kh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 .v229-kbox h3.v229-kt{font-size:17px;color:var(--t-ink,#003047);margin:0 0 10px;line-height:1.35}
-.v229-tag{font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px}
+.v229-tag{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--pale,#F7F9FB);color:var(--sub,#5B6B7B);border:1px solid var(--border,#E6EAEF);display:inline-flex;align-items:center;gap:6px}
+.v229-tag i{width:7px;height:7px;border-radius:50%}
 .v229-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--sub,#5B6B7B);margin-bottom:12px}
 .v229-meta b{color:var(--ink,#1F3347)}
 .v229-big{display:flex;align-items:center;gap:12px;background:var(--t-soft,#F0F7FF);border:1px solid var(--t-line,#CFE2F3);border-radius:12px;padding:12px 14px;margin-bottom:12px}
@@ -23609,6 +23610,31 @@ if(typeof _rc==="function") window.renderCalendarTab=function(){ var r=_rc.apply
 .v229-sr .pg .b{flex:1;height:6px;border-radius:6px;background:#E3EAF2;overflow:hidden}.v229-sr .pg .b i{display:block;height:100%}
 .v229-kbox textarea{width:100%;min-height:70px;border:1.5px solid var(--fld-line,#C3CDD8);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical}
 @media (max-width:720px){ .v229-sr{grid-template-columns:1fr 70px 84px} .v229-sr .pic,.v229-sr .dl.h{display:none} .v229-sr.hd .pic{display:none} }
+/* Cập nhật công việc: cột Loại việc riêng, PIC ghi tên, bỏ vòng tròn người tham gia (góp ý 10/12/2026) */
+#detail-list .kt-pics{display:none!important}
+.v229-type{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;font-weight:700;color:var(--sub,#5B6B7B);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v229-type i{width:7px;height:7px;border-radius:50%;flex:none}
+.v229-type span{overflow:hidden;text-overflow:ellipsis}
+#detail-list .kt-namecell.v182 .kt-l1:not(:has(.od-chip,.v-sync-chip,.v10-pend,.key-self-chip,a.evf)){display:none}
+#tab-detail .kt-head>.v229-type,#tab-detail .kt-head>.kt-namecell{align-self:center}
+@media(min-width:721px){ #tab-detail .sr-main{position:relative} #tab-detail .sr-main .v210-grip{position:absolute;left:-14px;top:50%;transform:translateY(-50%);margin:0!important} }
+#detail-list .kt-namecell .kt-title.v229-open{cursor:pointer}
+#detail-list .kt-namecell .kt-title.v229-open:hover{color:var(--t-pri,#3A5CAA);text-decoration:underline;text-underline-offset:3px}
+#tab-detail .picx-av,#tab-detail .picx-cnt{display:none!important}
+#tab-detail .picx{display:block;min-width:0;max-width:100%}
+#tab-detail .picx .picx-pop{position:static!important;transform:none!important;opacity:1!important;background:none!important;box-shadow:none!important;color:var(--ink,#1F3347)!important;font-size:12.5px!important;font-weight:600!important;padding:0!important;border-radius:0!important;display:block;overflow:hidden;text-overflow:ellipsis;pointer-events:auto!important}
+#tab-detail .picx .picx-pop::after,#tab-detail .picx .picx-pop::before{display:none!important}
+#tab-detail .kt-head>.khm-pic{background:none!important;border:0!important;padding:0!important;min-width:0}
+@media(min-width:721px){
+  #tab-detail .kt-head,#tab-detail .sr-head,#tab-detail .sr-main{grid-template-columns:14px 34px 108px minmax(190px,1.1fr) minmax(260px,2fr) 84px 62px 152px 112px 16px!important}
+  #tab-detail .sr-main.has-pri{grid-template-columns:24px 14px 34px 108px minmax(170px,1.1fr) minmax(240px,2fr) 84px 62px 152px 112px 16px!important}
+  #tab-detail .kt-head.v221-has>.v229-type{grid-row:1 / span 2}
+  #tab-detail .kt-head.v221-has>.v221-ka{grid-column:6 / -1!important}
+}
+@media(max-width:720px){
+  #tab-detail .kt-head>.v229-type{order:1;flex:1 1 calc(100% - 40px);font-size:11.5px}
+  #tab-detail .sr-main>.v229-type{display:none}
+}
 /* Cập nhật công việc: nhóm theo loại việc */
 .v229-tools{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 .v229-btn{height:34px;border:1px solid var(--border,#E6EAEF);background:#fff;border-radius:9px;padding:0 11px;font:inherit;font-size:12.5px;font-weight:700;color:var(--t-ink,#003047);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -23683,13 +23709,13 @@ V.key=function(kno){
     var sp=subPct(s), od=!isDone(s.status)&&!isCancelled(s.status)&&isOverdue(s), pp=picOf(s);
     return '<div class="v229-sr'+(isDone(s.status)||isCancelled(s.status)?' done':'')+'" onclick="V229.sub(\''+J(s.no)+'\')" title="Bấm để cập nhật sub-task">'
       +'<span class="nm">'+es(s.name||s.subTask||"")+(od?'<small>Quá hạn '+(-c10DaysLeft(s))+' ngày</small>':'')+'</span>'
-      +'<span class="pic"><span class="av" style="background:'+avColor(pp)+'">'+es(initials(pp))+'</span>'+es(pp)+'</span>'
+      +'<span class="pic">'+es(pp)+'</span>'
       +'<span class="dl h">'+d(effDate(s))+'</span>'
       +'<span class="pg"><span class="b"><i style="width:'+sp+'%;background:'+pc(sp)+'"></i></span><span style="color:'+pc(sp)+'">'+sp+'%</span></span>'
       +'<span><span class="tc-status '+stMeta(s.status||"To Do").cls+'">'+es(s.status||"To Do")+'</span></span></div>';
   }).join("");
   var h='<div class="modal-box modal-lg"><div class="modal-head"><h3>📂 Key task</h3><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body v229-kbox">'
-    +'<div class="v229-kh"><span class="v229-tag" style="background:'+tc(k.type)+'22;color:'+tc(k.type)+'">'+es(k.type||"Chưa có loại")+'</span><span style="font-size:12px;color:var(--faint,#8A98A8)">#'+es(k.no)+'</span></div>'
+    +'<div class="v229-kh"><span class="v229-tag"><i style="background:'+tc(k.type)+'"></i>'+es(k.type||"Chưa có loại")+'</span><span style="font-size:12px;color:var(--faint,#8A98A8)">#'+es(k.no)+'</span></div>'
     +'<h3 class="v229-kt">'+es(k.keyTask||"")+'</h3>'
     +'<div class="v229-meta"><span>PIC: <b>'+es(picOf(k))+'</b></span>'+(pics.length?'<span>Người làm: <b>'+es(pics.join(", "))+'</b></span>':'')
       +'<span>Bắt đầu: <b>'+d(k.start)+'</b></span><span>Hạn: <b>'+d(effDate(k))+'</b></span></div>'
@@ -23780,7 +23806,33 @@ function group(){
     var gb=g.querySelector(".v229-gb"); arr.forEach(function(x){ gb.appendChild(x.p); });
   });
 }
-function decorateDetail(){ if(S_().tab!=="detail") return; tools(); group(); }
+function tyCell(k){ var s=document.createElement("span"); s.className="v229-type"; if(k){ var t=k.type||""; s.title=t; s.innerHTML=t?'<i style="background:'+tc(t)+'"></i><span>'+es(t)+'</span>':'<span>—</span>'; } return s; }
+function columns(){
+  var list=document.getElementById("detail-list"); if(!list || S_().docTab) return;
+  var hd=document.getElementById("detail-colhead");
+  if(hd && !hd.querySelector(".v229-th")){ var sp=hd.children[1]; if(sp){ var th=document.createElement("span"); th.className="v229-th"; th.textContent="Loại việc"; sp.after(th); } }
+  list.querySelectorAll(".kt-panel[data-kno]").forEach(function(p){
+    var no=p.getAttribute("data-kno"), k=findKey(no), h=p.querySelector(":scope>.kt-head");
+    if(h && !h.querySelector(":scope>.v229-type")){
+      var nc=h.querySelector(":scope>.kt-namecell"), tg=nc&&nc.querySelector(".kt-type-tag");
+      if(tg) tg.remove();
+      if(nc) h.insertBefore(tyCell(k), nc);
+      var tt=nc&&nc.querySelector(".kt-title");
+      if(tt && !tt.__v229){ tt.__v229=1; tt.classList.add("v229-open"); tt.title="Bấm để mở riêng Key task này: tiến độ mọi sub-task, cập nhật kết quả";
+        tt.addEventListener("click",function(e){ e.stopPropagation(); V.key(no); }); tt.addEventListener("dblclick",function(e){ e.stopPropagation(); }); }
+    }
+    p.querySelectorAll(".sr-main").forEach(function(r){
+      if(r.querySelector(":scope>.v229-type")) return;
+      var nw=r.querySelector(":scope>.sr-namewrap"); if(nw){ var e=document.createElement("span"); e.className="v229-type"; r.insertBefore(e, nw); }
+    });
+  });
+}
+function decorateDetail(){ if(S_().tab!=="detail") return; tools(); columns(); group(); }
+/* dòng được vẽ lại riêng lẻ (lưu nhanh…) cũng có ô Loại việc ⇒ không lệch cột */
+(function(){ var q=0; function run(){ q=0; try{ if(S_().tab==="detail") columns(); }catch(_){} }
+  function watch(){ var l=document.getElementById("detail-list"); if(!l || l.__v229o) return; l.__v229o=1;
+    new MutationObserver(function(){ if(!q){ q=1; requestAnimationFrame(run); } }).observe(l,{childList:true,subtree:true}); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",watch); else watch(); setTimeout(watch,3000); })();
 ["renderDetail","renderDetailList"].forEach(function(nm){
   var f=window[nm]; if(typeof f!=="function") return;
   window[nm]=function(){ var r=f.apply(this,arguments); try{ decorateDetail(); }catch(e){ try{ console.warn("v229",e); }catch(_){} } return r; };

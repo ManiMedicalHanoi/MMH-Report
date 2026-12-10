@@ -6,6 +6,11 @@ const OUT=process.env.OUT||(root+'/tools/guide/shots'); fs.mkdirSync(OUT,{recurs
 const http=require('http'), PORT=8875;
 const TY={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json'};
 const srv=http.createServer((q,r)=>{ const f=path.join(root,decodeURIComponent(q.url.split('?')[0])); fs.readFile(f,(e,d)=>{ if(e){r.writeHead(404);r.end();} else {r.writeHead(200,{'Content-Type':TY[path.extname(f)]||'application/octet-stream'});r.end(d);} }); }).listen(PORT);
+const SYN=(sel,toSel)=>`(function(){ var g=document.querySelector(${JSON.stringify(sel)}), t=document.querySelector(${JSON.stringify(toSel)}); var a=g.getBoundingClientRect(), c=t.getBoundingClientRect();
+  var o={bubbles:true,cancelable:true,pointerId:7,button:0,isPrimary:true};
+  g.dispatchEvent(new PointerEvent('pointerdown',Object.assign({clientX:a.x+5,clientY:a.y+8},o)));
+  [0.3,0.6,1].forEach(function(f){ document.dispatchEvent(new PointerEvent('pointermove',Object.assign({clientX:a.x+5,clientY:a.y+8+(c.y+4-a.y-8)*f},o))); });
+  document.dispatchEvent(new PointerEvent('pointerup',Object.assign({clientX:a.x+5,clientY:c.y+4},o))); })()`;
 let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; };
 (async()=>{ const b=await chromium.launch(); const errs=[];
   const ctx=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:SHOTS?2:1,locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'}); const p=await ctx.newPage();
@@ -23,7 +28,29 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   ok(r.grp.length>=1 && r.tools, 'Cập nhật công việc: nhóm theo loại việc '+r.grp.join(' | '));
   ok(new Set(r.al).size===1, 'tên Key task thẳng lề trái (x = '+r.al.join(',')+')');
   await p.evaluate(()=>{ S.detailPics=[]; renderDetail(); }); await p.waitForTimeout(800);
+  r=await p.evaluate(()=>{ const L=el=>Math.round(el.getBoundingClientRect().left);
+    const hd=[...document.querySelectorAll('#detail-colhead>span')], th=document.querySelector('#detail-colhead .v229-th');
+    const kt=[...document.querySelectorAll('#detail-list .kt-head>.v229-type')].map(L), st=[...document.querySelectorAll('#detail-list .sr-main:not(.has-pri)>.v229-type')].map(L);
+    const kn=[...document.querySelectorAll('#detail-list .kt-head>.kt-namecell')].map(L), sn=[...document.querySelectorAll('#detail-list .sr-main:not(.has-pri)>.sr-namewrap')].map(L);
+    const pic=document.querySelector('#detail-list .kt-head .picx-pop'), av=document.querySelector('#detail-list .kt-head .picx-av');
+    return {th:th&&L(th), kt:[...new Set(kt)], st:[...new Set(st)], kn:[...new Set(kn)], sn:[...new Set(sn)], name:th&&L(hd[hd.indexOf(th)+1]),
+      pic:pic&&pic.textContent, picVis:pic&&getComputedStyle(pic).opacity, av:av&&getComputedStyle(av).display,
+      tag:document.querySelectorAll('#detail-list .kt-namecell .kt-type-tag').length, pics:[...document.querySelectorAll('#detail-list .kt-pics')].filter(x=>x.offsetWidth).length}; });
+  ok(r.th && r.kt.length===1 && r.kt[0]===r.th && (!r.st.length || Math.abs(r.st[0]-r.th-16)<=2), 'cột Loại việc thẳng hàng tiêu đề (sub-task thụt 16px như cũ) '+JSON.stringify([r.th,r.kt,r.st]));
+  ok(r.kn.length===1 && r.kn[0]===r.name && (!r.sn.length||Math.abs(r.sn[0]-r.name-16)<=2), 'cột tên Key task / sub-task thẳng hàng '+JSON.stringify([r.name,r.kn,r.sn]));
+  ok(r.pic && r.picVis==='1' && r.av==='none', 'PIC ghi tên ('+r.pic+'), không vòng tròn màu');
+  ok(r.tag===0 && r.pics===0, 'không còn nhãn loại trong ô tên, không còn vòng tròn người tham gia');
   if(SHOTS) await p.screenshot({path:OUT+'/v229_detail.png'});
+  await p.evaluate(()=>document.querySelector('#detail-list .kt-head .kt-title.v229-open').click()); await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>!!document.querySelector('.v229-kbox')), 'bấm tên Key task ở Cập nhật công việc ⇒ mở riêng hộp Key task');
+  if(SHOTS){ const m=await p.$('.modal-box'); await m.screenshot({path:OUT+'/v229_key2.png'}); }
+  await p.evaluate(()=>closeModal()); await p.waitForTimeout(300);
+  const gord=()=>p.evaluate(()=>[...document.querySelectorAll('#detail-list .v229-grp')[0].querySelectorAll('.kt-panel[data-kno]')].map(x=>x.getAttribute('data-kno')));
+  const g0=await gord();
+  if(g0.length>=2){ await p.evaluate(SYN('.kt-panel[data-kno="'+g0[g0.length-1]+'"] .v224-kgrip','.kt-panel[data-kno="'+g0[0]+'"]')); await p.waitForTimeout(600);
+    await p.evaluate(()=>renderDetail()); await p.waitForTimeout(500); const g1=await gord();
+    ok(g1[0]===g0[g0.length-1], 'đang nhóm: kéo Key task lên đầu nhóm vẫn được, giữ sau khi vẽ lại ('+g1.join(',')+')');
+    await p.evaluate(()=>V224.ordReset()); await p.waitForTimeout(400); }
   await p.evaluate(()=>V229.allKeys(false)); await p.waitForTimeout(600);
   r=await p.evaluate(()=>document.querySelectorAll('#detail-list .kt-body.open').length);
   ok(r===0, 'Thu gọn tất cả ⇒ chỉ còn dòng Key task');
