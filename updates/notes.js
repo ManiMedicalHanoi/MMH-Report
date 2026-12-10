@@ -8,6 +8,17 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-10-v23.3", version:"v23.3", date:"2026-12-10",
+    title:"Cột Bắt đầu riêng, cột Trạng thái thẳng hàng, bỏ nút Xem cả key task",
+    summary:"Ngày bắt đầu nay là một cột riêng <b>Bắt đầu</b>, ngay trước <b>Deadline</b> — thay cho dòng nhỏ \"từ dd/mm\".",
+    items:[
+      { type:"imp", icon:"📅", title:"Cột Bắt đầu", text:"<b>Cập nhật công việc</b> ⇒ cột <b>Bắt đầu</b> trước cột Deadline, cho cả Key task và sub-task. Việc chưa có ngày bắt đầu hiện \"—\". Trên điện thoại không hiện cột này.", img:"updates/v23.3/cot-bat-dau.jpg" },
+      { type:"fix", icon:"▦", title:"Cột Trạng thái thẳng hàng", text:"Trạng thái của Key task và sub-task cùng thẳng lề trái của cột, không còn chỗ ra chỗ vào." },
+      { type:"imp", icon:"✕", title:"Bỏ nút Xem cả key task", text:"Bỏ công tắc <b>Xem cả key task</b> trên thanh lọc cho gọn. Muốn xem việc của đồng đội trong Key task mình tham gia: chọn ở bộ lọc <b>Nhân sự</b>." }
+    ],
+    en:{ title:"Separate Start column on the Task update page", items:[ { title:"Start column", text:"A <b>Start</b> column before Deadline for Key tasks and sub-tasks (hidden on phones)." } ] }
+  },
+  {
     id:"2026-12-10-v23.2", version:"v23.2", date:"2026-12-10",
     title:"Sắp xếp theo hạn / ngày bắt đầu / số thứ tự, kéo sub-task dễ hơn",
     summary:"Hộp Key task rộng hơn, có cột <b>Bắt đầu</b>, bấm tiêu đề cột để sắp xếp. Trang Cập nhật công việc có nút <b>Sắp xếp</b> (Hạn gần nhất · Ngày bắt đầu · Số thứ tự Key task) và hiện ngày bắt đầu dưới hạn.",

@@ -69,9 +69,9 @@ TOUR.add([
     { el:".v229-ov", do:function(){ try{ switchTab("overview"); }catch(_){} }, wait:900, t:"Key task cần theo dõi", x:"Mọi Key task trong khoảng thời gian đang chọn (Tuần · Tháng · Từ ngày – Đến ngày), chia theo loại việc. Mỗi dòng có người phụ trách, hạn, tiến độ, số sub-task xong. Bấm 1 dòng để mở riêng Key task đó." },
     { el:".v229-ov .sp", when:function(){ return !!q(".v229-ov .sp"); }, t:"Hiện cả việc đã xong", x:"Mặc định ẩn Key task đã hoàn thành. Bấm để hiện lại. Bấm tên loại việc để gập / mở nhóm." }
    ] },
- { id:"teamsubs", v:7, d:"2026-12-10", g:"Công việc", ic:"task", t:"Cập nhật công việc · việc của tôi", x:"Mặc định chỉ việc của bạn trong tuần này; Key task của người khác chỉ hiện dải tiêu đề gọn; việc bạn giao nằm trong nhóm riêng.",
+ { id:"teamsubs", v:8, d:"2026-12-10", g:"Công việc", ic:"task", t:"Cập nhật công việc · việc của tôi", x:"Mặc định chỉ việc của bạn trong tuần này; Key task của người khác chỉ hiện dải tiêu đề gọn; việc bạn giao nằm trong nhóm riêng.",
    steps:[
-    { el:function(){ return TOUR.find(window.innerWidth<=720?"#v217-bar .sc":"#v189-team"); }, do:function(){ try{ switchTab("detail"); if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem việc của ai",
+    { el:function(){ if(window.innerWidth<=720) return TOUR.find("#v217-bar .sc"); var b=[].filter.call(document.querySelectorAll("#tab-detail .detail-toolbar button"),function(x){ return /Nhân sự|Staff/.test(x.textContent); })[0]; return b||TOUR.find("#tab-detail .detail-toolbar"); }, do:function(){ try{ switchTab("detail"); if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem việc của ai",
       x:"Mặc định chỉ hiện <b>sub-task của bạn</b> trong <b>tuần này</b>. Chọn <b>Cùng Key task với tôi</b> để thấy cả việc đồng đội trong Key task bạn tham gia; trưởng nhóm có thêm <b>Chọn nhân sự</b> và <b>Cả nhóm</b>." },
     { el:".kt-panel.v217-ctx .kt-head", when:function(){ return !!q(".kt-panel.v217-ctx"); }, t:"Key task của người khác", x:"Chỉ hiện tên và người phụ trách để biết việc của bạn thuộc đâu. Phía dưới là <b>sub-task của bạn</b>." },
     { el:".v217-grp", when:function(){ return !!q(".v217-grp"); }, t:"Việc tôi đã tạo / giao", x:"Key task bạn tạo hoặc giao cho người khác (còn mở) nằm gọn ở cuối danh sách. Bấm để xem." },
