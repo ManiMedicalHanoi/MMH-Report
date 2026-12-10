@@ -8,6 +8,17 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-10-v22.8", version:"v22.8", date:"2026-12-10",
+    title:"Lịch làm việc: Tuần xem theo giờ như Google Calendar, kéo thả để đổi giờ",
+    summary:"Nút <b>Tuần</b> nay là lịch theo giờ: việc xếp đúng khung giờ, việc trước – việc sau. Kéo chuột để chọn giờ thêm việc, kéo mép dưới để kéo dài, kéo thẻ để đổi giờ hoặc dời ngày.",
+    items:[
+      { type:"imp", icon:"🗓️", title:"Tuần = lịch theo giờ", text:"<b>Lịch làm việc</b> ⇒ <b>Tuần</b>: việc có <b>Giờ làm</b> nằm đúng khung giờ, việc chưa có giờ ở dải <b>Cả ngày</b> phía trên, đầu mỗi cột ghi giờ còn trống. Bỏ nút \"Tuần theo giờ\" (đã gộp vào Tuần). Trên điện thoại, Tuần vẫn là danh sách theo ngày, thẻ có giờ và xếp theo giờ.", img:"updates/v22.8/keo-sang-ngay.jpg" },
+      { type:"new", icon:"🖱️", title:"Kéo chọn giờ để thêm việc", text:"Kéo chuột trên chỗ trống của một ngày (vd. 13:00 – 14:30) ⇒ thả ra là mở hộp <b>Thêm việc</b> có sẵn ngày và giờ, chỉ cần gõ tên việc. Bấm 1 lần vào chỗ trống vẫn thêm việc 1 tiếng như cũ.", img:"updates/v22.8/keo-chon.jpg" },
+      { type:"new", icon:"↕️", title:"Kéo dài, di chuyển việc", text:"Kéo <b>mép dưới</b> thẻ để kéo dài / rút ngắn (bước 15 phút). Kéo <b>cả thẻ</b> lên / xuống để đổi giờ, sang cột ngày khác để dời ngày (việc 1 ngày dời luôn hạn). Dời sang sau hạn cũ thì cần xin gia hạn như bình thường.", img:"updates/v22.8/keo-dai.jpg" },
+      { type:"imp", icon:"🕘", title:"Tháng: hiện giờ, xếp theo giờ", text:"Ở kiểu xem <b>Tháng</b>, việc có giờ hiện giờ bắt đầu và xếp trước, theo thứ tự giờ trong ngày." }
+    ]
+  },
+  {
     id:"2026-12-08-v22.7", version:"v22.7", date:"2026-12-08",
     title:"Báo cáo KPI: tỷ lệ nhỏ (MIR) hiện đúng số",
     summary:"Mục tiêu / Thực tế dạng % rất nhỏ (Message Inquiry Rate 0,30% · 0,40%) không còn bị làm tròn thành 0%.",

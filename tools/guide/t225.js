@@ -33,7 +33,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   if(SHOTS){ fs.mkdirSync(root+'/tools/guide/shots',{recursive:true}); await p.evaluate(()=>closeModal()); await p.waitForTimeout(200); await p.screenshot({path:root+'/tools/guide/shots/v225_month.png'}); }
   await p.evaluate(()=>closeModal());
   await p.evaluate(()=>{ c10View('week'); }); await p.waitForTimeout(800);
-  m=await cnt('.c10-week .c10-wc[data-day]');
+  m=await cnt('.v224-ad [data-day]');
   ok(Object.keys(m).length===7 && !Object.values(m).some(a=>a.some(t=>/Bleaching|National|Demo D/.test(t))), 'Tuần 07–13/12: không còn sự kiện lặp mỗi ngày');
   ok(has('2026-12-10',/Demo Expo/) && has('2026-12-12',/Demo Expo/), 'Tuần: sự kiện 10–12/12 vẫn hiện đúng');
   if(SHOTS) await p.screenshot({path:root+'/tools/guide/shots/v225_week.png'});

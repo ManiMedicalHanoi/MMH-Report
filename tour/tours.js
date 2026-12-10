@@ -108,16 +108,16 @@ TOUR.add([
       t:"Xem trước email", x:"Mục tiêu, số câu, nhóm câu hỏi, link khảo sát, link kết quả và nguyên văn email: To <b>Thương, Trang</b> · CC <b>Tuyên, Nguyễn Hà</b>, kèm mã QR (PNG, SVG)." },
     { el:"#svm-ft", t:"Xác nhận & gửi", x:"Bấm <b>Xác nhận hoàn thành &amp; gửi email</b> ⇒ <b>Gửi email</b>. Email đi và task trên Report Hub tự chuyển <b>Completed</b>. Chỉ người tạo khảo sát hoặc Admin / Giám đốc / Trưởng bộ phận gửi được." }
    ] },
- { id:"calendar", v:5, d:"2026-12-07", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo ngày / tuần theo giờ / tuần / tháng, giờ trống, sự kiện MKT, lọc người, việc quá hạn.",
+ { id:"calendar", v:6, d:"2026-12-10", g:"Công việc", ic:"cal", t:"Lịch làm việc", x:"Xem việc theo ngày / tuần (theo giờ) / tháng, giờ trống, kéo thả đổi giờ, sự kiện MKT, lọc người, việc quá hạn.",
    steps:[
     { el:function(){ var b=q("[onclick=\"c10Face('cal')\"]"); return b&&b.parentElement; }, do:cal, t:"Hôm nay và Pending", x:"<b>Today task</b> = việc theo lịch. <b>Pending</b> = việc còn tồn, chưa xong." },
     { el:"[onclick=\"c10Nav(0)\"]", t:"Chuyển tuần", x:"Dùng ‹ › để lùi / tới, bấm <b>Hôm nay</b> để quay về tuần hiện tại." },
     { el:".c10-pbtn", t:"Xem của ai", x:"Chọn <b>Chỉ tôi</b> hoặc thêm người khác (theo quyền của bạn). Danh sách có ô <b>Tìm nhân sự</b>, người có việc trong kỳ xếp trước." },
-    { el:function(){ var b=q("[onclick=\"c10View('month')\"]"); return b&&b.parentElement; }, t:"Kiểu xem", x:"<b>Ngày</b> và <b>Tuần theo giờ</b> = lịch theo giờ như Google Calendar: việc có giờ làm hiện đúng khung giờ, xem riêng mình thì vùng xanh nhạt là <b>giờ trống</b> (8:00–17:30). Ngoài ra có <b>Tuần</b>, <b>Tháng</b>, <b>Danh sách</b>."  },
-    { el:".v224-col", when:function(){ return !!q(".v224-col"); }, do:function(){ try{ cal(); c10View("day"); }catch(_){} }, wait:700, t:"Đặt giờ cho việc", x:"Bấm vào chỗ trống trong cột ngày để thêm việc đúng giờ đó. Kéo thẻ việc lên / xuống để đổi giờ. Khi sửa việc có thêm ô <b>Giờ làm (từ – đến)</b>, không bắt buộc." },
+    { el:function(){ var b=q("[onclick=\"c10View('month')\"]"); return b&&b.parentElement; }, t:"Kiểu xem", x:"<b>Ngày</b> và <b>Tuần</b> = lịch theo giờ như Google Calendar: việc có giờ làm hiện đúng khung giờ (việc trước, việc sau), việc chưa có giờ ở dải <b>Cả ngày</b>; xem riêng mình thì vùng xanh nhạt là <b>giờ trống</b> (8:00–17:30). Ngoài ra có <b>Tháng</b>, <b>Danh sách</b>."  },
+    { el:".v224-col", when:function(){ return !!q(".v224-col"); }, do:function(){ try{ cal(); c10View("week"); }catch(_){} }, wait:700, t:"Đặt giờ, kéo thả", x:"<b>Kéo chuột</b> trên chỗ trống để chọn khoảng giờ ⇒ thả ra là thêm việc đúng giờ đó (bấm 1 lần = 1 tiếng). <b>Kéo mép dưới</b> thẻ để kéo dài / rút ngắn. <b>Kéo thẻ</b> lên / xuống để đổi giờ, sang cột khác để dời ngày. Khi sửa việc có ô <b>Giờ làm (từ – đến)</b>, không bắt buộc." },
     { el:".v224-evtog", when:function(){ return !!q(".v224-evtog"); }, do:calOpt, wait:400, t:"Sự kiện MKT", x:"Bật để hiện lịch sự kiện (file MKT Offline + app Sự kiện MKT) trên lịch. Bấm thẻ <b>SK</b> để xem chi tiết sự kiện." },
     { el:".c10-odbtn", do:calOpt, wait:400, t:"Việc quá hạn", x:"Việc quá hạn không rải trên lịch mà gom ở nút đỏ này. Bấm để xem và xử lý." },
-    { el:".v219-dadd", t:"Thêm việc vào ngày", x:"Bấm dấu <b>+</b> cạnh tên ngày để tạo việc đúng ngày đó. Trên điện thoại, ngày không có việc thu gọn thành 1 dòng." }
+    { el:".v224-hd", when:function(){ return !!q(".v224-hd"); }, t:"Xem 1 ngày", x:"Bấm tên ngày trên đầu cột để xem riêng ngày đó (chế độ <b>Ngày</b>), dòng <b>Trống</b> cho biết giờ còn rảnh." }
    ] },
  { id:"mmhcal", v:1, d:"2026-10-11", g:"Lịch & sự kiện", ic:"cal", t:"MMH Calendar", x:"Lịch chung: công tác, đào tạo, sự kiện offline, bài đăng.",
    steps:[
