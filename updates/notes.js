@@ -8,6 +8,15 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-10-v22.9", version:"v22.9", date:"2026-12-10",
+    title:"Total KPI: tỷ lệ nhỏ (MIR) hiện đúng số",
+    summary:"Thực tế / Mục tiêu dạng % dưới 10% ở <b>Total KPI</b> hiện 2 chữ số thập phân; máy chủ KPI nay giữ số thật (không làm tròn khi tính).",
+    items:[
+      { type:"fix", icon:"✓", title:"MIR 0,03% không còn thành 0%", text:"<b>Total KPI</b> ▸ KPI công ty / Thành viên ⇒ tỷ lệ dưới 10% hiện 2 chữ số thập phân (vd. 0.03%)." }
+    ],
+    en:{ title:"Total KPI: small rates (MIR) shown correctly", items:[ { title:"MIR 0.03% no longer shows 0%", text:"Rates below 10% in Total KPI keep 2 decimals." } ] }
+  },
+  {
     id:"2026-12-10-v22.8", version:"v22.8", date:"2026-12-10",
     title:"Lịch làm việc: Tuần xem theo giờ như Google Calendar, kéo thả để đổi giờ",
     summary:"Nút <b>Tuần</b> nay là lịch theo giờ: việc xếp đúng khung giờ, việc trước – việc sau. Kéo chuột để chọn giờ thêm việc, kéo mép dưới để kéo dài, kéo thẻ để đổi giờ hoặc dời ngày.",
