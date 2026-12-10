@@ -64,6 +64,12 @@ TOUR.add([
     { el:".ref-btn", do:q10, t:"File tham chiếu", x:"Đính kèm file (báo giá, slide, ảnh…) để người khác mở ngay từ thẻ việc." },
     { el:"#q10-save", do:q10, t:"Lưu", x:"Bấm <b>Lưu</b>. Thẻ cập nhật ngay, mạng yếu thì app tự gửi lại." }
    ] },
+ { id:"gantt", v:1, d:"2026-12-10", g:"Công việc", ic:"task", t:"Xem tiến độ dạng Gantt", x:"Thanh từ ngày bắt đầu đến hạn, phần đậm là % đã xong; xem theo ngày / tuần / tháng.",
+   steps:[
+    { el:".v234-gb", do:function(){ try{ switchTab("detail"); if(window.V234) V234.off(); renderDetail(); }catch(_){} }, wait:900, when:function(){ return window.innerWidth>720 || !!q(".v234-gb"); }, t:"Nút Gantt", x:"Ở <b>Cập nhật công việc</b>, bấm <b>Gantt</b> (cạnh Danh sách · Lịch tháng). Bấm <b>Danh sách</b> để quay lại." },
+    { el:".v234-seg", do:function(){ try{ localStorage.setItem("mmh_v234_on","1"); renderDetail(); }catch(_){} }, wait:900, t:"Ngày · Tuần · Tháng", x:"Chọn thang thời gian. <b>Hôm nay</b> cuộn về ngày hiện tại; <b>Thu gọn</b> chỉ còn Key task." },
+    { el:".v234-sc", t:"Đọc biểu đồ", x:"Thanh xanh đậm = Key task, bên dưới là sub-task. Phần đậm = % đã xong; xám = chưa làm, xanh dương = đang làm, xanh lá = xong; viền đỏ = quá hạn; vạch đỏ = hôm nay. Bấm thanh để cập nhật việc." }
+   ] },
  { id:"keyfollow", v:1, d:"2026-12-10", g:"Công việc", ic:"task", t:"Tổng quan · Key task cần theo dõi", x:"Danh sách Key task theo loại việc, theo tuần / tháng / khoảng ngày đang chọn ở Tổng quan.",
    steps:[
     { el:".v229-ov", do:function(){ try{ switchTab("overview"); }catch(_){} }, wait:900, t:"Key task cần theo dõi", x:"Mọi Key task trong khoảng thời gian đang chọn (Tuần · Tháng · Từ ngày – Đến ngày), chia theo loại việc. Mỗi dòng có người phụ trách, hạn, tiến độ, số sub-task xong. Bấm 1 dòng để mở riêng Key task đó." },
@@ -71,7 +77,7 @@ TOUR.add([
    ] },
  { id:"teamsubs", v:8, d:"2026-12-10", g:"Công việc", ic:"task", t:"Cập nhật công việc · việc của tôi", x:"Mặc định chỉ việc của bạn trong tuần này; Key task của người khác chỉ hiện dải tiêu đề gọn; việc bạn giao nằm trong nhóm riêng.",
    steps:[
-    { el:function(){ if(window.innerWidth<=720) return TOUR.find("#v217-bar .sc"); var b=[].filter.call(document.querySelectorAll("#tab-detail .detail-toolbar button"),function(x){ return /Nhân sự|Staff/.test(x.textContent); })[0]; return b||TOUR.find("#tab-detail .detail-toolbar"); }, do:function(){ try{ switchTab("detail"); if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem việc của ai",
+    { el:function(){ if(window.innerWidth<=720) return TOUR.find("#v217-bar .sc"); var b=[].filter.call(document.querySelectorAll("#tab-detail .detail-toolbar button"),function(x){ return /Nhân sự|Staff/.test(x.textContent); })[0]; return b||TOUR.find("#tab-detail .detail-toolbar"); }, do:function(){ try{ switchTab("detail"); if(window.V234 && V234.on()){ V234.off(); renderDetail(); } if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem việc của ai",
       x:"Mặc định chỉ hiện <b>sub-task của bạn</b> trong <b>tuần này</b>. Chọn <b>Cùng Key task với tôi</b> để thấy cả việc đồng đội trong Key task bạn tham gia; trưởng nhóm có thêm <b>Chọn nhân sự</b> và <b>Cả nhóm</b>." },
     { el:".kt-panel.v217-ctx .kt-head", when:function(){ return !!q(".kt-panel.v217-ctx"); }, t:"Key task của người khác", x:"Chỉ hiện tên và người phụ trách để biết việc của bạn thuộc đâu. Phía dưới là <b>sub-task của bạn</b>." },
     { el:".v217-grp", when:function(){ return !!q(".v217-grp"); }, t:"Việc tôi đã tạo / giao", x:"Key task bạn tạo hoặc giao cho người khác (còn mở) nằm gọn ở cuối danh sách. Bấm để xem." },
