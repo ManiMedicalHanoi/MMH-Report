@@ -30,7 +30,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   let r=await p.evaluate(()=>({seg:[...document.querySelectorAll('#tab-calendar .c10-seg button')].map(x=>x.textContent).join('|'), grid:!!document.querySelector('.v224-tg.dy'),
     its:[...document.querySelectorAll('.v224-it')].map(x=>x.getAttribute('data-tno')+'@'+x.querySelector('.tt').textContent), free:(document.querySelector('.v224-free')||{}).textContent||'', now:!!document.querySelector('.v224-now'),
     h2:document.querySelector('#tab-calendar .c10-head h2').textContent, ev:document.querySelectorAll('.v224-ad .v224-evc').length}));
-  ok(/Ngày\|Tuần theo giờ\|Tuần\|Tháng\|Danh sách/.test(r.seg), tag+'nút chế độ: '+r.seg);
+  ok(/^Ngày\|Tuần\|Tháng\|Danh sách$/.test(r.seg), tag+'nút chế độ: '+r.seg);
   ok(r.grid && r.its.length===3, tag+'Ngày: lưới giờ có 3 việc có giờ ('+r.its.join(', ')+')');
   ok(/09:00–10:30/.test(r.its.join()) && /Trống:/.test(r.free) && /11:30–14:00/.test(r.free), tag+'giờ trống trong ngày: '+r.free);
   ok(r.now && /03\/12/.test(r.h2), tag+'vạch giờ hiện tại + tiêu đề ngày ('+r.h2+')');
@@ -61,10 +61,10 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   /* Tuần theo giờ + sự kiện MKT */
   await p.evaluate(()=>{ C10.ref=new Date('2026-12-03T00:00:00'); c10View('tweek'); }); await p.waitForTimeout(800);
   r=await p.evaluate(()=>({cols:document.querySelectorAll('#v224-bd .v224-col').length, ev:[...document.querySelectorAll('.v224-ad .v224-evc')].map(x=>x.closest('[data-day]').getAttribute('data-day')).join(',')}));
-  ok(r.cols===7, tag+'Tuần theo giờ: 7 cột ngày');
-  ok(/2026-12-04/.test(r.ev), tag+'sự kiện MKT ở dải Cả ngày ('+r.ev+')');
+  ok(mob ? r.cols===0 : r.cols===7, tag+(mob?'điện thoại: Tuần giữ dạng danh sách theo ngày (v22.8)':'Tuần theo giờ: 7 cột ngày'));
+  ok(mob || /2026-12-04/.test(r.ev), tag+'sự kiện MKT ở dải Cả ngày ('+r.ev+')');
   if(SHOTS) await p.screenshot({path:root+'/tools/guide/shots/v224_week'+(mob?'_m':'')+'.png'});
-  await p.evaluate(()=>{ [...document.querySelectorAll('.v224-ad .v224-evc')].find(x=>/Jizai/.test(x.textContent)).click(); }); await p.waitForTimeout(400);
+  await p.evaluate(()=>{ [...document.querySelectorAll('.v224-ad .v224-evc, .c10-week .v224-evc')].find(x=>/Jizai/.test(x.textContent)).click(); }); await p.waitForTimeout(400);
   r=await p.evaluate(()=>{ const m=document.querySelector('.v224-evbox'); return m?m.textContent:''; });
   ok(/Jizai_Workshop/.test(r) && /Nam Dung/.test(r) && /Fixed/.test(r), tag+'bấm sự kiện ⇒ chi tiết (đối tác, trạng thái)');
   if(SHOTS && !mob) await p.screenshot({path:root+'/tools/guide/shots/v224_ev.png'});
@@ -79,7 +79,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   await p.evaluate(()=>V224.evToggle(true));
   /* Tuần (thẻ) vẫn chạy + có sự kiện */
   await p.evaluate(()=>{ c10View('week'); }); await p.waitForTimeout(500);
-  ok(await p.evaluate(()=>!!document.querySelector('.c10-week .c10-wc[data-day="2026-12-04"] .v224-evc')), tag+'Tuần (dạng thẻ) cũng có sự kiện MKT');
+  ok(await p.evaluate(()=>!!document.querySelector('.v224-ad [data-day="2026-12-04"] .v224-evc, .c10-week .c10-wc[data-day="2026-12-04"] .v224-evc')), tag+'Tuần có sự kiện MKT');
   /* hộp Sửa sub-task có ô Giờ làm */
   await p.evaluate(()=>openEdit('21.2')); await p.waitForTimeout(300);
   r=await p.evaluate(()=>({a:(document.getElementById('v224-ta')||{}).value}));
