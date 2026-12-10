@@ -6889,10 +6889,16 @@ function openEditKey(kno){
 function saveEditKey(kno){
   var _n=$("ek-name").value.trim(), _t=$("ek-type").value, _pic=$("ek-pic").value;
   var _s=$("ek-start").value, _p=$("ek-planned").value;
+  /* ⭐ v23.4 (10/12/2026): ô "Hạn" hiện revised||planned — key đã có hạn sửa đổi (cột Revised) thì đổi hạn phải ghi vào Revised,
+     trước đây luôn ghi Planned ⇒ Revised cũ vẫn đè, sửa bao nhiêu lần hạn vẫn như cũ (Giám đốc báo 10/12/2026). */
+  var _k0=(S.keyTasks||[]).filter(function(x){return x.no===kno;})[0]||{}, _f=toISO(_k0.revised||"")?"revised":"planned";
+  if(_p && _p===toISO(_k0.revised||_k0.planned||"")) _f="";      /* không đổi hạn ⇒ không gửi trường hạn */
   $("ek-save").disabled=true;
-  localPatchKey(kno,{ keyTask:_n, type:_t, pic:_pic, start:_s, planned:_p });
+  var _lp={ keyTask:_n, type:_t, pic:_pic, start:_s }; if(_f) _lp[_f]=_p;
+  localPatchKey(kno,_lp);
   closeModal(); toast("✓ Đã lưu");
-  apiPost({action:"updateKey",no:kno,keyTask:_n,type:_t,pic:_pic,start:_s,planned:_p,expect:S._ekExpect||srvNameOf(kno)})
+  var _bd={action:"updateKey",no:kno,keyTask:_n,type:_t,pic:_pic,start:_s,expect:S._ekExpect||srvNameOf(kno)}; if(_f) _bd[_f]=_p;
+  apiPost(_bd)
     .then(function(){ softRefreshLater(); })
     .catch(function(e){ toast("⚠️ "+e.message); softRefreshLater(); });
 }
