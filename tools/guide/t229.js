@@ -38,6 +38,10 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
       tag:document.querySelectorAll('#detail-list .kt-namecell .kt-type-tag').length, pics:[...document.querySelectorAll('#detail-list .kt-pics')].filter(x=>x.offsetWidth).length}; });
   ok(r.th && r.kt.length===1 && r.kt[0]===r.th && (!r.st.length || Math.abs(r.st[0]-r.th)<=1), 'cột Loại việc thẳng hàng tiêu đề (cả sub-task) '+JSON.stringify([r.th,r.kt,r.st]));
   ok(r.kn.length===1 && r.kn[0]===r.name && (!r.sn.length||Math.abs(r.sn[0]-r.name)<=1), 'cột tên Key task / sub-task thẳng hàng '+JSON.stringify([r.name,r.kn,r.sn]));
+  r.sd=await p.evaluate(()=>{ const L=el=>Math.round(el.getBoundingClientRect().left); const th=document.querySelector('#detail-colhead .v233-th');
+    return {th:th&&L(th), k:[...new Set([...document.querySelectorAll('#detail-list .kt-head>.v233-sd')].map(L))], s:[...new Set([...document.querySelectorAll('#detail-list .sr-main:not(.has-pri)>.v233-sd')].map(L))],
+      st:document.querySelectorAll('#detail-list .v232-st').length, txt:(document.querySelector('#detail-list .sr-main>.v233-sd')||{}).textContent}; });
+  ok(r.sd.th && r.sd.k.length===1 && r.sd.k[0]===r.sd.th && (!r.sd.s.length || r.sd.s[0]===r.sd.th) && r.sd.st===0 && /\d\d\/\d\d/.test(r.sd.txt||''), 'cột Bắt đầu riêng, thẳng hàng tiêu đề '+JSON.stringify(r.sd));
   ok(r.pic && r.picVis==='1' && r.av==='none', 'PIC ghi tên ('+r.pic+'), không vòng tròn màu');
   ok(r.tag===0 && r.pics===0, 'không còn nhãn loại trong ô tên, không còn vòng tròn người tham gia');
   if(SHOTS) await p.screenshot({path:OUT+'/v229_detail.png'});
