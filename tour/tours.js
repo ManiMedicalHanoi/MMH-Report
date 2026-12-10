@@ -53,9 +53,10 @@ TOUR.add([
     { el:function(){ var a=document.querySelectorAll(".kt-panel"); for(var i=0;i<a.length;i++){ if(/Internal Meeting|MMH Monthly Meeting/.test(a[i].textContent)) return a[i].querySelector(".kt-head")||a[i]; } return null; }, t:"Key task họp chung", x:"Họp nội bộ tháng chỉ có 3 nhóm: <b>Internal Meeting MMYYYY · Dental Sales / Surgical Sales / Marketing</b>. Họp toàn công ty: 1 key <b>MMH Monthly Meeting FYxx</b> cho cả kỳ, mỗi tháng 1 sub-task (vd. <b>202610</b>)." },
     { el:"#ads-drop", do:function(){ try{ ADS.open(); }catch(_){} }, wait:700, when:function(){ return !!(window.ADS && ADS.can && ADS.can()); }, t:{vi:"MIR quảng cáo Facebook",en:"Facebook Ads MIR"}, x:{vi:"Thanh bên ▸ Liên kết ▸ <b>Quảng cáo · MIR</b> ▸ chọn file xuất từ Ads Manager ⇒ mỗi chiến dịch thành 1 dòng ADS REPORT (Tiếp cận, Kết quả, MIR), tab KPI MIR report tự cập nhật.",en:"Sidebar ▸ Links ▸ <b>Facebook Ads · MIR</b> ▸ choose the Ads Manager export ⇒ each campaign becomes one ADS REPORT row (reach, results, MIR) and KPI MIR report is updated."} }
    ] },
- { id:"update", v:2, d:"2026-10-13", g:"Công việc", ic:"task", t:"Cập nhật tiến độ việc", x:"Đổi trạng thái, % hoàn thành, kết quả và file đính kèm.",
+ { id:"update", v:3, d:"2026-12-10", g:"Công việc", ic:"task", t:"Cập nhật tiến độ việc", x:"Đổi trạng thái, % hoàn thành, kết quả và file đính kèm.",
    steps:[
     { el:".c10-card", do:function(){ cal(); for(var i=0;i<6 && !q(".c10-card");i++){ try{ c10Nav(-1); }catch(_){ break; } } }, wait:400, t:"Thẻ công việc", x:"Mỗi thẻ là một việc. Viền đỏ = quá hạn. Bấm vào thẻ (hoặc biểu tượng bút) để cập nhật." },
+    { el:".q10-meta .v229-klink", do:q10, wait:500, when:function(){ return !!q(".q10-meta .v229-klink"); }, t:"Thuộc Key task nào", x:"Bấm dòng 📂 tên Key task để xem cả Key task: tiến độ tổng và mọi sub-task bên trong." },
     { el:"#q10-st", do:q10, wait:500, t:"Trạng thái", x:"Chọn <b>To Do</b>, <b>Đang làm</b>, <b>Xong</b> hoặc <b>Huỷ</b>." },
     { el:"#q10-steps", do:q10, t:"Phần trăm hoàn thành", x:"Bấm nhanh 0 – 25 – 50 – 75 – 100% hoặc kéo thanh trượt phía trên." },
     { el:"#q10-due", do:q10, t:"Hạn", x:"Đổi hạn nếu kế hoạch thay đổi. Báo cáo tuần ghi nhận hạn mới." },
@@ -63,12 +64,19 @@ TOUR.add([
     { el:".ref-btn", do:q10, t:"File tham chiếu", x:"Đính kèm file (báo giá, slide, ảnh…) để người khác mở ngay từ thẻ việc." },
     { el:"#q10-save", do:q10, t:"Lưu", x:"Bấm <b>Lưu</b>. Thẻ cập nhật ngay, mạng yếu thì app tự gửi lại." }
    ] },
- { id:"teamsubs", v:4, d:"2026-12-07", g:"Công việc", ic:"task", t:"Cập nhật công việc · việc của tôi", x:"Mặc định chỉ việc của bạn trong tuần này; Key task của người khác chỉ hiện dải tiêu đề gọn; việc bạn giao nằm trong nhóm riêng.",
+ { id:"keyfollow", v:1, d:"2026-12-10", g:"Công việc", ic:"task", t:"Tổng quan · Key task cần theo dõi", x:"Danh sách Key task theo loại việc, theo tuần / tháng / khoảng ngày đang chọn ở Tổng quan.",
+   steps:[
+    { el:".v229-ov", do:function(){ try{ switchTab("overview"); }catch(_){} }, wait:900, t:"Key task cần theo dõi", x:"Mọi Key task trong khoảng thời gian đang chọn (Tuần · Tháng · Từ ngày – Đến ngày), chia theo loại việc. Mỗi dòng có người phụ trách, hạn, tiến độ, số sub-task xong. Bấm 1 dòng để mở riêng Key task đó." },
+    { el:".v229-ov .sp", when:function(){ return !!q(".v229-ov .sp"); }, t:"Hiện cả việc đã xong", x:"Mặc định ẩn Key task đã hoàn thành. Bấm để hiện lại. Bấm tên loại việc để gập / mở nhóm." }
+   ] },
+ { id:"teamsubs", v:5, d:"2026-12-10", g:"Công việc", ic:"task", t:"Cập nhật công việc · việc của tôi", x:"Mặc định chỉ việc của bạn trong tuần này; Key task của người khác chỉ hiện dải tiêu đề gọn; việc bạn giao nằm trong nhóm riêng.",
    steps:[
     { el:function(){ return TOUR.find(window.innerWidth<=720?"#v217-bar .sc":"#v189-team"); }, do:function(){ try{ switchTab("detail"); if(!q(".sub-row")){ setDetailTime("all"); renderDetail(); } }catch(_){} }, wait:900, t:"Xem việc của ai",
       x:"Mặc định chỉ hiện <b>sub-task của bạn</b> trong <b>tuần này</b>. Chọn <b>Cùng Key task với tôi</b> để thấy cả việc đồng đội trong Key task bạn tham gia; trưởng nhóm có thêm <b>Chọn nhân sự</b> và <b>Cả nhóm</b>." },
     { el:".kt-panel.v217-ctx .kt-head", when:function(){ return !!q(".kt-panel.v217-ctx"); }, t:"Key task của người khác", x:"Chỉ hiện tên và người phụ trách để biết việc của bạn thuộc đâu. Phía dưới là <b>sub-task của bạn</b>." },
     { el:".v217-grp", when:function(){ return !!q(".v217-grp"); }, t:"Việc tôi đã tạo / giao", x:"Key task bạn tạo hoặc giao cho người khác (còn mở) nằm gọn ở cuối danh sách. Bấm để xem." },
+    { el:".v229-tools", when:function(){ return !!q(".v229-tools"); }, t:"Nhóm theo loại việc · thu gọn", x:"<b>Nhóm theo loại việc</b> gom Key task theo loại (Plan, Marketing-Event…), đầu nhóm có số việc quá hạn và tiến độ trung bình. <b>Thu gọn tất cả</b> chỉ còn dòng Key task; bấm tên nhóm để gập / mở riêng nhóm đó." },
+    { el:"#detail-list .kt-title.v229-open", when:function(){ return !!q("#detail-list .kt-title.v229-open"); }, t:"Mở riêng 1 Key task", x:"Bấm <b>tên Key task</b> ⇒ hộp riêng: tiến độ tổng, mọi sub-task (bấm 1 dòng để cập nhật), ô ghi kết quả chung, nút Thêm sub-task. Bấm mũi tên đầu dòng để mở / gập danh sách sub-task như cũ." },
     { el:".v224-kgrip", when:function(){ return window.innerWidth>720 && !!q(".v224-kgrip"); }, t:"Kéo đổi vị trí Key task", x:"Giữ biểu tượng ⋮⋮ ở đầu Key task rồi kéo lên / xuống để xếp theo ý bạn. Bấm <b>Về thứ tự mặc định</b> để trả lại." },
     { el:".v210-grip", when:function(){ return window.innerWidth>720 && !!q(".v210-grip"); }, t:"Kéo đổi thứ tự", x:"Giữ biểu tượng ⋮⋮ cạnh số thứ tự rồi kéo lên / xuống để xếp sub-task theo ý bạn. Thứ tự lưu trên máy của bạn." },
     { el:".sub-row .sr-main", t:"Cập nhật kết quả", x:"Bấm vào dòng để mở hộp sửa (trạng thái, %, hạn, kết quả). Ô kết quả cạnh tên việc sửa thẳng được." }

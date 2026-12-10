@@ -36,8 +36,8 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
     return {th:th&&L(th), kt:[...new Set(kt)], st:[...new Set(st)], kn:[...new Set(kn)], sn:[...new Set(sn)], name:th&&L(hd[hd.indexOf(th)+1]),
       pic:pic&&pic.textContent, picVis:pic&&getComputedStyle(pic).opacity, av:av&&getComputedStyle(av).display,
       tag:document.querySelectorAll('#detail-list .kt-namecell .kt-type-tag').length, pics:[...document.querySelectorAll('#detail-list .kt-pics')].filter(x=>x.offsetWidth).length}; });
-  ok(r.th && r.kt.length===1 && r.kt[0]===r.th && (!r.st.length || Math.abs(r.st[0]-r.th-16)<=2), 'cột Loại việc thẳng hàng tiêu đề (sub-task thụt 16px như cũ) '+JSON.stringify([r.th,r.kt,r.st]));
-  ok(r.kn.length===1 && r.kn[0]===r.name && (!r.sn.length||Math.abs(r.sn[0]-r.name-16)<=2), 'cột tên Key task / sub-task thẳng hàng '+JSON.stringify([r.name,r.kn,r.sn]));
+  ok(r.th && r.kt.length===1 && r.kt[0]===r.th && (!r.st.length || Math.abs(r.st[0]-r.th)<=1), 'cột Loại việc thẳng hàng tiêu đề (cả sub-task) '+JSON.stringify([r.th,r.kt,r.st]));
+  ok(r.kn.length===1 && r.kn[0]===r.name && (!r.sn.length||Math.abs(r.sn[0]-r.name)<=1), 'cột tên Key task / sub-task thẳng hàng '+JSON.stringify([r.name,r.kn,r.sn]));
   ok(r.pic && r.picVis==='1' && r.av==='none', 'PIC ghi tên ('+r.pic+'), không vòng tròn màu');
   ok(r.tag===0 && r.pics===0, 'không còn nhãn loại trong ô tên, không còn vòng tròn người tham gia');
   if(SHOTS) await p.screenshot({path:OUT+'/v229_detail.png'});
