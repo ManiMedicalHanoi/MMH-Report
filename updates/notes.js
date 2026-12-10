@@ -8,6 +8,15 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-10-v23.4", version:"v23.4", date:"2026-12-10",
+    title:"Sửa lỗi đổi hạn Key task không lưu",
+    summary:"Đổi hạn Key task trong hộp <b>Sửa Key Task</b> nay lưu đúng — việc hết báo quá hạn.",
+    items:[
+      { type:"fix", icon:"📅", title:"Đổi hạn Key task lưu đúng", text:"Key task đã từng được gia hạn: bấm <b>Sửa</b> ⇒ đổi ô <b>Hạn</b> ⇒ <b>Lưu</b> ⇒ hạn mới được ghi đúng, Key task rời khỏi danh sách <b>Việc quá hạn</b>. Trước đây hạn mới bị hạn gia hạn cũ đè lên nên sửa nhiều lần vẫn báo quá hạn." }
+    ],
+    en:{ title:"Fixed: Key task deadline changes not saved", items:[ { title:"Key task deadline saves correctly", text:"Changing the deadline in the Edit Key Task box now updates the extended deadline, so the task leaves the Overdue list." } ] }
+  },
+  {
     id:"2026-12-10-v23.3", version:"v23.3", date:"2026-12-10",
     title:"Cột Bắt đầu riêng, cột Trạng thái thẳng hàng, bỏ nút Xem cả key task",
     summary:"Ngày bắt đầu nay là một cột riêng <b>Bắt đầu</b>, ngay trước <b>Deadline</b> — thay cho dòng nhỏ \"từ dd/mm\".",
