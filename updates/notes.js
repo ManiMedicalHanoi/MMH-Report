@@ -8,6 +8,16 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-10-v23.1", version:"v23.1", date:"2026-12-10",
+    title:"Hộp Key task to hơn, xem kết quả từng sub-task, sửa lỗi nhóm theo loại việc",
+    summary:"Bấm tên Key task ⇒ hộp mở rộng gần hết màn hình; bảng sub-task có thêm cột <b>Kết quả</b> để nắm tình hình mà không phải mở từng việc.",
+    items:[
+      { type:"imp", icon:"📂", title:"Hộp Key task rộng, có cột Kết quả", text:"Hộp Key task rộng hơn và dài hơn (cuộn được khi nhiều sub-task). Mỗi sub-task hiện luôn <b>kết quả / ghi chú</b> đã ghi, link bấm mở được; sub-task chưa ghi hiện \"Chưa có kết quả\". Bấm vào dòng sub-task vẫn mở hộp cập nhật như trước.", img:"updates/v23.1/hop-key-task.jpg" },
+      { type:"fix", icon:"▦", title:"Nhóm theo loại việc đủ mọi nhóm", text:"Sửa lỗi <b>Nhóm theo loại việc</b> chỉ tạo nhóm đầu tiên (vd. chỉ Inventory), các Key task còn lại nằm lẫn bên dưới. Bỏ chữ \"· Key task của …\" cạnh tên Key task của người khác." }
+    ],
+    en:{ title:"Bigger Key task box with each sub-task's result", items:[ { title:"Wider box, Result column", text:"The Key task box is wider and taller; each sub-task row shows its result / note, links clickable." } ] }
+  },
+  {
     id:"2026-12-10-v23.0", version:"v23.0", date:"2026-12-10",
     title:"Xem cả Key task một chỗ, Cập nhật công việc gọn hơn, Tổng quan có Key task cần theo dõi",
     summary:"Bấm tên Key task (hoặc dòng 📂 trong hộp sub-task) ⇒ thấy tiến độ tổng và mọi sub-task bên trong. Trang Cập nhật công việc có cột <b>Loại việc</b> riêng, PIC ghi tên, nhóm theo loại việc, thu gọn. Tổng quan có danh sách <b>Key task cần theo dõi</b> theo loại việc.",

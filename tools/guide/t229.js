@@ -25,7 +25,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   await p.evaluate(()=>{ switchTab('detail'); }); await p.waitForTimeout(1500);
   let r=await p.evaluate(()=>({grp:[...document.querySelectorAll('#detail-list .v229-gh .tn')].map(x=>x.textContent), tools:!!document.querySelector('.v229-tools'),
     al:[...document.querySelectorAll('#detail-list .kt-head')].slice(0,4).map(h=>Math.round(h.querySelector('.kt-namecell').getBoundingClientRect().left))}));
-  ok(r.grp.length>=1 && r.tools, 'Cập nhật công việc: nhóm theo loại việc '+r.grp.join(' | '));
+  ok(r.grp.length>=2 && r.tools && await p.evaluate(()=>![...document.getElementById('detail-list').children].some(c=>c.classList.contains('kt-panel'))), 'Cập nhật công việc: nhóm theo loại việc '+r.grp.join(' | '));
   ok(new Set(r.al).size===1, 'tên Key task thẳng lề trái (x = '+r.al.join(',')+')');
   await p.evaluate(()=>{ S.detailPics=[]; renderDetail(); }); await p.waitForTimeout(800);
   r=await p.evaluate(()=>{ const L=el=>Math.round(el.getBoundingClientRect().left);
@@ -41,7 +41,10 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   ok(r.pic && r.picVis==='1' && r.av==='none', 'PIC ghi tên ('+r.pic+'), không vòng tròn màu');
   ok(r.tag===0 && r.pics===0, 'không còn nhãn loại trong ô tên, không còn vòng tròn người tham gia');
   if(SHOTS) await p.screenshot({path:OUT+'/v229_detail.png'});
+  await p.evaluate(()=>{ const k=S.keyTasks.find(k=>String(k.no)===document.querySelector('#detail-list .kt-head .kt-title.v229-open').closest('.kt-panel').getAttribute('data-kno')); const s=(k.subs||[]).find(s=>!s.__isKeyRow); if(s) s.result='Đã gửi bản nháp cho chị Tuyên, chờ góp ý.\nLink: https://docs.google.com/x'; });
   await p.evaluate(()=>document.querySelector('#detail-list .kt-head .kt-title.v229-open').click()); await p.waitForTimeout(500);
+  r=await p.evaluate(()=>{ const m=document.querySelector('.modal-box.v229-wide'); const rs=document.querySelector('.v229-sr:not(.hd) .rs'); return {w:m&&Math.round(m.getBoundingClientRect().width), rs:rs&&rs.textContent, a:!!(rs&&rs.querySelector('a'))}; });
+  ok(r.w>=1100 && /bản nháp/.test(r.rs||'') && r.a, 'hộp Key task rộng ('+r.w+'px), sub-task có cột Kết quả + link');
   ok(await p.evaluate(()=>!!document.querySelector('.v229-kbox')), 'bấm tên Key task ở Cập nhật công việc ⇒ mở riêng hộp Key task');
   if(SHOTS){ const m=await p.$('.modal-box'); await m.screenshot({path:OUT+'/v229_key2.png'}); }
   await p.evaluate(()=>closeModal()); await p.waitForTimeout(300);
