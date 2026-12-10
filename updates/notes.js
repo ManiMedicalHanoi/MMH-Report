@@ -8,6 +8,16 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-10-v23.5", version:"v23.5", date:"2026-12-10",
+    title:"Xem tiến độ dạng Gantt (theo ngày / tuần / tháng)",
+    summary:"Trang <b>Cập nhật công việc</b> có nút <b>Gantt</b> cạnh Danh sách · Lịch tháng: mỗi việc là 1 thanh từ ngày bắt đầu đến hạn, phần đậm = % đã xong, vạch đỏ = hôm nay.",
+    items:[
+      { type:"new", icon:"📊", title:"Biểu đồ Gantt", text:"Bấm <b>Gantt</b> ⇒ Key task (thanh xanh đậm) và các sub-task bên dưới. Màu thanh theo trạng thái (xám = chưa làm · xanh dương = đang làm · xanh lá = xong), viền đỏ = quá hạn, việc chưa có ngày bắt đầu là 1 chấm ở ngày hạn. Bấm thanh sub-task ⇒ cập nhật; bấm tên Key task ⇒ hộp Key task. Dùng đúng bộ lọc Nhân sự / thời gian / trạng thái / sắp xếp đang chọn.", img:"updates/v23.5/gantt-tuan.jpg" },
+      { type:"new", icon:"🗓️", title:"Ngày · Tuần · Tháng", text:"Chọn thang <b>Ngày</b>, <b>Tuần</b> hoặc <b>Tháng</b>; nút <b>Hôm nay</b> cuộn về ngày hiện tại; <b>Thu gọn</b> / <b>Mở</b> (hoặc ▾ từng Key task) để chỉ xem Key task. Bấm <b>Danh sách</b> để quay lại.", img:"updates/v23.5/gantt-ngay.jpg" }
+    ],
+    en:{ title:"Gantt view (day / week / month)", items:[ { title:"Gantt chart", text:"<b>Gantt</b> button on the Task update page: bars from start to deadline, filled by % done, red border = overdue, red line = today." }, { title:"Day · Week · Month", text:"Switch scale, jump to today, collapse to Key tasks only." } ] }
+  },
+  {
     id:"2026-12-10-v23.3", version:"v23.3", date:"2026-12-10",
     title:"Cột Bắt đầu riêng, cột Trạng thái thẳng hàng, bỏ nút Xem cả key task",
     summary:"Ngày bắt đầu nay là một cột riêng <b>Bắt đầu</b>, ngay trước <b>Deadline</b> — thay cho dòng nhỏ \"từ dd/mm\".",
