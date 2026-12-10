@@ -8,6 +8,22 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-10-v23.0", version:"v23.0", date:"2026-12-10",
+    title:"Xem cả Key task một chỗ, Cập nhật công việc gọn hơn, Tổng quan có Key task cần theo dõi",
+    summary:"Bấm tên Key task (hoặc dòng 📂 trong hộp sub-task) ⇒ thấy tiến độ tổng và mọi sub-task bên trong. Trang Cập nhật công việc có cột <b>Loại việc</b> riêng, PIC ghi tên, nhóm theo loại việc, thu gọn. Tổng quan có danh sách <b>Key task cần theo dõi</b> theo loại việc.",
+    items:[
+      { type:"new", icon:"📂", title:"Hộp Key task", text:"Bấm <b>tên Key task</b> ở Cập nhật công việc, dòng <b>📂 Key task</b> trong hộp Cập nhật nhanh của sub-task, hoặc tên Key task trên thẻ Lịch ⇒ hộp riêng: tiến độ tổng, số việc xong / đang làm / quá hạn, mọi sub-task (bấm 1 dòng để cập nhật), ô <b>Kết quả chung</b>, nút <b>Sửa Key task</b> · <b>Thêm sub-task</b>.", img:"updates/v23.0/hop-key-task.jpg" },
+      { type:"imp", icon:"▦", title:"Cập nhật công việc gọn, thẳng cột", text:"Cột <b>Loại việc</b> riêng sau STT; PIC ghi tên (không còn vòng tròn màu); bỏ các vòng tròn nhỏ người tham gia; sub-task thẳng cột với Key task. Sửa lỗi Key task lệch lề do nút kéo ⋮⋮.", img:"updates/v23.0/cot-loai-viec.jpg" },
+      { type:"new", icon:"⊟", title:"Nhóm theo loại việc · Thu gọn", text:"Nút <b>Nhóm theo loại việc</b> (bật sẵn): đầu nhóm có số Key task, số có việc quá hạn, tiến độ trung bình; bấm tên nhóm để gập / mở. <b>Thu gọn tất cả</b> / <b>Mở tất cả</b> để chỉ xem dòng Key task.", img:"updates/v23.0/thu-gon.jpg" },
+      { type:"new", icon:"📋", title:"Tổng quan: Key task cần theo dõi", text:"Danh sách Key task theo loại việc trong khoảng thời gian đang chọn (Tuần · Tháng · Từ ngày – Đến ngày), có PIC, hạn, tiến độ, số sub-task xong. Mặc định ẩn việc đã xong. Nhân viên chỉ thấy Key task mình tham gia.", img:"updates/v23.0/tong-quan.jpg" }
+    ],
+    en:{ title:"Whole Key task in one place, cleaner Task update page, Key tasks to follow on Overview",
+      items:[ { title:"Key task box", text:"Click a Key task name (or 📂 in a sub-task box) to see overall progress and every sub-task, write the Key task result, add a sub-task." },
+        { title:"Cleaner, aligned columns", text:"Separate <b>Type</b> column, PIC shown by name, no small avatar circles, sub-tasks aligned with Key tasks." },
+        { title:"Group by type · Collapse", text:"Key tasks grouped by work type with overdue count and average progress; collapse all / expand all." },
+        { title:"Overview: Key tasks to follow", text:"Key tasks by work type for the selected week / month / date range." } ] }
+  },
+  {
     id:"2026-12-10-v22.9", version:"v22.9", date:"2026-12-10",
     title:"Total KPI: tỷ lệ nhỏ (MIR) hiện đúng số",
     summary:"Thực tế / Mục tiêu dạng % dưới 10% ở <b>Total KPI</b> hiện 2 chữ số thập phân; máy chủ KPI nay giữ số thật (không làm tròn khi tính).",
