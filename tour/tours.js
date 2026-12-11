@@ -64,6 +64,15 @@ TOUR.add([
     { el:".ref-btn", do:q10, t:"File tham chiếu", x:"Đính kèm file (báo giá, slide, ảnh…) để người khác mở ngay từ thẻ việc." },
     { el:"#q10-save", do:q10, t:"Lưu", x:"Bấm <b>Lưu</b>. Thẻ cập nhật ngay, mạng yếu thì app tự gửi lại." }
    ] },
+ { id:"tiendo", v:1, d:"2026-12-11", g:"Công việc", ic:"task", t:"Tiến độ công việc: Tổng quan · Gantt · Theo người", x:"Biết ngay việc nào đúng tiến độ, có rủi ro, trễ; xem chi tiết từng việc; kéo thả để đổi ngày (máy tính).",
+   steps:[
+    { el:"#tab-gantt .v236-seg", do:function(){ try{ localStorage.removeItem("mmh_v236_off"); localStorage.setItem("mmh_v236_v","ov"); switchTab("gantt"); }catch(_){} }, wait:900, t:"3 cách xem", x:"<b>Tổng quan</b> (mỗi dòng 1 Key task) · <b>Gantt</b> (từng việc theo ngày) · <b>Theo người</b> (ai đang dồn việc)." },
+    { el:"#tab-gantt .v236-cards", t:"Thẻ số", x:"Đang thực hiện · Đúng tiến độ · Có rủi ro · Trễ hạn · Đến hạn tháng này. Bấm 1 thẻ để chỉ xem nhóm đó, bấm lại để bỏ lọc." },
+    { el:"#tab-gantt .v236-chips", t:"Lọc nhanh", x:"Việc của tôi · Có rủi ro / trễ · Đến hạn 2 tuần tới. Bộ lọc Loại việc / Nhân sự và thời gian ở trên vẫn dùng như cũ." },
+    { el:"#tab-gantt .v236-main", t:"Đọc tình trạng", x:"Chip màu tự tính: <b>Trễ n ngày</b> (quá hạn chưa xong) · <b>Có rủi ro</b> (% thấp hơn mức đáng lẽ đạt quá 15 điểm, hoặc sắp tới hạn mà chưa đạt 80%) · <b>Đúng tiến độ</b>. Vạch đen trên thanh = mức đáng lẽ đạt hôm nay. Bấm 1 dòng để mở khung chi tiết bên phải." },
+    { el:"#tab-gantt .v236-gt", do:function(){ try{ localStorage.setItem("mmh_v236_v","gt"); renderGantt(); }catch(_){} }, wait:700, when:function(){ return window.innerWidth>720; }, t:"Gantt · kéo thả đổi ngày", x:"Kéo cả thanh để dời ngày, kéo 2 mép để đổi ngày bắt đầu / hạn, kéo ◆ để đổi hạn Key task. Thả là lưu, có nút <b>Hoàn tác</b>. Dời hạn muộn hơn mà cần duyệt ⇒ tự mở hộp <b>Xin gia hạn</b>." },
+    { el:"#tab-gantt .v236-old", when:function(){ return window.innerWidth>720; }, t:"Kiểu cũ", x:"Muốn dùng giao diện cũ: bấm <b>Kiểu cũ</b>; bấm <b>Xem Tiến độ kiểu mới</b> để quay lại." }
+   ] },
  { id:"gantt", v:1, d:"2026-12-10", g:"Công việc", ic:"task", t:"Xem tiến độ dạng Gantt", x:"Thanh từ ngày bắt đầu đến hạn, phần đậm là % đã xong; xem theo ngày / tuần / tháng.",
    steps:[
     { el:".v234-gb", do:function(){ try{ switchTab("detail"); if(window.V234) V234.off(); renderDetail(); }catch(_){} }, wait:900, when:function(){ return window.innerWidth>720 || !!q(".v234-gb"); }, t:"Nút Gantt", x:"Ở <b>Cập nhật công việc</b>, bấm <b>Gantt</b> (cạnh Danh sách · Lịch tháng). Bấm <b>Danh sách</b> để quay lại." },
