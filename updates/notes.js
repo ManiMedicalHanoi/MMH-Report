@@ -8,6 +8,24 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-11-v23.6", version:"v23.6", date:"2026-12-11",
+    title:"Tiến độ công việc kiểu mới: Tổng quan · Gantt · Theo người, kéo thả đổi ngày",
+    summary:"Trang <b>Tiến độ công việc</b> làm lại để review nhanh: biết ngay việc nào <b>đúng tiến độ</b>, <b>có rủi ro</b>, <b>trễ</b>; bấm 1 việc xem chi tiết bên phải; trên máy tính <b>kéo thanh</b> để đổi ngày.",
+    items:[
+      { type:"new", icon:"📊", title:"Tổng quan", text:"5 thẻ số đầu trang (Đang thực hiện · Đúng tiến độ · Có rủi ro · Trễ hạn · Đến hạn tháng này) — bấm thẻ để lọc. Mỗi dòng 1 Key task, việc trễ xếp đầu; <b>vạch đen</b> trên thanh = mức đáng lẽ đạt hôm nay. Bấm ▸ để xem sub-task kèm lý do chậm.", img:"updates/v23.6/tongquan.jpg" },
+      { type:"new", icon:"🗂️", title:"Gantt + khung chi tiết", text:"Bấm <b>Gantt</b> ⇒ cột Người · Bắt đầu · Kết thúc, nhóm theo Key task / Người làm / Loại việc. Bấm 1 việc ⇒ khung bên phải: ngày, tình trạng, kết quả, hoạt động, tệp, nút Cập nhật. Phím ↑ ↓ chuyển việc, Esc đóng.", img:"updates/v23.6/gantt.jpg" },
+      { type:"new", icon:"↔️", title:"Kéo thả đổi ngày (máy tính)", text:"Kéo cả thanh để dời ngày, kéo 2 mép để đổi ngày bắt đầu / hạn, kéo ◆ để đổi hạn Key task. Thả là lưu, có nút <b>Hoàn tác</b>. Dời hạn muộn hơn mà cần duyệt ⇒ tự mở hộp <b>Xin gia hạn</b> điền sẵn hạn mới.", img:"updates/v23.6/giahan.jpg" },
+      { type:"new", icon:"👥", title:"Theo người", text:"Mỗi người 1 hàng, việc 4 tuần tới; dải dưới mỗi hàng đỏ = từ 3 việc cùng ngày (dồn việc). Kéo thẻ để dời ngày như trên.", img:"updates/v23.6/theonguoi.jpg" },
+      { type:"imp", icon:"📱", title:"Điện thoại dạng thẻ", text:"Mỗi Key task 1 thẻ: thanh %, vạch đáng lẽ đạt, dòng <i>Chậm nhất</i>. Chạm thẻ xem sub-task, chạm sub-task mở chi tiết. Muốn giao diện cũ: bấm <b>Kiểu cũ</b> (máy tính).", img:"updates/v23.6/dienthoai.jpg" }
+    ],
+    en:{ title:"New Progress page: Overview · Gantt · By person, drag to reschedule", items:[
+      { title:"Overview", text:"5 summary cards (In progress · On track · At risk · Late · Due this month) filter the list. One row per Key task, late first; the black tick on each bar = where progress should be today. Expand a row for sub-tasks and the reason for delay." },
+      { title:"Gantt + detail panel", text:"Gantt view with Person · Start · End columns, grouped by Key task / Person / Task type. Click a task to open the panel on the right (dates, status, result, activity, files, Update). ↑ ↓ to move, Esc to close." },
+      { title:"Drag to reschedule (desktop)", text:"Drag a bar to move it, drag its edges to change start / deadline, drag ◆ to change a Key task deadline. Saved on drop, with Undo. A later deadline that needs approval opens the deadline extension request." },
+      { title:"By person", text:"One row per person for the next 4 weeks; red strip = 3+ tasks on the same day. Drag cards to reschedule." },
+      { title:"Phone cards", text:"One card per Key task with progress, expected-progress tick and the slowest task. Tap to see sub-tasks and details. The old view is still available via Old view (desktop)." } ] }
+  },
+  {
     id:"2026-12-10-v23.5", version:"v23.5", date:"2026-12-10",
     title:"Xem tiến độ dạng Gantt (theo ngày / tuần / tháng)",
     summary:"Trang <b>Cập nhật công việc</b> có nút <b>Gantt</b> cạnh Danh sách · Lịch tháng: mỗi việc là 1 thanh từ ngày bắt đầu đến hạn, phần đậm = % đã xong, vạch đỏ = hôm nay.",
