@@ -8,6 +8,20 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-14-v23.7", version:"v23.7", date:"2026-12-14",
+    title:"Duyệt gia hạn từ email không phải nhập mã, sửa ngày lùi 1 ngày",
+    summary:"Bấm link trong email <b>xin gia hạn deadline</b> / <b>xin duyệt nội dung</b> là vào thẳng yêu cầu cần duyệt, không phải nhập mã 6 số. Ngày chọn trên app lưu đúng ngày ở mọi file.",
+    items:[
+      { type:"imp", icon:"✉️", title:"Link duyệt tự đăng nhập", text:"Email gửi người duyệt (Manager, Giám đốc) có link riêng: bấm <b>Mở yêu cầu gia hạn</b> ⇒ app tự đăng nhập đúng người và mở hộp <b>Chờ duyệt</b> ⇒ bấm <b>Duyệt</b> / <b>Từ chối</b>. Link dùng được 7 ngày, người được CC nhận bản không có link đăng nhập." },
+      { type:"fix", icon:"🔑", title:"Mã đăng nhập gửi đúng hộp thư", text:"Khi cần mã 6 số, mã gửi tới <b>đúng email bạn gõ</b>: gõ …@manimedicalhanoi.com ⇒ mã về Gmail; gõ …@mani.inc ⇒ mã về Outlook. Mỗi máy chỉ cần nhập mã 1 lần." },
+      { type:"fix", icon:"📅", title:"Ngày không còn lùi 1 ngày", text:"Chọn ngày bắt đầu / deadline 14 mà lưu thành 13 (gặp ở phòng ban Back Office) đã được sửa: máy chủ ghi ngày theo đúng múi giờ của từng file." }
+    ],
+    en:{ title:"Approve extensions from e-mail without a code, date shift fixed", items:[
+      { title:"Approval link signs you in", text:"The e-mail sent to the approver has a personal link: it signs you in and opens the request in Pending approvals. Valid 7 days; CC copies have no sign-in link." },
+      { title:"Sign-in code goes to the address you typed", text:"The 6-digit code is sent to exactly the e-mail you typed (@manimedicalhanoi.com ⇒ Gmail, @mani.inc ⇒ Outlook). One code per device." },
+      { title:"No more one-day shift", text:"Dates picked in the app (e.g. 14 saved as 13 in the Back Office file) are now written in each file's own time zone." } ] }
+  },
+  {
     id:"2026-12-11-v23.6", version:"v23.6", date:"2026-12-11",
     title:"Tiến độ công việc kiểu mới: Tổng quan · Gantt · Theo người, kéo thả đổi ngày",
     summary:"Trang <b>Tiến độ công việc</b> làm lại để review nhanh: biết ngay việc nào <b>đúng tiến độ</b>, <b>có rủi ro</b>, <b>trễ</b>; bấm 1 việc xem chi tiết bên phải; trên máy tính <b>kéo thanh</b> để đổi ngày.",
