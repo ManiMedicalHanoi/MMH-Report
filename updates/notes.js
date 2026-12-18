@@ -8,6 +8,16 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-18-v24.1", version:"v24.1", date:"2026-12-18",
+    title:"Claim: Bước 3 theo đánh giá của Product Team Leader",
+    summary:"Kết luận Bước 3 không còn chia theo có / không có mẫu vật lý: Product Team Leader đánh giá có đề xuất thông báo MANI HQ hay không.",
+    items:[
+      { type:"imp", icon:"🛡", title:"Kết luận điều tra nội bộ", text:"Claim ▸ hồ sơ ở Bước 3 ▸ chọn <b>PTL đề xuất thông báo MANI HQ</b> (xin duyệt Head of Department + Director) hoặc <b>PTL đánh giá không cần thông báo MANI HQ</b> (bắt buộc ghi lý do) ⇒ Bước 5. Không có mẫu vật lý vẫn đề xuất được; mẫu chỉ gửi khi MANI HQ yêu cầu." }
+    ],
+    en:{ title:"Claim: Step 3 follows the Product Team Leader's assessment", items:[
+      { title:"Internal investigation conclusion", text:"Claim ▸ case at Step 3 ▸ choose <b>PTL proposes notifying MANI HQ</b> (HoD + Director approval) or <b>PTL assesses MANI HQ need not be notified</b> (reason required) ⇒ Step 5. A physical sample is not required; it is sent only when MANI HQ asks." } ] }
+  },
+  {
     id:"2026-12-18-v24.0", version:"v24.0", date:"2026-12-18",
     title:"Claim: khiếu nại chất lượng sản phẩm theo MMHSOP_008",
     summary:"Nút <b>Claim</b> trên thanh trên cùng (Product Team Leader, Đàm Hà, Head of Department, Director): tạo hồ sơ khiếu nại, phân luồng, duyệt từng bước, email + cảnh báo quá hạn tự động, Key task tổng hợp trong <b>Báo cáo tháng</b>.",
