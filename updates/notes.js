@@ -8,6 +8,22 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-18-v24.0", version:"v24.0", date:"2026-12-18",
+    title:"Claim: khiếu nại chất lượng sản phẩm theo MMHSOP_008",
+    summary:"Nút <b>Claim</b> trên thanh trên cùng (Product Team Leader, Đàm Hà, Head of Department, Director): tạo hồ sơ khiếu nại, phân luồng, duyệt từng bước, email + cảnh báo quá hạn tự động, Key task tổng hợp trong <b>Báo cáo tháng</b>.",
+    items:[
+      { type:"new", icon:"🛡", title:"Tạo Claim, phân luồng", text:"Bấm <b>Claim</b> ▸ <b>Tạo Claim</b> ⇒ nhập thông tin trọng yếu (khách hàng, sản phẩm, hiện tượng lỗi) ⇒ hệ thống cấp mã CCF và tạo thư mục hồ sơ. Product Team Leader phân loại: <b>Product xử lý</b> hoặc chuyển <b>RA MMH</b> (sự cố nghiêm trọng, RA-SOP-001) / <b>Operations</b> (lỗi tại MMH, MMHSOP_002), luôn báo Head of Department, Director.", img:"updates/v24.0/phan-loai.jpg" },
+      { type:"new", icon:"✅", title:"Duyệt bằng email, không phải nhập mã", text:"Mỗi bước cần duyệt (phân loại, chuyển MANI HQ, phương án xử lý, đóng hồ sơ) gửi email cho người duyệt; bấm link trong email ⇒ vào thẳng hồ sơ ⇒ <b>Đồng ý</b> / <b>Trả lại</b> (trả lại cần nhận xét).", img:"updates/v24.0/xac-nhan.jpg" },
+      { type:"new", icon:"⏰", title:"Cảnh báo quá hạn", text:"Hồ sơ quá hạn ở bước nào hiện chữ cam trên danh sách; 7:00 sáng hệ thống email nhắc người đang phải làm, CC Head of Department. Hồ sơ chờ MANI HQ quá 10 ngày làm việc chưa cập nhật khách ⇒ nhắc Product Team Leader." },
+      { type:"new", icon:"📋", title:"Key task Claim trong Báo cáo tháng", text:"Mục <b>yyyyMM_Claim</b> (Product, PIC Giang) tự ghi số claim mới / đã đóng / đang xử lý / quá hạn và tình trạng từng hồ sơ, cập nhật theo dữ liệu Claim. Xem trước ở <b>Claim ▸ Báo cáo tháng</b>.", img:"updates/v24.0/bao-cao-thang.jpg" }
+    ],
+    en:{ title:"Claims: product quality complaints (MMHSOP_008)", items:[
+      { title:"Create and route a claim", text:"Claim ▸ Create: key information only; the system issues the CCF number and the case folder. The Product Team Leader classifies and routes to Product, RA MMH (RA-SOP-001) or Operations (MMHSOP_002), copying the Head of Department and Director." },
+      { title:"Approve from e-mail", text:"Each approval point e-mails the approver with a sign-in link that opens the case: Approve or Return (comment required)." },
+      { title:"Overdue alerts", text:"Overdue steps show in orange; at 7:00 the person responsible is reminded, copying the Head of Department." },
+      { title:"Claim key task in the monthly report", text:"The yyyyMM_Claim item is written automatically from the claim data and stays up to date." } ] }
+  },
+  {
     id:"2026-12-14-v23.7", version:"v23.7", date:"2026-12-14",
     title:"Duyệt gia hạn từ email không phải nhập mã, sửa ngày lùi 1 ngày",
     summary:"Bấm link trong email <b>xin gia hạn deadline</b> / <b>xin duyệt nội dung</b> là vào thẳng yêu cầu cần duyệt, không phải nhập mã 6 số. Ngày chọn trên app lưu đúng ngày ở mọi file.",
