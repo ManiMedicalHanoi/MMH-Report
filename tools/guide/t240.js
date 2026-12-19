@@ -1,6 +1,6 @@
-/* Kiểm thử v24.0 — Claim (khiếu nại chất lượng, MMHSOP_008 R7). Máy chủ giả = CHÍNH RH_Claim.gs (kho mmh-backend cạnh repo) chạy trong vm
+/* Kiểm thử v24.0 / v24.2 (5 bước, nhánh MMHSOP_002 ⇒ Purchasing & Sales Support Executive) — Claim (khiếu nại chất lượng, MMHSOP_008 R7). Máy chủ giả = CHÍNH RH_Claim.gs (kho mmh-backend cạnh repo) chạy trong vm
    với Sheet / Drive / email giả. Luồng: Giang tạo ⇒ phân loại ⇒ Tuyen xác nhận ⇒ điều tra ⇒ chuyển RA MMH; điện thoại ⋯; báo cáo tháng.
-   Chạy: NODE_PATH=$(npm root -g) node tools/guide/t240.js [--shots]  (ảnh ⇒ updates/v24.0/) */
+   Chạy: NODE_PATH=$(npm root -g) node tools/guide/t240.js [--shots]  (ảnh ⇒ updates/v24.2/) */
 const {chromium}=require('playwright'), path=require('path'), fs=require('fs'), vm=require('vm'), M=require('./mock.js');
 const http=require('http'), root=path.resolve(__dirname,'../..'), SHOTS=process.argv.includes('--shots');
 const BK=path.resolve(root,'../mmh-backend/backends/training');
@@ -21,7 +21,7 @@ let fid=0; function Folder(n){ this.n=n; this.kids={}; this.id='F'+(++fid); }
 Folder.prototype={getFoldersByName(n){const f=this.kids[n];return{hasNext:()=>!!f,next:()=>f}},createFolder(n){return this.kids[n]=new Folder(n)},getId(){return this.id},getUrl(){return 'https://drive.google.com/drive/folders/'+this.id},getName(){return this.n},moveTo(){},createFile(b){return{getUrl:()=>'https://drive.google.com/file/d/'+b.name,getId:()=>'X'}}};
 const rootF=new Folder('CLAIM DATA'), findF=(f,id)=>{ if(f.id===id) return f; for(const k in f.kids){ const r=findF(f.kids[k],id); if(r) return r; } };
 const props={}, cache={}, MAILS=[], NOTES=[];
-const USERS=[{pic:'Giang',local:'mmh.product',level:'lead',admin:true,active:true,session:1},{pic:'Dam Ha',local:'mmh.backoffice',level:'lead',active:true,session:1},{pic:'Tuyen',local:'tt.tuyen',level:'hod',active:true,session:1},{pic:'Nguyen Ha',local:'nt.ha',level:'director',active:true,session:1}];
+const USERS=[{pic:'Giang',local:'mmh.product',level:'lead',admin:true,active:true,session:1},{pic:'Dam Ha',local:'mmh.backoffice',level:'lead',active:true,session:1},{pic:'Tuyen',local:'tt.tuyen',level:'hod',active:true,session:1},{pic:'Nguyen Ha',local:'nt.ha',level:'director',active:true,session:1},{pic:'Dam Viet',local:'dam.viet',level:'staff',active:true,session:1}];
 let NOW=new Date('2026-12-18T09:00:00+07:00');
 const ctx={console,JSON,Math,Date:class extends Date{constructor(...a){a.length?super(...a):super(NOW)} static now(){return +NOW}},
  SpreadsheetApp:{openById:()=>book},DriveApp:{getFolderById:id=>id==='1cxjMripSspyVtcrOVmUxteJHN-7dgQMO'?rootF:findF(rootF,id)},
@@ -64,7 +64,7 @@ async function open(b,pic,loc,lv,admin,mobile,hash){
   await p.evaluate(()=>{ ['kpn','dl'].forEach(id=>{ const e=document.getElementById(id); if(e) e.remove(); }); if(typeof closeModal==='function') closeModal(); });
   return p;
 }
-const shot=async(p,f,sel)=>{ if(!SHOTS) return; fs.mkdirSync(path.join(root,'updates/v24.0'),{recursive:true}); const el=sel?await p.$(sel):null; await (el||p).screenshot({path:path.join(root,'updates/v24.0',f),type:'jpeg',quality:82}); console.log('  ảnh',f); };
+const shot=async(p,f,sel)=>{ if(!SHOTS) return; fs.mkdirSync(path.join(root,'updates/v24.2'),{recursive:true}); const el=sel?await p.$(sel):null; await (el||p).screenshot({path:path.join(root,'updates/v24.2',f),type:'jpeg',quality:82}); console.log('  ảnh',f); };
 (async()=>{
   const b=await chromium.launch();
   console.log('Giang (Product Team Leader) tạo Claim mới');
@@ -116,6 +116,46 @@ const shot=async(p,f,sel)=>{ if(!SHOTS) return; fs.mkdirSync(path.join(root,'upd
   r=await p.evaluate(()=>V240.state.one.case.wait);
   r==='done'?pass('hồ sơ đóng sau khi Đàm Hà báo kết quả'):fail(r);
   r=await p.evaluate(()=>document.documentElement.scrollWidth); r<=392?pass('điện thoại không tràn ngang'):fail('tràn '+r);
+  p._errs.length?fail('lỗi JS '+p._errs.join(' | ')):pass('không lỗi JS');
+  await p.context().close();
+
+  console.log('Máy chủ: luồng 5 bước (điều tra ⇒ MANI HQ ⇒ phương án ⇒ đóng)');
+  const c6=clm('clmCreate',{tk:'mocktk.mmh.product',c:JSON.stringify({cust:'Bệnh viện mẫu G',ptype:'Ophthalmic knife',iss:'Mũi dao cùn'})}).case;
+  const A=(tk,op,x)=>{ const r=clm('clmAct',Object.assign({tk:'mocktk.'+tk,id:c6.id,op:op},x||{})); if(!r.ok) fail(op+': '+r.error); return r.case||{}; };
+  A('mmh.product','classify',{sev:'Trung bình',route:'prod'}); let x=A('tt.tuyen','decide',{res:'ok'});
+  x.step===3&&x.wait==='ptl'?pass('Bước 3 Điều tra'):fail(x.step+'/'+x.wait);
+  x=A('mmh.product','investigate',{cause:'hq',note:'Nghi lỗi sản xuất'}); x.step===3&&x.wait==='hd'?pass('đề xuất MANI HQ vẫn ở Bước 3, chờ HoD + Director'):fail(x.step+'/'+x.wait);
+  A('tt.tuyen','decide',{res:'ok'}); x=A('nt.ha','decide',{res:'ok'}); x.step===3&&x.wait==='hq'?pass('MANI HQ điều tra (Bước 3)'):fail(x.step+'/'+x.wait);
+  x=A('mmh.product','hqdone',{note:'Lỗi mài mũi dao, lô Z1'}); x.step===4&&x.wait==='ptl'?pass('nhận kết luận ⇒ Bước 4 Phương án'):fail(x.step+'/'+x.wait);
+  x=A('mmh.product','propose',{note:'Đổi 1 hộp',swap:1}); A('tt.tuyen','decide',{res:'ok'}); x=A('nt.ha','decide',{res:'ok'});
+  x.step===4&&x.wait==='ptl'?pass('phương án đã duyệt, về PTL gửi kết quả'):fail(x.step+'/'+x.wait);
+  x=A('mmh.product','respond',{note:'Khách đồng ý'}); x.step===5&&x.wait==='hod'?pass('Bước 5 Đóng hồ sơ, chờ HoD'):fail(x.step+'/'+x.wait);
+  x=A('tt.tuyen','decide',{res:'ok'}); x.wait==='done'&&x.step===6?pass('đã đóng (6)'):fail(x.step+'/'+x.wait);
+  /* hồ sơ cũ 6 bước tự đổi số bước */
+  const cs=sheets['CLAIM CASES'], jc=vm.runInContext('CL.COLS.length',ctx)-2;
+  const old=cs.d.findIndex(r=>r[0]===c6.id);
+  const o=JSON.parse(cs.d[old][jc]); delete o.sv; o.step=7; o.wait='done'; cs.d[old][jc]=JSON.stringify(o);
+  const o2=Object.assign({},o,{id:'CCF-OLD-9',no:99,step:5,wait:'ptl',closed:''}); cs.d.push(cs.d[old].slice()); cs.d[cs.d.length-1][0]='CCF-OLD-9'; cs.d[cs.d.length-1][jc]=JSON.stringify(o2);
+  for(const k in cache) delete cache[k]; vm.runInContext('CL_MEM={}',ctx);
+  const L=clm('clmBoot',{tk:'mocktk.mmh.product'}).cases, g=id=>L.find(z=>z.id===id)||{};
+  g(c6.id).step===6&&g('CCF-OLD-9').step===4?pass('hồ sơ 6 bước cũ: 7 ⇒ 6, 5 ⇒ 4'):fail(JSON.stringify([g(c6.id).step,g('CCF-OLD-9').step]));
+  cs.d.pop(); vm.runInContext('CL_MEM={}',ctx);
+
+  console.log('Dam Viet (Purchasing & Sales Support Executive) nhận nhánh MMHSOP_002');
+  const c7=clm('clmCreate',{tk:'mocktk.mmh.product',c:JSON.stringify({cust:'Nha khoa mẫu H',ptype:'Endo file',iss:'Thiếu 1 vỉ trong hộp'})}).case;
+  r=clm('clmAct',{tk:'mocktk.mmh.product',id:c7.id,op:'classify',sev:'Thấp',route:'ops'});
+  r.case&&r.case.wait==='ops'?pass('phân loại ⇒ chờ Purchasing & Sales Support Executive'):fail(JSON.stringify(r).slice(0,200));
+  r=MAILS.slice().reverse().find(m=>/dam\.viet/.test(m.to||'')); r?pass('email giao việc tới Dam Viet'):fail('không có email tới Dam Viet');
+  p=await open(b,'Dam Viet','dam.viet','staff',false,false);
+  r=await p.evaluate(()=>!!document.getElementById('v240-cl')); r?pass('Dam Viet thấy nút Claim'):fail('không có nút Claim');
+  await p.evaluate(id=>V240.open(id),c7.id); await p.waitForSelector('#v240-ov [data-a=report]',{timeout:10000});
+  r=await p.evaluate(()=>document.querySelector('#v240-det').textContent);
+  /MMHSOP_002/.test(r)&&/Purchasing & Sales Support/.test(r)?pass('hồ sơ ghi đúng luồng'):fail(r.slice(0,200));
+  r=await p.evaluate(()=>document.querySelectorAll('#v240-det .tl li').length); r===5?pass('tiến độ 5 bước'):fail('số bước '+r);
+  await p.fill('#v240-note','Đã gửi bù 1 vỉ cho NPP theo MMHSOP_002');
+  await shot(p,'pss-mmhsop002.jpg','#v240-ov');
+  await p.click('#v240-ov [data-a=report]'); await p.waitForTimeout(1200);
+  r=await p.evaluate(()=>V240.state.one.case.wait); r==='done'?pass('báo kết quả ⇒ đóng hồ sơ'):fail(r);
   p._errs.length?fail('lỗi JS '+p._errs.join(' | ')):pass('không lỗi JS');
   await b.close(); srv.close();
   console.log(ok?'TẤT CẢ ĐẠT':'CÓ LỖI'); process.exit(ok?0:1);
