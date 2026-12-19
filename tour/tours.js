@@ -166,10 +166,10 @@ TOUR.add([
     { el:"#qs-btn", t:"Mở Tìm nhanh", x:"Bấm nút này hoặc nhấn <b>Ctrl + K</b> (máy Mac: ⌘ + K) ở bất kỳ màn hình nào." },
     { el:".qs-in", do:function(){ try{ QS.open(); }catch(_){} }, t:"Gõ để tìm", x:"Gõ vài chữ, không cần dấu: tên việc, sự kiện, bài đăng, chuyến công tác. Dùng ↑ ↓ và Enter để mở." }
    ] },
- { id:"claim", v:1, d:"2026-12-18", g:"Công tác", ic:"mail", t:"Claim — khiếu nại chất lượng sản phẩm", x:"Tạo hồ sơ khiếu nại, phân luồng, duyệt từng bước và theo dõi quá hạn theo MMHSOP_008.",
+ { id:"claim", v:2, d:"2026-12-19", g:"Công tác", ic:"mail", t:"Claim — khiếu nại chất lượng sản phẩm", x:"Tạo hồ sơ khiếu nại, phân luồng, theo dõi 5 bước và quá hạn theo MMHSOP_008.",
    when:function(){ return !!document.getElementById("v240-cl"); },
    steps:[
-    { el:mo("#v240-cl"), t:"Nút Claim", x:"Chỉ Product Team Leader, Đàm Hà, Head of Department, Director thấy. Số trên nút = hồ sơ <b>chờ bạn xử lý</b>; nền cam = có hồ sơ quá hạn." },
+    { el:mo("#v240-cl"), t:"Nút Claim", x:"Chỉ Product Team Leader, RA MMH, Purchasing & Sales Support Executive, Head of Department, Director thấy. Số trên nút = hồ sơ <b>chờ bạn xử lý</b>; nền cam = có hồ sơ quá hạn." },
     { el:"#v240-ov .kp", do:function(){ try{ V240.open(); }catch(_){} }, wait:1500, t:"Tổng quan", x:"Đang mở · Quá hạn · Chờ tôi xử lý · Phát sinh / Đã đóng trong tháng — bấm ô để lọc danh sách." },
     { el:"#v240-ov .tabs", t:"Tạo Claim · Báo cáo tháng", x:"<b>Tạo Claim</b>: chỉ cần thông tin trọng yếu là phân loại được. <b>Báo cáo tháng</b>: nội dung Key task Claim hệ thống tự ghi vào Báo cáo tháng." }
    ] },

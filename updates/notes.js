@@ -8,6 +8,18 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-19-v24.2", version:"v24.2", date:"2026-12-19",
+    title:"Claim theo MMHSOP_008 bản 19/12: 5 bước, nhánh MMHSOP_002 về Purchasing & Sales Support",
+    summary:"Hồ sơ Claim còn <b>5 bước</b>: Tiếp nhận · Phân loại · Điều tra (nội bộ hoặc MANI HQ) · Phương án · Đóng hồ sơ. Lỗi tại MMH, hàng tồn NPP chuyển <b>Purchasing & Sales Support Executive</b> xử lý theo MMHSOP_002.",
+    items:[
+      { type:"imp", icon:"🛡", title:"Điều tra gộp nội bộ và MANI HQ", text:"Claim ▸ hồ sơ ở <b>Bước 3 Điều tra</b> ⇒ ghi kết luận nội bộ, hoặc đề xuất MANI HQ điều tra ⇒ sau khi Head of Department, Director đồng ý, MANI HQ điều tra vẫn nằm trong Bước 3. Hồ sơ cũ tự đổi số bước, không mất dữ liệu.", img:"updates/v24.2/phan-loai.jpg" },
+      { type:"imp", icon:"📦", title:"Nhánh lỗi tại MMH, hàng tồn NPP", text:"Product Team Leader chọn luồng <b>Purchasing & Sales Support Executive (MMHSOP_002)</b> ⇒ người phụ trách nhận email, thấy nút Claim, ghi kết quả xử lý ⇒ báo về Product Team Leader và đóng hồ sơ.", img:"updates/v24.2/pss-mmhsop002.jpg" }
+    ],
+    en:{ title:"Claims follow MMHSOP_008 (19 Dec): 5 steps, MMHSOP_002 branch to Purchasing & Sales Support", items:[
+      { title:"One investigation step, internal or by MANI HQ", text:"Step 3 Investigate: record the internal conclusion, or propose a MANI HQ investigation; once the Head of Department and Director agree, the MANI HQ investigation stays in Step 3. Existing cases are renumbered automatically." },
+      { title:"Errors at MMH, distributor stock", text:"The Product Team Leader routes these to the Purchasing & Sales Support Executive (MMHSOP_002), who records the outcome; the case then reports back and closes." } ] }
+  },
+  {
     id:"2026-12-18-v24.1", version:"v24.1", date:"2026-12-18",
     title:"Claim: Bước 3 theo đánh giá của Product Team Leader",
     summary:"Kết luận Bước 3 không còn chia theo có / không có mẫu vật lý: Product Team Leader đánh giá có đề xuất thông báo MANI HQ hay không.",
