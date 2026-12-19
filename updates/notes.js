@@ -8,6 +8,18 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-19-v24.3", version:"v24.3", date:"2026-12-19",
+    title:"Claim theo MMH-SOP-008: khiếu nại giao hàng chuyển MMH Sale Support",
+    summary:"Quy trình đổi mã thành <b>MMH-SOP-008</b>. Hồ sơ chia 2 loại: <b>chất lượng sản phẩm</b> (mục 4.2, Product Team Leader) và <b>giao hàng</b> (mục 4.1, MMH Sale Support). Sự cố nghiêm trọng vẫn chuyển RA MMH.",
+    items:[
+      { type:"imp", icon:"📦", title:"Khiếu nại giao hàng", text:"Claim ▸ hồ sơ ở <b>Bước 2</b> ▸ chọn <b>Khiếu nại giao hàng (giao sai, thừa, thiếu, hư hỏng)</b> ⇒ MMH Sale Support nhận email, thấy nút Claim, ghi kết quả xử lý ⇒ hồ sơ đóng.", img:"updates/v24.3/giao-hang.jpg" },
+      { type:"imp", icon:"🛡", title:"Phân loại theo MMH-SOP-008", text:"Bước 2 chọn 1 trong 3 luồng: chất lượng (mục 4.2), giao hàng (mục 4.1), sự cố nghiêm trọng (RA-SOP-001). Bước 3 phát hiện lỗi do lưu kho, đóng gói, giao nhận tại MMH ⇒ chuyển MMH Sale Support.", img:"updates/v24.3/phan-loai.jpg" }
+    ],
+    en:{ title:"Claims follow MMH-SOP-008: delivery complaints go to MMH Sale Support", items:[
+      { title:"Delivery complaints", text:"Claim ▸ case at Step 2 ▸ choose <b>Delivery complaint (wrong, excess, short or damaged)</b> ⇒ MMH Sale Support receives an email, sees the Claim button and records the outcome ⇒ the case closes." },
+      { title:"Classification under MMH-SOP-008", text:"Step 2 has 3 routes: product quality (section 4.2), delivery (section 4.1), serious incident (RA-SOP-001). If Step 3 finds an MMH storage, packing or delivery cause, the case goes to MMH Sale Support." } ] }
+  },
+  {
     id:"2026-12-19-v24.2", version:"v24.2", date:"2026-12-19",
     title:"Claim theo MMHSOP_008 bản 19/12: 5 bước, nhánh MMHSOP_002 về Purchasing & Sales Support",
     summary:"Hồ sơ Claim còn <b>5 bước</b>: Tiếp nhận · Phân loại · Điều tra (nội bộ hoặc MANI HQ) · Phương án · Đóng hồ sơ. Lỗi tại MMH, hàng tồn NPP chuyển <b>Purchasing & Sales Support Executive</b> xử lý theo MMHSOP_002.",

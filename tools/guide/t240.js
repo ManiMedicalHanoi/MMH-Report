@@ -1,6 +1,6 @@
-/* Kiểm thử v24.0 / v24.2 (5 bước, nhánh MMHSOP_002 ⇒ Purchasing & Sales Support Executive) — Claim (khiếu nại chất lượng, MMHSOP_008 R7). Máy chủ giả = CHÍNH RH_Claim.gs (kho mmh-backend cạnh repo) chạy trong vm
+/* Kiểm thử v24.0 / v24.2 / v24.3 (5 bước; khiếu nại giao hàng ⇒ MMH Sale Support, MMH-SOP-008 mục 4.1) — Claim (khiếu nại, MMH-SOP-008). Máy chủ giả = CHÍNH RH_Claim.gs (kho mmh-backend cạnh repo) chạy trong vm
    với Sheet / Drive / email giả. Luồng: Giang tạo ⇒ phân loại ⇒ Tuyen xác nhận ⇒ điều tra ⇒ chuyển RA MMH; điện thoại ⋯; báo cáo tháng.
-   Chạy: NODE_PATH=$(npm root -g) node tools/guide/t240.js [--shots]  (ảnh ⇒ updates/v24.2/) */
+   Chạy: NODE_PATH=$(npm root -g) node tools/guide/t240.js [--shots]  (ảnh ⇒ updates/v24.3/) */
 const {chromium}=require('playwright'), path=require('path'), fs=require('fs'), vm=require('vm'), M=require('./mock.js');
 const http=require('http'), root=path.resolve(__dirname,'../..'), SHOTS=process.argv.includes('--shots');
 const BK=path.resolve(root,'../mmh-backend/backends/training');
@@ -64,7 +64,7 @@ async function open(b,pic,loc,lv,admin,mobile,hash){
   await p.evaluate(()=>{ ['kpn','dl'].forEach(id=>{ const e=document.getElementById(id); if(e) e.remove(); }); if(typeof closeModal==='function') closeModal(); });
   return p;
 }
-const shot=async(p,f,sel)=>{ if(!SHOTS) return; fs.mkdirSync(path.join(root,'updates/v24.2'),{recursive:true}); const el=sel?await p.$(sel):null; await (el||p).screenshot({path:path.join(root,'updates/v24.2',f),type:'jpeg',quality:82}); console.log('  ảnh',f); };
+const shot=async(p,f,sel)=>{ if(!SHOTS) return; fs.mkdirSync(path.join(root,'updates/v24.3'),{recursive:true}); const el=sel?await p.$(sel):null; await (el||p).screenshot({path:path.join(root,'updates/v24.3',f),type:'jpeg',quality:82}); console.log('  ảnh',f); };
 (async()=>{
   const b=await chromium.launch();
   console.log('Giang (Product Team Leader) tạo Claim mới');
@@ -141,19 +141,19 @@ const shot=async(p,f,sel)=>{ if(!SHOTS) return; fs.mkdirSync(path.join(root,'upd
   g(c6.id).step===6&&g('CCF-OLD-9').step===4?pass('hồ sơ 6 bước cũ: 7 ⇒ 6, 5 ⇒ 4'):fail(JSON.stringify([g(c6.id).step,g('CCF-OLD-9').step]));
   cs.d.pop(); vm.runInContext('CL_MEM={}',ctx);
 
-  console.log('Dam Viet (Purchasing & Sales Support Executive) nhận nhánh MMHSOP_002');
-  const c7=clm('clmCreate',{tk:'mocktk.mmh.product',c:JSON.stringify({cust:'Nha khoa mẫu H',ptype:'Endo file',iss:'Thiếu 1 vỉ trong hộp'})}).case;
+  console.log('Dam Viet (MMH Sale Support) nhận khiếu nại giao hàng (MMH-SOP-008 mục 4.1)');
+  const c7=clm('clmCreate',{tk:'mocktk.mmh.product',c:JSON.stringify({cust:'Nha khoa mẫu H',ptype:'Endo file',iss:'Giao thiếu 1 vỉ so với đơn đặt hàng'})}).case;
   r=clm('clmAct',{tk:'mocktk.mmh.product',id:c7.id,op:'classify',sev:'Thấp',route:'ops'});
-  r.case&&r.case.wait==='ops'?pass('phân loại ⇒ chờ Purchasing & Sales Support Executive'):fail(JSON.stringify(r).slice(0,200));
+  r.case&&r.case.wait==='ops'?pass('phân loại ⇒ chờ MMH Sale Support'):fail(JSON.stringify(r).slice(0,200));
   r=MAILS.slice().reverse().find(m=>/dam\.viet/.test(m.to||'')); r?pass('email giao việc tới Dam Viet'):fail('không có email tới Dam Viet');
   p=await open(b,'Dam Viet','dam.viet','staff',false,false);
   r=await p.evaluate(()=>!!document.getElementById('v240-cl')); r?pass('Dam Viet thấy nút Claim'):fail('không có nút Claim');
   await p.evaluate(id=>V240.open(id),c7.id); await p.waitForSelector('#v240-ov [data-a=report]',{timeout:10000});
   r=await p.evaluate(()=>document.querySelector('#v240-det').textContent);
-  /MMHSOP_002/.test(r)&&/Purchasing & Sales Support/.test(r)?pass('hồ sơ ghi đúng luồng'):fail(r.slice(0,200));
+  /MMH-SOP-008 mục 4\.1/.test(r)&&/MMH Sale Support/.test(r)?pass('hồ sơ ghi đúng luồng'):fail(r.slice(0,200));
   r=await p.evaluate(()=>document.querySelectorAll('#v240-det .tl li').length); r===5?pass('tiến độ 5 bước'):fail('số bước '+r);
-  await p.fill('#v240-note','Đã gửi bù 1 vỉ cho NPP theo MMHSOP_002');
-  await shot(p,'pss-mmhsop002.jpg','#v240-ov');
+  await p.fill('#v240-note','Đã giao bù 1 vỉ cho NPP');
+  await shot(p,'giao-hang.jpg','#v240-ov');
   await p.click('#v240-ov [data-a=report]'); await p.waitForTimeout(1200);
   r=await p.evaluate(()=>V240.state.one.case.wait); r==='done'?pass('báo kết quả ⇒ đóng hồ sơ'):fail(r);
   p._errs.length?fail('lỗi JS '+p._errs.join(' | ')):pass('không lỗi JS');
