@@ -8,6 +8,18 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-19-v24.4", version:"v24.4", date:"2026-12-19",
+    title:"Xin gia hạn, xin duyệt nội dung: không còn báo lỗi kết nối nhầm",
+    summary:"Gửi yêu cầu gia hạn deadline hoặc xin duyệt nội dung lúc máy chủ bận không còn hiện <b>Không kết nối được máy chủ</b> khi yêu cầu thực ra đã gửi đi. Bấm Gửi lại cũng không làm người duyệt nhận email trùng.",
+    items:[
+      { type:"fix", icon:"⏳", title:"Gửi yêu cầu chờ máy chủ lâu hơn", text:"Bấm <b>Gửi yêu cầu</b> ở hộp Xin gia hạn hoặc Xin duyệt nội dung ⇒ app chờ máy chủ tối đa 75 giây (trước 20 giây), sau 12 giây nút ghi <b>Máy chủ đang bận, vẫn đang gửi…</b>. Hết giờ chờ, app tự kiểm tra yêu cầu đã tới người duyệt chưa rồi mới báo." },
+      { type:"fix", icon:"✉️", title:"Không gửi email trùng", text:"Bấm <b>Gửi lại</b> với cùng hạn mới và lý do ⇒ máy chủ nhận ra yêu cầu đã gửi, không gửi email lần nữa. Duyệt / từ chối trong bảng <b>Chờ duyệt</b> cũng vậy." }
+    ],
+    en:{ title:"Deadline extension and content approval requests no longer show a false connection error", items:[
+      { title:"Requests wait longer for the server", text:"Sending a deadline extension or content approval request now waits up to 75 seconds (was 20). After 12 seconds the button shows that the server is busy. If no reply arrives, the app checks whether the request reached the approver before reporting an error." },
+      { title:"No duplicate e-mails", text:"Pressing Send again with the same new deadline and reason no longer sends the approver a second e-mail. The same applies to approving or rejecting in the Pending approval panel." } ] }
+  },
+  {
     id:"2026-12-19-v24.3", version:"v24.3", date:"2026-12-19",
     title:"Claim theo MMH-SOP-008: khiếu nại giao hàng chuyển MMH Sale Support",
     summary:"Quy trình đổi mã thành <b>MMH-SOP-008</b>. Hồ sơ chia 2 loại: <b>chất lượng sản phẩm</b> (mục 4.2, Product Team Leader) và <b>giao hàng</b> (mục 4.1, MMH Sale Support). Sự cố nghiêm trọng vẫn chuyển RA MMH.",
