@@ -2933,12 +2933,12 @@ function canViewOthers(){ return isDirector() || canAssign(); }
    Không được tạo task "Back office…" hay "Marketing…". */
 var SALES_TEAM_PICS={
   "viet":"Dental","vinh":"Dental","phuong":"Dental",
-  "viet ha":"Surgical","khang":"Surgical"
+  "viet ha":"Surgical","khang":"Surgical","thang":"Surgical"
 };
 /* ══ ⭐ v9.6 (#7) — CHUYỂN NHANH NHÓM NHÂN SỰ (MKT / Sales) ══
    Bấm một nhóm → bộ lọc Nhân sự của tab đang xem được set đúng danh sách nhóm đó.
    Vẫn tick/bỏ tick từng PIC như bình thường sau khi chọn nhóm. */
-var SALES_ALL_PICS=["Viet","Vinh","Phuong","Viet Ha","Khang"];
+var SALES_ALL_PICS=["Viet","Vinh","Phuong","Viet Ha","Khang","Thang"];
 function groupPics(g){
   var all=picListAll();
   if(g==="sales")  return all.filter(function(p){ return SALES_ALL_PICS.indexOf(p)>=0; });
@@ -3400,6 +3400,7 @@ var FALLBACK_ROSTER=[
  {pic:"Phuong",    initials:"PH", role:"pic",     level:"pic",      title:"Dental Sales PIC",              dept:"Sales & Marketing VN", team:"Dental Sales Team",    canAssign:false},
  {pic:"Viet Ha",   initials:"VH", role:"pic",     level:"pic",      title:"Surgical Sales PIC \u2014 North", dept:"Sales & Marketing VN", team:"Surgical Sales Team",  canAssign:false},
  {pic:"Khang",     initials:"KH", role:"pic",     level:"pic",      title:"Surgical Sales PIC \u2014 South", dept:"Sales & Marketing VN", team:"Surgical Sales Team",  canAssign:false},
+ {pic:"Thang",     initials:"TG", role:"pic",     level:"pic",      title:"Surgical Sales PIC",             dept:"Sales & Marketing VN", team:"Surgical Sales Team",  canAssign:false},
  {pic:"Hoa",       initials:"HO", role:"manager", level:"hod",      title:"Head of Back Office",           dept:"Back-office",          team:"Back-office",          canAssign:true},
  {pic:"Dam Ha",    initials:"DH", role:"pic",     level:"lead",     title:"Stock Team Leader",             dept:"Back-office",          team:"Stock Team",           canAssign:false},
  {pic:"Hau",       initials:"HU", role:"pic",     level:"pic",      title:"Stock PIC",                     dept:"Back-office",          team:"Stock Team",           canAssign:false},
