@@ -8,6 +8,17 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-26-v24.6", version:"v24.6", date:"2026-12-26",
+    title:"Việc kéo dài: cuối mỗi tuần ghi thêm kết quả của tuần đó",
+    summary:"Việc làm dở từ tuần trước cần có <b>kết quả của tuần này</b> thì mới gửi được báo cáo tuần. App tự ghi kèm ngày cập nhật.",
+    items:[
+      { type:"imp", icon:"🗓️", title:"Ghi kết quả từng tuần, có ngày cập nhật", text:"Trong hộp báo thiếu khi gửi báo cáo, bấm <b>Cập nhật</b> ở việc <b>chưa ghi kết quả tuần này</b> ⇒ xem lại kết quả cũ, gõ kết quả tuần này ⇒ <b>Lưu</b>. App nối vào dưới kết quả cũ kèm ngày, ví dụ <b>[Cập nhật 25/12]</b>. Chỉ đổi % hoặc trạng thái thì chưa đủ. Gõ thẳng trên Google Sheet thì ghi đúng mẫu <b>[Cập nhật 25/12] nội dung</b>.", img:"updates/v24.6/tuan.jpg" }
+    ],
+    en:{ title:"Ongoing tasks: add the result of each week", items:[
+      { title:"Weekly result with the update date", text:"In the box shown when the report is incomplete, click Update on a task marked no result for this week, read the earlier result, type this week's result and Save. The app adds it under the earlier result with the date, for example [Cập nhật 25/12]. Changing only the % or the status is not enough. When typing directly in Google Sheets, use the same format." }
+    ] }
+  },
+  {
     id:"2026-12-26-v24.5", version:"v24.5", date:"2026-12-26",
     title:"Báo cáo tuần: một kiểu email và PDF cho mọi nhóm",
     summary:"Email và PDF báo cáo tuần của mọi nhóm nay cùng một kiểu trình bày, chữ của mẫu bằng tiếng Anh, có họ tên đầy đủ. Hộp Gửi báo cáo tuần chọn sẵn <b>Gửi chính thức cho team</b> và chỉ gửi được khi việc tuần này đã cập nhật, kế hoạch tuần sau đủ mọi ngày làm việc.",
