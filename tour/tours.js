@@ -214,7 +214,7 @@ TOUR.add([
    ] },
  { id:"report", v:3, d:"2026-12-26", g:"Báo cáo", ic:"report", t:"Gửi báo cáo tuần / tháng", x:"Gửi báo cáo bằng email ngay từ lịch.",
    steps:[
-    { el:"[onclick^=\"c10RepMenu\"]", do:cal, t:"Gửi báo cáo", x:"Bấm <b>Gửi báo cáo</b> để chọn báo cáo tuần hoặc tháng. Báo cáo lấy đúng việc trên lịch của bạn. Hộp gửi chọn sẵn <b>Gửi chính thức cho team</b>; <b>Gửi thử cho chính tôi</b> chỉ để xem trước, chưa tính là đã gửi." },
+    { el:"[onclick^=\"c10RepMenu\"]", do:cal, t:"Gửi báo cáo", x:"Bấm <b>Gửi báo cáo</b> để chọn báo cáo tuần hoặc tháng. Báo cáo lấy đúng việc trên lịch của bạn. Hộp gửi chọn sẵn <b>Gửi chính thức cho team</b>; <b>Gửi thử cho chính tôi</b> chỉ để xem trước, chưa tính là đã gửi. Việc tuần này chưa cập nhật hoặc tuần sau còn ngày làm việc trống thì chưa gửi được: app liệt kê từng mục để bổ sung ngay." },
     { el:"[onclick=\"switchTab('report')\"]", t:"Xem trước báo cáo tuần", x:"Mục <b>Báo cáo tuần</b> ở cột trái cho xem toàn bộ nội dung trước khi gửi." },
     { el:"#v195-src", do:function(){ try{ switchTab("report"); }catch(_){} }, wait:700, t:"Phòng ban đang xem", x:"Báo cáo tuần chỉ hiện việc của <b>phòng ban đang chọn</b> (tô nổi). Tuần nào trống, bấm sang phòng khác — khung trống cũng báo việc của bạn đang nằm ở phòng nào." }
    ] },
