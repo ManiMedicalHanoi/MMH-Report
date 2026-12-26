@@ -8,6 +8,19 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-26-v24.5", version:"v24.5", date:"2026-12-26",
+    title:"Báo cáo tuần: một kiểu email và PDF cho mọi nhóm",
+    summary:"Email và PDF báo cáo tuần của mọi nhóm nay cùng một kiểu trình bày, chữ của mẫu bằng tiếng Anh, có họ tên đầy đủ. Hộp Gửi báo cáo tuần chọn sẵn <b>Gửi chính thức cho team</b>.",
+    items:[
+      { type:"imp", icon:"📢", title:"Chọn sẵn Gửi chính thức cho team", text:"Bấm <b>Gửi báo cáo tuần</b> ⇒ <b>Gửi chính thức cho team</b> đã được chọn. <b>Gửi thử cho chính tôi</b> chỉ để xem trước: bản thử không tới quản lý và chưa tính là đã gửi báo cáo.", img:"updates/v24.5/gui.jpg" },
+      { type:"imp", icon:"📄", title:"Email và PDF dễ theo dõi hơn", text:"Mọi nhóm cùng 7 cột thẳng hàng. PDF là một bảng liền: mỗi trang có 1 hàng tiêu đề ở đầu, kèm họ tên, tuần báo cáo và số trang. Nội dung bạn ghi giữ nguyên.", img:"updates/v24.5/pdf.jpg" }
+    ],
+    en:{ title:"Weekly report: one e-mail and PDF layout for every team", items:[
+      { title:"Official sending is selected by default", text:"In Send weekly report, Send officially to my team is now selected. Send a test to myself is only a preview: it does not reach your managers and does not count as a submitted report." },
+      { title:"E-mail and PDF are easier to follow", text:"Every team uses the same 7 aligned columns. The PDF is one continuous table: each page has one header row with the full name, report week and page number. Your content is unchanged." }
+    ] }
+  },
+  {
     id:"2026-12-19-v24.4", version:"v24.4", date:"2026-12-19",
     title:"Xin gia hạn, xin duyệt nội dung: không còn báo lỗi kết nối nhầm",
     summary:"Gửi yêu cầu gia hạn deadline hoặc xin duyệt nội dung lúc máy chủ bận không còn hiện <b>Không kết nối được máy chủ</b> khi yêu cầu thực ra đã gửi đi. Bấm Gửi lại cũng không làm người duyệt nhận email trùng.",
