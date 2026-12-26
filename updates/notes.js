@@ -8,6 +8,27 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-26-v24.7", version:"v24.7", date:"2026-12-26",
+    title:"Họp định kỳ có sẵn, giao việc cho nhau và Việc cần follow",
+    summary:"Meeting 1, Meeting 2 của từng nhóm và MMH Monthly Meeting đã có sẵn mỗi tháng. Một người ghi meeting note, mọi thành viên cùng thấy. <b>Không ai cần tạo Key task hay sub-task cho các cuộc họp này nữa.</b>",
+    items:[
+      { type:"new", icon:"🗓️", title:"Key task họp có sẵn mỗi tháng", text:"<b>Cập nhật công việc</b> và <b>Lịch làm việc</b> tự có Meeting 1 (giữa tháng), Meeting 2 (cuối tháng) của nhóm và MMH Monthly Meeting (đầu tháng). Cuộc họp tự tính vào báo cáo tuần của mọi người tham dự.", img:"updates/v24.7/danh-sach.jpg" },
+      { type:"new", icon:"📝", title:"Người ghi note: ghi một lần cho cả nhóm", text:"Ngày họp, người ghi note bấm <b>Tạo meeting note</b> ⇒ ghi nội dung (người tham dự đã được chọn đủ) ⇒ ở <b>Việc cần follow sau họp</b> chọn người phụ trách, ghi tên công việc ⇒ <b>Lưu meeting note</b>. Người khác chỉ xem.", img:"updates/v24.7/tao-2.jpg" },
+      { type:"new", icon:"✉️", title:"Gửi email giao việc sau họp", text:"Lưu xong, người ghi note bấm <b>Gửi email cho người phụ trách</b> ⇒ 1 email tới mọi người có việc, CC trưởng phòng, Giám đốc và kế toán.", img:"updates/v24.7/gui-email.jpg" },
+      { type:"new", icon:"✅", title:"Việc sau họp: chỉ cần cập nhật", text:"Việc được giao đã có sẵn trong danh sách của bạn, trạng thái To Do. Bấm <b>Cập nhật</b> ⇒ điền deadline, tiến độ, kết quả ⇒ <b>Lưu</b> hoặc <b>Hoàn thành</b>. Chưa có deadline, đến hạn hoặc quá hạn thì có email nhắc buổi sáng.", img:"updates/v24.7/cap-nhat.jpg" },
+      { type:"new", icon:"🤝", title:"Việc cần follow: ai cũng giao việc được cho nhau", text:"Nút <b>Việc cần follow</b> trên thanh trên cùng gồm việc được giao và follow-up từ cuộc họp. Tab <b>Giao việc mới</b> ⇒ chọn người, hạn, nội dung ⇒ <b>Giao việc</b>. Người nhận có email, Sales thấy ngay trên CRM; không kịp hạn thì bấm <b>Đề xuất lại hạn</b>.", img:"updates/v24.7/viec-duoc-giao.jpg" },
+      { type:"imp", icon:"🗂️", title:"Bỏ Biên bản họp cũ", text:"Mục <b>Họp định kỳ</b> ở cột trái thay cho Biên bản họp. HOD, Giám đốc phân công người ghi note tại đây." }
+    ],
+    en:{ title:"Regular meetings are ready to use, assign tasks to each other, and the Follow list", items:[
+      { title:"Meeting key tasks are created for you every month", text:"Update tasks and the Work calendar already contain your team's Meeting 1 (mid-month), Meeting 2 (end of month) and the MMH Monthly Meeting (start of month). Each meeting is counted in the weekly report of everyone who attended. Nobody needs to create a key task or sub-task for these meetings." },
+      { title:"Note-taker: write once for the whole team", text:"On the meeting day, click Create note, write the content (all members are already selected), then under Tasks to follow after the meeting choose the person in charge and type the task name, and Save. Everyone else can only view it." },
+      { title:"Send the follow-up e-mail", text:"After saving, the note-taker clicks the e-mail button: one e-mail goes to everyone with a task, CC the head of department, the Director and accounting." },
+      { title:"Follow-up tasks only need an update", text:"The task is already in your list as To Do. Click Update, fill in the deadline, progress and result, then Save or Complete. A morning e-mail reminds you when there is no deadline, or the task is due or overdue." },
+      { title:"Follow list: anyone can assign a task to anyone", text:"The Follow list button on the top bar lists tasks assigned to you and follow-ups from meetings. Use New task to choose people, a due date and the details. The person receives an e-mail, and Sales see it in the CRM. If the date is not possible, click Propose new due date." },
+      { title:"The old Meeting minutes page is removed", text:"Regular meetings in the left menu replaces it. Heads of department and the Director choose the note-taker there." }
+    ] }
+  },
+  {
     id:"2026-12-26-v24.6", version:"v24.6", date:"2026-12-26",
     title:"Việc kéo dài: cuối mỗi tuần ghi thêm kết quả của tuần đó",
     summary:"Việc làm dở từ tuần trước cần có <b>kết quả của tuần này</b> thì mới gửi được báo cáo tuần. App tự ghi kèm ngày cập nhật.",
