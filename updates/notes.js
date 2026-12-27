@@ -8,6 +8,17 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-27-v24.7", version:"v24.7", date:"2026-12-27",
+    title:"Gửi thử báo cáo tuần cũng cần cập nhật đủ",
+    summary:"<b>Gửi thử cho chính tôi</b> nay kiểm giống gửi chính thức: việc tuần này đã cập nhật, kế hoạch tuần sau đủ ngày thì mới gửi được.",
+    items:[
+      { type:"imp", icon:"✓", title:"Gửi thử kiểm báo cáo trước", text:"Bấm <b>Gửi báo cáo tuần</b> ▸ <b>Gửi thử cho chính tôi</b>. Còn thiếu thì app liệt kê từng mục, không gửi email ⇒ bổ sung ngay trong hộp ⇒ <b>Kiểm tra lại và gửi thử</b>.", img:"updates/v24.7/thu.jpg" }
+    ],
+    en:{ title:"Weekly report: the test copy also needs complete information", items:[
+      { title:"The test copy checks the report first", text:"Click Send weekly report, then Send a test to myself. If something is missing, the app lists each item and no e-mail is sent. Complete them in the box, then click Check again and send a test." }
+    ] }
+  },
+  {
     id:"2026-12-26-v24.6", version:"v24.6", date:"2026-12-26",
     title:"Việc kéo dài: cuối mỗi tuần ghi thêm kết quả của tuần đó",
     summary:"Việc làm dở từ tuần trước cần có <b>kết quả của tuần này</b> thì mới gửi được báo cáo tuần. App tự ghi kèm ngày cập nhật.",
