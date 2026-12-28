@@ -8,6 +8,19 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-28-v25.0", version:"v25.0", date:"2026-12-28",
+    title:"Management gộp vào Back Office · hai phòng thấy việc giao cho nhau",
+    summary:"Report Hub còn 2 phần: <b>Marketing &amp; Sales</b> và <b>Back Office</b>. Việc phòng này giao cho người phòng kia hiện ngay trong danh sách của người nhận, cập nhật tại chỗ.",
+    items:[
+      { type:"new", icon:"✓", title:"Thấy và cập nhật việc phòng kia giao", text:"Mở <b>Cập nhật công việc</b> hoặc <b>Lịch làm việc</b> như bình thường. Việc phòng kia giao cho bạn có nhãn <b>Back Office</b> hoặc <b>Sales &amp; Marketing</b>. Ghi kết quả, đổi tiến độ, trạng thái ngay tại đó: người giao thấy ở bên họ, không phải nhập hai lần.", img:"updates/v25.0/giaocheo.jpg" },
+      { type:"imp", icon:"✓", title:"Management chuyển hết sang Back Office", text:"Chọn <b>Back Office</b> để xem các Key task và Sub-task trước đây nằm ở Management: tên, người làm, hạn, kết quả, link giữ nguyên, chỉ số thứ tự đổi. Link trong email cũ vẫn mở đúng việc. File Management cũ chỉ còn để tra cứu, không nhập thêm vào đó.", img:"updates/v25.0/lich.jpg" }
+    ],
+    en:{ title:"Management is now part of Back Office, and both departments see tasks assigned to each other", items:[
+      { title:"See and update tasks assigned by the other department", text:"Open Task updates or the Work calendar as usual. Tasks assigned to you by the other department carry a Back Office or Sales & Marketing label. Enter the result, progress and status there. The person who assigned the task sees the update on their side, with no double entry." },
+      { title:"All Management tasks moved to Back Office", text:"Choose Back Office to find the key tasks and sub-tasks that used to be under Management. Names, owners, deadlines, results and links are unchanged; only the numbers are new. Links in earlier e-mails still open the right task. The old Management file is kept for reference only." }
+    ] }
+  },
+  {
     id:"2026-12-27-v24.7", version:"v24.7", date:"2026-12-27",
     title:"Gửi thử báo cáo tuần cũng cần cập nhật đủ",
     summary:"<b>Gửi thử cho chính tôi</b> nay kiểm giống gửi chính thức: việc tuần này đã cập nhật, kế hoạch tuần sau đủ ngày thì mới gửi được.",

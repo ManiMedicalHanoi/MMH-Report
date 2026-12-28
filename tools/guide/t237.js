@@ -32,7 +32,7 @@ async function run(b, session, linkOk){
   let x=await run(b,null,true);
   x.calls.length===1?pass('gọi rhAuthLink 1 lần'):fail('rhAuthLink '+x.calls.length);
   x.r.who==='Nguyen Ha'?pass('đăng nhập Nguyen Ha'):fail('phiên '+JSON.stringify(x.r));
-  (x.r.pan&&x.r.hl==='management:DL2612140001'&&!/lk=/.test(x.r.hash))?pass('mở hộp Chờ duyệt đúng yêu cầu, bỏ vé khỏi địa chỉ'):fail(JSON.stringify(x.r));
+  (x.r.pan&&x.r.hl==='backoffice:DL2612140001'&&!/lk=/.test(x.r.hash))?pass('mở hộp Chờ duyệt đúng yêu cầu, bỏ vé khỏi địa chỉ'):fail(JSON.stringify(x.r));
   !x.r.cover?pass('màn chờ đã tắt'):fail('màn chờ còn');
   x.p._errs.length?fail('lỗi JS '+x.p._errs.join(' | ')):pass('không lỗi JS'); await x.ctx.close();
   console.log('② Đã đăng nhập đúng người');
