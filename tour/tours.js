@@ -229,10 +229,10 @@ TOUR.add([
     { el:"#kq .ksp-a", do:function(){ try{ SE.open(); }catch(_){} }, wait:1800, t:"A. Mục tiêu", x:"KPI quý tự điền từ file MMH KPI. Kết quả ghi nhận tối đa 130% (trừ KPI doanh số). Sửa được phần chi tiết kết quả." },
     { el:"#kq-mail", t:"Năng lực · tự đánh giá · gửi", x:"Điền 5 mục năng lực (điểm 1–5), điểm tốt, cần cải thiện, mức EE / AE / PA / NA ⇒ <b>Soạn email để gửi</b> ⇒ tự gửi từ hộp thư của bạn (đính kèm file Word) ⇒ <b>Đã gửi</b>." }
    ] },
- { id:"meet", v:2, d:"2026-12-26", g:"Báo cáo", ic:"people", t:"Họp định kỳ · meeting note", x:"Cuộc họp có sẵn mỗi tháng, một người ghi note, cả nhóm cùng xem.",
+ { id:"meet", v:3, d:"2026-12-29", g:"Báo cáo", ic:"people", t:"Họp định kỳ · meeting note", x:"Cuộc họp có sẵn mỗi tháng, một người ghi note, cả nhóm cùng xem.",
    steps:[
     { el:"[onclick=\"switchTab('meet')\"]", t:"Mục Họp định kỳ", x:"Mở ở cột trái. Cuộc họp cũng có sẵn trong <b>Cập nhật công việc</b> và <b>Lịch làm việc</b>. Không tạo Key task hay sub-task cho các cuộc họp này." },
-    { el:"#hdk .bx", do:function(){ try{ HOPDK.list(); }catch(_){} }, wait:700, t:"Meeting 1 · Meeting 2 · MMH Monthly Meeting", x:"Meeting 1 giữa tháng, Meeting 2 cuối tháng của từng nhóm; MMH Monthly Meeting đầu tháng của toàn công ty. Đúng ngày họp, người ghi note bấm <b>Tạo meeting note</b>, ghi nội dung, chọn người phụ trách và tên công việc cần follow ⇒ Lưu ⇒ <b>Gửi email</b>. Người khác chỉ xem." }
+    { el:"#hdk .bx", do:function(){ try{ HOPDK.list(); }catch(_){} }, wait:700, t:"Meeting 1 · Meeting 2 · MMH Monthly Meeting", x:"Meeting 1 giữa tháng, Meeting 2 cuối tháng của từng nhóm; MMH Monthly Meeting đầu tháng của toàn công ty. Đúng ngày họp, người ghi note bấm <b>Tạo meeting note</b>, ghi nội dung. Ở <b>Việc cần follow sau họp</b>, gõ tên việc và tích người phụ trách ⇒ Lưu ⇒ <b>Gửi email</b>. Mỗi người được tích có ngay một Key task. Người khác chỉ xem." }
    ] },
  { id:"news", v:3, d:"2026-12-02", g:"Cá nhân hoá", ic:"help", t:"Thông báo cập nhật", x:"Xem app vừa có gì mới.",
    steps:[
