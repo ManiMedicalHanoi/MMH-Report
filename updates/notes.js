@@ -8,6 +8,19 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v25.3", version:"v25.3", date:"2026-12-29",
+    title:"MMH Report và MMH CRM là hai app riêng trên máy",
+    summary:"Trước đây Chrome coi hai app là một, nên mở biểu tượng MMH CRM có thể ra Report Hub. Lỗi này đã được sửa.",
+    items:[
+      { type:"fix", icon:"✓", title:"Máy đang mở nhầm app: cài lại một lần", text:"Mở app bị nhầm, bấm <b>⋮</b> ở góc trên bên phải, chọn <b>Gỡ cài đặt</b>, <b>không</b> tích ô xoá dữ liệu duyệt web. Sau đó mở link từng app bằng Chrome và bấm <b>Cài app</b>. Máy không bị nhầm thì dùng tiếp như cũ.", img:"updates/v21.2/caiapp-maytinh.jpg" },
+      { type:"fix", icon:"✓", title:"Chữ in đậm không còn nhảy xuống dòng", text:"Khi mở bằng app đã cài, chữ in đậm từng bị phóng to và tách thành dòng riêng. Nay hiển thị giống khi mở bằng trình duyệt." }
+    ],
+    en:{ title:"MMH Report and MMH CRM are now two separate apps on your device", items:[
+      { title:"If the wrong app opens: reinstall once", text:"Open the app that shows the wrong content, choose ⋮ in the top right corner, then Uninstall. Leave the box that clears browsing data unticked. Then open each app's link in Chrome and click Cài app. If your apps open correctly, no action is needed." },
+      { title:"Bold text no longer breaks onto its own line", text:"In the installed app, bold text was enlarged and moved to a separate line. It now looks the same as in the browser." }
+    ] }
+  },
+  {
     id:"2026-12-29-v25.2", version:"v25.2", date:"2026-12-29",
     title:"Họp định kỳ có sẵn, giao việc cho nhau và Việc cần follow",
     summary:"Meeting 1, Meeting 2 của từng nhóm và MMH Monthly Meeting đã có sẵn mỗi tháng. Một người ghi meeting note, mọi thành viên cùng thấy. <b>Không ai cần tạo Key task hay sub-task cho các cuộc họp này nữa.</b>",
