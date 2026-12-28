@@ -291,7 +291,7 @@ S.v195=async b=>{ const p=await newPage(b,{pic:'Tuyen',tk:'mmh.sales',vp:{width:
       sub('154.1','Họp dental team','Tuyen','Completed','2026-11-02','2026-11-02'),
       sub('154.2','Review quy trình mở mới','Tuyen','Completed','2026-11-02','2026-11-02')]}];
     SRC_CACHE.marketing={ts:Date.now(),res:{ok:true,source:'marketing',keyTasks:JSON.parse(JSON.stringify(S.keyTasks.concat(mk))),picList:S.picList,monthly:[],activityLog:[]}};
-    S.source='management'; GAS_URL=GAS_URLS.management;
+    S.source='backoffice'; GAS_URL=GAS_URLS.backoffice;
     S.keyTasks=[{no:'1',row:5,keyTask:'Check hồ sơ đăng ký',pic:'Tuyen',status:'In Progress',start:'2027-02-15',planned:'2027-03-01',subs:[]},
                 {no:'2',row:9,keyTask:'Pháp lý — hợp đồng NPP',pic:'Hoa',status:'In Progress',start:'2026-11-01',planned:'2026-11-30',subs:[]}];
     S.reportFrom='2026-11-02'; S.reportTo='2026-11-08'; S.reportPics=['Tuyen']; S.reportFilterOpen='';
