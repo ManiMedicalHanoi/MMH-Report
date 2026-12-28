@@ -8,6 +8,21 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v25.4", version:"v25.4", date:"2026-12-29",
+    title:"Việc giao sau cuộc họp thành Key task của từng người",
+    summary:"Khi ghi meeting note, gõ tên việc rồi tích người phụ trách. Mỗi người được tích có ngay một Key task riêng.",
+    items:[
+      { type:"imp", icon:"✓", title:"Gõ tên việc, tích người phụ trách", text:"Mở cuộc họp ⇒ <b>Cập nhật note</b> ⇒ <b>+ Thêm việc</b> ⇒ gõ tên Key task, tích một hoặc nhiều người ⇒ <b>Lưu meeting note</b>.", img:"updates/v25.4/tao-2.jpg" },
+      { type:"new", icon:"✓", title:"Việc sau họp là Key task riêng", text:"Trong <b>Cập nhật công việc</b>, việc có nhãn <b>SAU HỌP</b> là Key task của bạn, không còn nằm dưới cuộc họp. Báo cáo tuần cũng ghi thành Key task riêng. Việc đã giao từ trước tự chuyển theo.", img:"updates/v25.4/key-task.jpg" },
+      { type:"new", icon:"✓", title:"Chia Key task thành sub-task", text:"Bấm <b>Cập nhật</b> ⇒ điền deadline, tiến độ, kết quả ⇒ <b>+ Thêm sub-task</b> nếu cần chia nhỏ. Làm xong phần nào thì tích phần đó.", img:"updates/v25.4/sub-task.jpg" }
+    ],
+    en:{ title:"Tasks assigned in a meeting are now key tasks", items:[
+      { title:"Type the task, tick the people", text:"Open the meeting, click Update note, then + Add work. Type the key task name, tick one or more people and save the meeting note." },
+      { title:"Each task is a separate key task", text:"In Work updates, tasks marked SAU HỌP are your own key tasks and no longer sit under the meeting. The weekly report also lists them as separate key tasks. Tasks assigned earlier are moved automatically." },
+      { title:"Split a key task into sub-tasks", text:"Click Update, fill in the deadline, progress and result, then use + Add sub-task if needed. Tick each part when it is done." }
+    ] }
+  },
+  {
     id:"2026-12-29-v25.3", version:"v25.3", date:"2026-12-29",
     title:"MMH Report và MMH CRM là hai app riêng trên máy",
     summary:"Trước đây Chrome coi hai app là một, nên mở biểu tượng MMH CRM có thể ra Report Hub. Lỗi này đã được sửa.",
