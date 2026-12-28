@@ -26,10 +26,10 @@ function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth(
 function trnMine(){ try{ var p=(window.S&&S.user&&S.user.pic)||""; return (window.MC&&MC.ev||[]).filter(function(e){ return e.k==="training" && e.sid && e.n && String(e.n.trainer||"").indexOf(p)>=0; })[0]||null; }catch(_){ return null; } }
 function me(){ try{ return window.AUTH && AUTH.user && AUTH.user(); }catch(_){ return null; } }
 TOUR.add([
- { id:"start", v:4, d:"2026-12-02", g:"Bắt đầu", ic:"start", t:"Làm quen Report Hub", x:"Các khu vực chính trên màn hình và chỗ tìm mọi chức năng.",
+ { id:"start", v:5, d:"2026-12-28", g:"Bắt đầu", ic:"start", t:"Làm quen Report Hub", x:"Các khu vực chính trên màn hình và chỗ tìm mọi chức năng.",
    steps:[
     { el:ver, t:"Số phiên bản", x:"Bấm số phiên bản để xem lại mọi <b>thông báo cập nhật</b> từ trước tới nay." },
-    { el:".src-tab", do:cal, t:"Chọn phòng ban", x:"Đổi giữa <b>Marketing &amp; Sales</b>, <b>Back Office</b> và <b>Management</b>. Mỗi phòng ban có danh sách việc riêng." },
+    { el:".src-tab", do:cal, t:"Chọn phòng ban", x:"Đổi giữa <b>Marketing &amp; Sales</b> và <b>Back Office</b>. Việc phòng kia giao cho bạn cũng hiện trong phần của phòng mình, có nhãn tên phòng giao; cập nhật ngay tại đó." },
     { el:function(){ var b=q(".tabbtn"); return b&&b.parentElement; }, t:"Các chức năng — 4 nhóm", x:"<b>Tổng quan</b> (Tổng quan · Tiến độ · KPI) · <b>Cập nhật</b> (Lịch làm việc · Cập nhật công việc · Họp định kỳ) · <b>Báo cáo</b> (tuần · tháng) · <b>Liên kết</b> (MMH Calendar, app khác). Bấm 1 chức năng ⇒ xem <b>toàn màn hình</b>; nhấn <b>Esc</b> hoặc <b>‹ Chức năng</b> để quay lại chọn chức năng khác." },
     { el:"#qs-btn", t:"Tìm nhanh", x:"Bấm hoặc nhấn <b>Ctrl + K</b> để tìm việc, sự kiện, bài đăng, chuyến công tác, buổi đào tạo." },
     { el:"#tb-tools", t:"Thanh công cụ", x:"Hướng dẫn, Thông báo cập nhật, Việc đã giao, Màu giao diện và đổi ngôn ngữ VN / EN." },
@@ -213,7 +213,7 @@ TOUR.add([
    ] },
  { id:"report", v:3, d:"2026-12-26", g:"Báo cáo", ic:"report", t:"Gửi báo cáo tuần / tháng", x:"Gửi báo cáo bằng email ngay từ lịch.",
    steps:[
-    { el:"[onclick^=\"c10RepMenu\"]", do:cal, t:"Gửi báo cáo", x:"Bấm <b>Gửi báo cáo</b> để chọn báo cáo tuần hoặc tháng. Báo cáo lấy đúng việc trên lịch của bạn. Hộp gửi chọn sẵn <b>Gửi chính thức cho team</b>; <b>Gửi thử cho chính tôi</b> chỉ để xem trước, chưa tính là đã gửi. Việc tuần này chưa cập nhật hoặc tuần sau còn ngày làm việc trống thì chưa gửi được: app liệt kê từng mục để bổ sung ngay." },
+    { el:"[onclick^=\"c10RepMenu\"]", do:cal, t:"Gửi báo cáo", x:"Bấm <b>Gửi báo cáo</b> để chọn báo cáo tuần hoặc tháng. Báo cáo lấy đúng việc trên lịch của bạn. Hộp gửi chọn sẵn <b>Gửi chính thức cho team</b>; <b>Gửi thử cho chính tôi</b> chỉ để xem trước, chưa tính là đã gửi. Việc tuần này chưa cập nhật hoặc tuần sau còn ngày làm việc trống thì chưa gửi được, kể cả gửi thử: app liệt kê từng mục để bổ sung ngay." },
     { el:"[onclick=\"switchTab('report')\"]", t:"Xem trước báo cáo tuần", x:"Mục <b>Báo cáo tuần</b> ở cột trái cho xem toàn bộ nội dung trước khi gửi." },
     { el:"#v195-src", do:function(){ try{ switchTab("report"); }catch(_){} }, wait:700, t:"Phòng ban đang xem", x:"Báo cáo tuần chỉ hiện việc của <b>phòng ban đang chọn</b> (tô nổi). Tuần nào trống, bấm sang phòng khác — khung trống cũng báo việc của bạn đang nằm ở phòng nào." }
    ] },

@@ -192,7 +192,7 @@ async function install(page, o){
     }
     /* ⭐ v18.6: nhật ký gửi báo cáo (rpLog, mọi backend) + email tự đánh giá quý (rhSeSend) — dữ liệu giả */
     if(a==='rpLog'||a==='rhSeSend'||(a==='rhKpiMail'&&/AKfycbx58/.test(u.pathname))){
-      const dep2=u.pathname.split('/')[3]||'', key=/^AKfycbzn/.test(dep2)?'marketing':/^AKfycbxW/.test(dep2)?'backoffice':/^AKfycbzK/.test(dep2)?'management':/^AKfycbwglP/.test(dep2)?'crm-thai':/^AKfycbwEvi4Y/.test(dep2)?'crm-thai-dental':/^AKfycbx58/.test(dep2)?'kpi':/^AKfycbyzmh/.test(dep2)?'crm-dental':'other';
+      const dep2=u.pathname.split('/')[3]||'', key=/^AKfycbzn/.test(dep2)?'marketing':/^AKfycbxW/.test(dep2)?'backoffice':/^AKfycbwglP/.test(dep2)?'crm-thai':/^AKfycbwEvi4Y/.test(dep2)?'crm-thai-dental':/^AKfycbx58/.test(dep2)?'kpi':/^AKfycbyzmh/.test(dep2)?'crm-dental':'other';
       let out;
       if(a==='rhSeSend'){ RPLOG.push(body); out={ok:true,message:'Đã gửi tự đánh giá FY'+body.fy+' '+body.q+' tới '+body.to}; }
       else if(a==='rhKpiMail') out={ok:true,data:{to:'hod@example.com',cc:'director@example.com'}};
@@ -215,8 +215,8 @@ async function install(page, o){
         if(a==='visitFeed'){ const rows=[]; V.forEach(v=>{ for(let i=0;i<v[2];i++) rows.push({pic:v[0],account:'Khách '+i+'/'+v[1]+'/Ha Noi',accType:v[1],start:'2026-10-0'+(1+i%9),status:'Completed'}); }); rows.push({pic:V[0][0],account:'Văn phòng',accType:'',start:'2026-10-05',status:'Completed'}); out={ok:true,rows}; }
         else if(a==='weekly'&&body.at=='1'){ out={ok:true,keyTasks:[{keyTask:'Báo cáo tháng',start:'2026-10-01',planned:'2026-10-31',status:'In Progress',subs:[{subTask:'Tổng hợp số liệu',start:'2026-10-05',planned:'2026-10-06',status:'Completed'},{subTask:'Họp nhóm',start:'2026-10-10',planned:'2026-10-10',status:'To Do'}]}]}; }
         return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); } }
-    const dep=(u.pathname.split('/')[3]||''), srcName=/^AKfycbzK/.test(dep)?'management':/^AKfycbxW/.test(dep)?'backoffice':'marketing';   /* 3 backend phòng ban */
-    /* ⭐ v21.6 — MMH_AssetOut.gs (management): mang tài sản ra khỏi công ty. o.ao = trạng thái dùng chung các lượt gọi */
+    const dep=(u.pathname.split('/')[3]||''), srcName=/^AKfycbxW/.test(dep)?'backoffice':'marketing';   /* 2 backend phòng ban (v25.0: Management đã gộp vào Back Office) */
+    /* ⭐ v21.6 — MMH_AssetOut.gs (backoffice): mang tài sản ra khỏi công ty. o.ao = trạng thái dùng chung các lượt gọi */
     if(/^ao[A-Z]/.test(a||'') && u.hostname==='script.google.com'){ const who=body.actor||body.pic||''; const T=o.ao||(o.ao={log:[],rows:[
         {id:'Mai_011026_031026',pic:'Mai',from:'2026-10-01',to:'2026-10-03',days:2,purpose:'Event support',status:'Approved',approver:'Hoa',items:[{row:30,eq:'Laptop',qty:1,status:'Approved',note:''}]},
         {id:'Trang_081026_101026',pic:'Trang',from:'2026-10-08',to:'2026-10-10',days:2,purpose:'Event support',status:'Pending',approver:'Tuyen',items:[{row:31,eq:'Máy chiếu vật thể',qty:1,status:'Already sent proposal Email',note:'Hội thảo nội nha Hải Phòng'},{row:32,eq:'Đèn thực hành',qty:10,status:'Already sent proposal Email',note:''}]},
@@ -257,7 +257,10 @@ async function install(page, o){
       if(a!=='tkfBoard'&&a!=='tkfMiss'&&body.rid&&out.ok) RD[body.rid]=JSON.parse(JSON.stringify(out));
       if(a!=='tkfBoard'&&a!=='tkfMiss'&&o.tkfSlow&&o.tkfSlow[a]) await new Promise(r=>setTimeout(r,o.tkfSlow[a]));
       return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); }
-    if(srcName==='management' && o.mgmt && u.hostname==='script.google.com' && /^(boot|weekly|version)$/.test(a||'')){ const out={ok:true,source:'management',picList:ROSTER,keyTasks:JSON.parse(JSON.stringify(o.mgmt)),monthly:[],activityLog:[],v:'mg1'};
+    /* ⭐ v25.0: việc phòng này giao cho người phòng kia (MMH_CrossTask.gs) — o.cross={marketing:[key…],backoffice:[key…]} */
+    if(a==='crossTasks'){ const out={ok:true,source:srcName,keyTasks:JSON.parse(JSON.stringify((o.cross||{})[srcName]||[])),v:'x1'};
+      return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); }
+    if(srcName==='backoffice' && o.mgmt && u.hostname==='script.google.com' && /^(boot|weekly|version)$/.test(a||'')){ const out={ok:true,source:'backoffice',picList:ROSTER,keyTasks:JSON.parse(JSON.stringify(o.mgmt)),monthly:[],activityLog:[],v:'mg1'};
       return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); }
     if(srcName!=='marketing' && u.hostname==='script.google.com' && /^(boot|weekly|version)$/.test(a||'')){ const out={ok:true,source:srcName,picList:ROSTER,keyTasks:[],monthly:[],activityLog:[]};
       return route.fulfill({status:200,contentType:'application/javascript',body:(cb||'cb')+'('+JSON.stringify(out)+');'}); }
@@ -361,7 +364,7 @@ async function install(page, o){
     /* ⭐ v17.7 — Chế độ TEST (testflow.js + MMH_TestMode.gs): tm=1 ⇒ kết quả kèm _tm (email lẽ ra gửi tới ai), tmInfo / tmClean */
     const tm=u.searchParams.get('tm')==='1'||(body&&String(body.tm)==='1');
     if(tm){ TMLOG.push([a,u.searchParams.get('tmAs')||(body&&body.tmAs)||'']);
-      if(a==='tmInfo') d={ok:true,test:true,file:{name:{management:'Management Task Tracker',backoffice:'Back Office Task Tracker'}[srcName]||(/AKfycbwsX4/.test(dep)?'Training Master':'MKT Weekly & Monthly Report'),url:'https://docs.google.com/spreadsheets/d/mock'+srcName+'/edit'}};
+      if(a==='tmInfo') d={ok:true,test:true,file:{name:{backoffice:'Back Office Task Tracker'}[srcName]||(/AKfycbwsX4/.test(dep)?'Training Master':'MKT Weekly & Monthly Report'),url:'https://docs.google.com/spreadsheets/d/mock'+srcName+'/edit'}};
       if(a==='tmClean') d={ok:true,rows:2,sheets:[{name:'WEEKYLY new',rows:2}],trip:1,folders:1,files:0,message:'Đã xoá 2 dòng TEST · 1 dòng Business Trip · 1 folder công tác'};
       if(a==='tfPending'){ const t={row:612,no:'608',pic:'TEST',start:'2026-10-24',finish:'2026-10-25',days:2,dest:'Da Nang',co:'No',purpose:'TEST — thử luồng đề xuất công tác',expect:'Kiểm tra email duyệt',estCost:'Công tác phí: 380.000',total:380000,schedule:'24/10: Hà Nội → Đà Nẵng',equip:'Laptop',status:'Already sent propose email',test:true};
         d={...d,director:true,testOnly:true,items:(d.items||[]).concat((TFP||[]).some(x=>x.row===612)?[]:[t])}; }

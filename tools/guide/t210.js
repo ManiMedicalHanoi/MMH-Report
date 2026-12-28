@@ -118,14 +118,14 @@ async function open(b,pic,src){
   if(p._errs.length){ console.log(p._errs); fail('lỗi JS (Tuyen)'); }
   await p.context().close();
 
-  /* ═══ 3. Minh Trang — Management: người được giao thấy cả key task + sub ═══ */
-  console.log('Minh Trang · Management');
-  p=await open(b,'Minh Trang','management');
+  /* ═══ 3. Back Office (Management đã gộp, v25.0): người được giao thấy key + sub của mình; Giám đốc mặc định thấy đủ cả key ═══ */
+  console.log('Minh Trang · Back Office');
+  p=await open(b,'Minh Trang','backoffice');
   await p.evaluate(()=>switchTab('detail')); await p.waitForTimeout(1500);
   const mg=await p.evaluate(()=>{ const t=document.body.innerText; return {key:/Nylon 11-0 cho phòng khám/.test(t), own:/Giao hàng mẫu/.test(t), other:/Kiểm tra số đăng ký/.test(t)}; });
-  mg.key&&mg.own?pass('thấy key task + sub của mình'):fail('Management thiếu: '+JSON.stringify(mg));
-  mg.other?pass('thấy cả sub của người khác trong key task'):fail('không thấy sub người khác trong key task');
-  if(p._errs.length){ console.log(p._errs); fail('lỗi JS (Management)'); }
+  mg.key&&mg.own?pass('thấy key task + sub của mình'):fail('Back Office thiếu: '+JSON.stringify(mg));
+  !mg.other?pass('danh sách mặc định chỉ sub của mình'):fail('hiện cả sub người khác');
+  if(p._errs.length){ console.log(p._errs); fail('lỗi JS (Back Office)'); }
   await b.close(); srv.close();
   console.log(ok?'OK — tất cả kiểm tra đạt':'CÓ LỖI'); process.exit(ok?0:1);
 })();

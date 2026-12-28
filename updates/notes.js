@@ -8,15 +8,15 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
-    id:"2026-12-26-v24.7", version:"v24.7", date:"2026-12-26",
+    id:"2026-12-29-v25.2", version:"v25.2", date:"2026-12-29",
     title:"Họp định kỳ có sẵn, giao việc cho nhau và Việc cần follow",
     summary:"Meeting 1, Meeting 2 của từng nhóm và MMH Monthly Meeting đã có sẵn mỗi tháng. Một người ghi meeting note, mọi thành viên cùng thấy. <b>Không ai cần tạo Key task hay sub-task cho các cuộc họp này nữa.</b>",
     items:[
-      { type:"new", icon:"🗓️", title:"Key task họp có sẵn mỗi tháng", text:"<b>Cập nhật công việc</b> và <b>Lịch làm việc</b> tự có Meeting 1 (giữa tháng), Meeting 2 (cuối tháng) của nhóm và MMH Monthly Meeting (đầu tháng). Cuộc họp tự tính vào báo cáo tuần của mọi người tham dự.", img:"updates/v24.7/danh-sach.jpg" },
-      { type:"new", icon:"📝", title:"Người ghi note: ghi một lần cho cả nhóm", text:"Ngày họp, người ghi note bấm <b>Tạo meeting note</b> ⇒ ghi nội dung (người tham dự đã được chọn đủ) ⇒ ở <b>Việc cần follow sau họp</b> chọn người phụ trách, ghi tên công việc ⇒ <b>Lưu meeting note</b>. Người khác chỉ xem.", img:"updates/v24.7/tao-2.jpg" },
-      { type:"new", icon:"✉️", title:"Gửi email giao việc sau họp", text:"Lưu xong, người ghi note bấm <b>Gửi email cho người phụ trách</b> ⇒ 1 email tới mọi người có việc, CC trưởng phòng, Giám đốc và kế toán.", img:"updates/v24.7/gui-email.jpg" },
-      { type:"new", icon:"✅", title:"Việc sau họp: chỉ cần cập nhật", text:"Việc được giao đã có sẵn trong danh sách của bạn, trạng thái To Do. Bấm <b>Cập nhật</b> ⇒ điền deadline, tiến độ, kết quả ⇒ <b>Lưu</b> hoặc <b>Hoàn thành</b>. Chưa có deadline, đến hạn hoặc quá hạn thì có email nhắc buổi sáng.", img:"updates/v24.7/cap-nhat.jpg" },
-      { type:"new", icon:"🤝", title:"Việc cần follow: ai cũng giao việc được cho nhau", text:"Nút <b>Việc cần follow</b> trên thanh trên cùng gồm việc được giao và follow-up từ cuộc họp. Tab <b>Giao việc mới</b> ⇒ chọn người, hạn, nội dung ⇒ <b>Giao việc</b>. Người nhận có email, Sales thấy ngay trên CRM; không kịp hạn thì bấm <b>Đề xuất lại hạn</b>.", img:"updates/v24.7/viec-duoc-giao.jpg" },
+      { type:"new", icon:"🗓️", title:"Key task họp có sẵn mỗi tháng", text:"<b>Cập nhật công việc</b> và <b>Lịch làm việc</b> tự có Meeting 1 (giữa tháng), Meeting 2 (cuối tháng) của nhóm và MMH Monthly Meeting (đầu tháng). Cuộc họp tự tính vào báo cáo tuần của mọi người tham dự.", img:"updates/v25.2/danh-sach.jpg" },
+      { type:"new", icon:"📝", title:"Người ghi note: ghi một lần cho cả nhóm", text:"Ngày họp, người ghi note bấm <b>Tạo meeting note</b> ⇒ ghi nội dung (người tham dự đã được chọn đủ) ⇒ ở <b>Việc cần follow sau họp</b> chọn người phụ trách, ghi tên công việc ⇒ <b>Lưu meeting note</b>. Người khác chỉ xem.", img:"updates/v25.2/tao-2.jpg" },
+      { type:"new", icon:"✉️", title:"Gửi email giao việc sau họp", text:"Lưu xong, người ghi note bấm <b>Gửi email cho người phụ trách</b> ⇒ 1 email tới mọi người có việc, CC trưởng phòng, Giám đốc và kế toán.", img:"updates/v25.2/gui-email.jpg" },
+      { type:"new", icon:"✅", title:"Việc sau họp: chỉ cần cập nhật", text:"Việc được giao đã có sẵn trong danh sách của bạn, trạng thái To Do. Bấm <b>Cập nhật</b> ⇒ điền deadline, tiến độ, kết quả ⇒ <b>Lưu</b> hoặc <b>Hoàn thành</b>. Chưa có deadline, đến hạn hoặc quá hạn thì có email nhắc buổi sáng.", img:"updates/v25.2/cap-nhat.jpg" },
+      { type:"new", icon:"🤝", title:"Việc cần follow: ai cũng giao việc được cho nhau", text:"Nút <b>Việc cần follow</b> trên thanh trên cùng gồm việc được giao và follow-up từ cuộc họp. Tab <b>Giao việc mới</b> ⇒ chọn người, hạn, nội dung ⇒ <b>Giao việc</b>. Người nhận có email, Sales thấy ngay trên CRM; không kịp hạn thì bấm <b>Đề xuất lại hạn</b>.", img:"updates/v25.2/viec-duoc-giao.jpg" },
       { type:"imp", icon:"🗂️", title:"Bỏ Biên bản họp cũ", text:"Mục <b>Họp định kỳ</b> ở cột trái thay cho Biên bản họp. HOD, Giám đốc phân công người ghi note tại đây." }
     ],
     en:{ title:"Regular meetings are ready to use, assign tasks to each other, and the Follow list", items:[
@@ -26,6 +26,30 @@ window.MMH_UPDATES = [
       { title:"Follow-up tasks only need an update", text:"The task is already in your list as To Do. Click Update, fill in the deadline, progress and result, then Save or Complete. A morning e-mail reminds you when there is no deadline, or the task is due or overdue." },
       { title:"Follow list: anyone can assign a task to anyone", text:"The Follow list button on the top bar lists tasks assigned to you and follow-ups from meetings. Use New task to choose people, a due date and the details. The person receives an e-mail, and Sales see it in the CRM. If the date is not possible, click Propose new due date." },
       { title:"The old Meeting minutes page is removed", text:"Regular meetings in the left menu replaces it. Heads of department and the Director choose the note-taker there." }
+    ] }
+  },
+  {
+    id:"2026-12-28-v25.0", version:"v25.0", date:"2026-12-28",
+    title:"Management gộp vào Back Office · hai phòng thấy việc giao cho nhau",
+    summary:"Report Hub còn 2 phần: <b>Marketing &amp; Sales</b> và <b>Back Office</b>. Việc phòng này giao cho người phòng kia hiện ngay trong danh sách của người nhận, cập nhật tại chỗ.",
+    items:[
+      { type:"new", icon:"✓", title:"Thấy và cập nhật việc phòng kia giao", text:"Mở <b>Cập nhật công việc</b> hoặc <b>Lịch làm việc</b> như bình thường. Việc phòng kia giao cho bạn có nhãn <b>Back Office</b> hoặc <b>Sales &amp; Marketing</b>. Ghi kết quả, đổi tiến độ, trạng thái ngay tại đó: người giao thấy ở bên họ, không phải nhập hai lần.", img:"updates/v25.0/giaocheo.jpg" },
+      { type:"imp", icon:"✓", title:"Management chuyển hết sang Back Office", text:"Chọn <b>Back Office</b> để xem các Key task và Sub-task trước đây nằm ở Management: tên, người làm, hạn, kết quả, link giữ nguyên, chỉ số thứ tự đổi. Link trong email cũ vẫn mở đúng việc. File Management cũ chỉ còn để tra cứu, không nhập thêm vào đó.", img:"updates/v25.0/lich.jpg" }
+    ],
+    en:{ title:"Management is now part of Back Office, and both departments see tasks assigned to each other", items:[
+      { title:"See and update tasks assigned by the other department", text:"Open Task updates or the Work calendar as usual. Tasks assigned to you by the other department carry a Back Office or Sales & Marketing label. Enter the result, progress and status there. The person who assigned the task sees the update on their side, with no double entry." },
+      { title:"All Management tasks moved to Back Office", text:"Choose Back Office to find the key tasks and sub-tasks that used to be under Management. Names, owners, deadlines, results and links are unchanged; only the numbers are new. Links in earlier e-mails still open the right task. The old Management file is kept for reference only." }
+    ] }
+  },
+  {
+    id:"2026-12-27-v24.7", version:"v24.7", date:"2026-12-27",
+    title:"Gửi thử báo cáo tuần cũng cần cập nhật đủ",
+    summary:"<b>Gửi thử cho chính tôi</b> nay kiểm giống gửi chính thức: việc tuần này đã cập nhật, kế hoạch tuần sau đủ ngày thì mới gửi được.",
+    items:[
+      { type:"imp", icon:"✓", title:"Gửi thử kiểm báo cáo trước", text:"Bấm <b>Gửi báo cáo tuần</b> ▸ <b>Gửi thử cho chính tôi</b>. Còn thiếu thì app liệt kê từng mục, không gửi email ⇒ bổ sung ngay trong hộp ⇒ <b>Kiểm tra lại và gửi thử</b>.", img:"updates/v24.7/thu.jpg" }
+    ],
+    en:{ title:"Weekly report: the test copy also needs complete information", items:[
+      { title:"The test copy checks the report first", text:"Click Send weekly report, then Send a test to myself. If something is missing, the app lists each item and no e-mail is sent. Complete them in the box, then click Check again and send a test." }
     ] }
   },
   {

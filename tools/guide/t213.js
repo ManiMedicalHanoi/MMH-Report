@@ -33,7 +33,7 @@ async function open(b,pic,loc,src,hash){
   p=await open(b,'Tuyen','mmh.sales','marketing','#task=management:12.1');
   await p.waitForTimeout(2500);
   r=await p.evaluate(()=>({ src:S.source, tab:S.tab, el:!!document.getElementById('sub-12.1') }));
-  r.src==='management'?pass('đổi sang Management'):fail('phòng ban '+r.src);
+  r.src==='backoffice'?pass('đổi sang Management'):fail('phòng ban '+r.src);
   r.el?pass('hiện công việc 12.1'):console.log('  (mock Management không có 12.1 — bỏ qua) '+JSON.stringify(r));
   await b.close(); srv.close();
   console.log(ok?'\nTẤT CẢ ĐẠT':'\nCÓ LỖI'); process.exit(ok?0:1);

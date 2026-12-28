@@ -17,7 +17,7 @@ let ok=true; const fail=m=>{ ok=false; console.log('  FAIL:',m); }, pass=m=>cons
   const b=await chromium.launch();
   const ctx=await b.newContext({viewport:{width:1440,height:900},locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'});
   const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-  await p.addInitScript(()=>{ try{ if(sessionStorage.getItem('__i')) return; }catch(_){ return; } sessionStorage.setItem('__i','1'); localStorage.setItem('mmh_pic','Nguyen Ha'); localStorage.setItem('mmh_src','management'); localStorage.setItem('mmh_upd_seen_all','1');
+  await p.addInitScript(()=>{ try{ if(sessionStorage.getItem('__i')) return; }catch(_){ return; } sessionStorage.setItem('__i','1'); localStorage.setItem('mmh_pic','Nguyen Ha'); localStorage.setItem('mmh_src','backoffice'); localStorage.setItem('mmh_upd_seen_all','1');
     localStorage.setItem('mmh_tk',JSON.stringify({tk:'mocktk.nt.ha',exp:Date.now()+90*864e5,user:{email:'nt.ha@manimedicalhanoi.com',local:'nt.ha',pic:'Nguyen Ha',level:'director',admin:false}})); });
   await p.clock.setFixedTime(new Date('2026-12-02T09:00:00+07:00'));
   await M.install(p,{noChecks:true,mgmt:MG});
@@ -40,7 +40,7 @@ let ok=true; const fail=m=>{ ok=false; console.log('  FAIL:',m); }, pass=m=>cons
   r.s112?pass('hiện cả sub-task 11.2 của Giang'):fail('không thấy sub 11.2');
   !r.k13?pass('việc không liên quan của người khác vẫn ẩn'):fail('lộ việc không liên quan');
   /* qua ActivityLog (máy khác, không có bộ nhớ) */
-  await p.evaluate(()=>{ localStorage.removeItem('mmh_mine_management_nguyen ha'); S.activityLog=(S.activityLog||[]).concat([{ts:'2026-12-02T08:10:00Z',pic:'Nguyen Ha',type:'add',detail:'thêm sub-task',keyTask:'Kiểm tra tình trạng đăng ký giấy tờ cho các mã chỉ khâu bổ sung',subNo:'11.2'}]); V214.index(); renderDetail(); });
+  await p.evaluate(()=>{ localStorage.removeItem('mmh_mine_backoffice_nguyen ha'); S.activityLog=(S.activityLog||[]).concat([{ts:'2026-12-02T08:10:00Z',pic:'Nguyen Ha',type:'add',detail:'thêm sub-task',keyTask:'Kiểm tra tình trạng đăng ký giấy tờ cho các mã chỉ khâu bổ sung',subNo:'11.2'}]); V214.index(); renderDetail(); });
   await p.waitForTimeout(600); r=await vis();
   r.k11&&r.s112?pass('máy khác: nhận ra qua nhật ký (ActivityLog) ⇒ vẫn hiện'):fail('ActivityLog không giữ được key '+JSON.stringify(r));
   /* lưu kết quả sub ⇒ vẽ lại ⇒ vẫn còn */
