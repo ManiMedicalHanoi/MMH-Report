@@ -8,6 +8,21 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v25.9", version:"v25.9", date:"2026-12-29",
+    title:"Danh sách chỉ còn việc của bạn",
+    summary:"Mỗi việc ghi rõ nằm trong Key task nào. Bên dưới chỉ có việc được giao cho bạn và việc bạn tạo.",
+    items:[
+      { type:"imp", icon:"✓", title:"Không còn việc của người khác", text:"Khung Key task bên phải, hộp Key task, trang Sự kiện và ô tìm việc chỉ hiện việc được giao cho bạn và việc bạn tạo. Người phụ trách Key task vẫn thấy đủ các việc trong đó.", img:"updates/v25.9/viec-cua-ban.jpg" },
+      { type:"imp", icon:"✓", title:"Việc bạn tạo cho người khác", text:"Vào <b>Theo dõi</b>, mục <b>Bạn chờ người khác</b> có cả việc bạn thêm vào Key task của người khác." },
+      { type:"imp", icon:"✓", title:"Trưởng nhóm, HOD và Giám đốc", text:"Muốn xem việc của nhóm thì bấm tên người hoặc <b>Cả nhóm</b> phía trên lịch. Ở trang Sự kiện, bấm <b>Cả đội</b>." }
+    ],
+    en:{ title:"Lists now show only your tasks", items:[
+      { title:"No more tasks of other people", text:"The key task panel, the key task window, the Events page and the search show only tasks assigned to you and tasks you created. The owner of a key task still sees everything in it." },
+      { title:"Tasks you created for others", text:"Open Follow up. Waiting for others now includes those you added to someone else's key task." },
+      { title:"Team leaders, heads of department and the Director", text:"To see the team's tasks, click a person or Whole team above the calendar. On the Events page, click Whole team." }
+    ] }
+  },
+  {
     id:"2026-12-29-v25.8", version:"v25.8", date:"2026-12-29",
     title:"Đổi giao diện bằng một nút cạnh logo",
     summary:"Nút Giao diện 1 và Giao diện 2 nằm cạnh logo, bấm để đổi qua lại bất cứ lúc nào.",
@@ -26,13 +41,13 @@ window.MMH_UPDATES = [
     summary:"Thanh KPI có đủ mọi chỉ tiêu, gồm Key behavior. Lịch thu gọn thành một dải tuần, phần lớn màn hình dành cho việc đang chọn.",
     items:[
       { type:"imp", icon:"✓", title:"Đủ mọi chỉ tiêu KPI", text:"Thanh trên cùng hiện tất cả KPI của bạn, gồm Key behavior. Chỉ tiêu chưa có số tháng này thì hiện tháng gần nhất, ghi rõ T11, T10. Bấm một chỉ tiêu để xem chi tiết.", img:"updates/v25.6/kpi-du.jpg" },
-      { type:"imp", icon:"✓", title:"Cập nhật và thông tin việc rộng hơn", text:"Mở app là có sẵn việc cần làm trước. Bên trái ghi trạng thái, tiến độ, kết quả, hạn. Bên phải là Key task, người phụ trách và các việc con.", img:"updates/v25.6/cap-nhat.jpg" },
+      { type:"imp", icon:"✓", title:"Cập nhật và thông tin việc rộng hơn", text:"Mở app là có sẵn việc cần làm trước. Bên trái ghi trạng thái, tiến độ, kết quả, hạn. Bên phải là Key task và việc của bạn trong đó.", img:"updates/v25.6/cap-nhat.jpg" },
       { type:"imp", icon:"✓", title:"Lịch gọn trong một dải tuần", text:"Số dưới mỗi ngày là số việc còn mở, bấm một ngày để xem việc của ngày đó. Bấm <b>Lịch lớn</b> khi cần xem cả tháng, bấm <b>Thu gọn lịch</b> để quay lại.", img:"updates/v25.6/lich-lon.jpg" },
       { type:"imp", icon:"✓", title:"Xem việc của người trong nhóm", text:"Trưởng nhóm, HOD và Giám đốc bấm một việc trong bảng cả nhóm là thấy trạng thái, tiến độ, kết quả và Key task. Đóng lại thì về bảng cả nhóm.", img:"updates/v25.6/ca-nhom.jpg" }
     ],
     en:{ title:"All KPIs shown, more room for updates", items:[
       { title:"Every KPI on the top bar", text:"The top bar shows all of your KPIs, including Key behavior. A KPI with no figure for this month shows the latest month that has one. Click a KPI to see its details." },
-      { title:"More room for updates and task details", text:"The app opens with the first task to do. Status, progress, result and due date are on the left. The key task, its owner and the sub-tasks are on the right." },
+      { title:"More room for updates and task details", text:"The app opens with the first task to do. Status, progress, result and due date are on the left. The key task and your tasks in it are on the right." },
       { title:"Calendar in one week strip", text:"The number under each day is how many tasks are still open. Click a day to see its tasks. Click Full calendar to see the whole month and Small calendar to go back." },
       { title:"See a team member's task", text:"Team leaders, heads of department and the Director can click a task in the team board to see its status, progress, result and key task. Close it to return to the board." }
     ] }
