@@ -8,6 +8,19 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v26.2", version:"v26.2", date:"2026-12-29",
+    title:"Email meeting note",
+    summary:"Lưu meeting note xong, bấm một nút để gửi mọi người tham dự. Mỗi nhóm một luồng email trong tháng.",
+    items:[
+      { type:"new", icon:"✓", title:"Gửi meeting note", text:"Lưu xong bấm <b>Gửi meeting note</b>. Email tới mọi người tham dự, CC trưởng phòng và Giám đốc, nội dung chia đúng theo các mục đã ghi. Cuộc họp thứ hai của nhóm trong tháng nối tiếp email thứ nhất.", img:"updates/v26.2/gui-meeting-note.jpg" },
+      { type:"imp", icon:"✓", title:"Bản ghi dở", text:"Chữ đang ghi tự lưu trên máy bạn dùng, kể cả khi chuyển tab hoặc tắt trình duyệt. Mở lại cuộc họp là thấy, bấm <b>Lưu meeting note</b> thì mọi người cùng xem được." }
+    ],
+    en:{ title:"Meeting note by email", items:[
+      { title:"Send the note", text:"After saving, click Send the note. All attendees receive it, with the head of department and the Director in CC, in the same sections you wrote. The second meeting of the month continues the first email." },
+      { title:"Unfinished notes", text:"What you type is kept on your device, even when you switch tabs or close the browser. Reopen the meeting to continue. Others see it after you click Save meeting note." }
+    ] }
+  },
+  {
     id:"2026-12-29-v26.1", version:"v26.1", date:"2026-12-29",
     title:"Buổi đào tạo, việc theo khoảng thời gian, Theo dõi và Họp",
     summary:"Cập nhật buổi đào tạo ngay trên thẻ, xem đủ việc cần làm theo tuần, tháng, và một mục Họp riêng để ghi meeting note.",
