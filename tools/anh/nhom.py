@@ -12,7 +12,8 @@ class DD:
     def tep(s, *a): return os.path.join(s.d, *a)
     def tim(s, p): return tep_skill(p[6:]) if p.startswith('skill:') else p if os.path.isabs(p) else s.tep(p)
 D = DD(); os.makedirs(D.d, exist_ok=True); KHO = kho()
-s = moi(W, int(W / 2.6), MAU, 0, (8, 4, 5, 6, 0)); s.cycles.use_adaptive_sampling = True; s.render.film_transparent = True
+TL = 1. if g.endswith('_v') else 2.6   # khung vuông cho ảnh nhỏ của CRM, khung ngang cho thẻ sự kiện
+s = moi(W, int(W / TL), MAU, 0, (8, 4, 5, 6, 0)); s.cycles.use_adaptive_sampling = True; s.render.film_transparent = True
 s.view_settings.view_transform = 'Standard'; s.render.image_settings.file_format = 'PNG'; s.render.image_settings.color_mode = 'RGBA'; s.render.image_settings.color_depth = '8'
 VAT = []
 def dat(ten, x=0, y=0, z=None, xoay=(0, 0, 0), k=1., q=None):
@@ -56,7 +57,16 @@ def chi():
         d = .42; ss = np.linspace(0, dai, n); mui = dai * .24; rr = d * np.where(ss < dai - mui, 1, np.clip((dai - ss) / mui, .02, 1) ** .72); V, F = quet_ong(P + np.array((x, y, d)), rr, 28); VAT.append(luoi('kim', V, F, None, True, thep('kim', nham=.13)))
         m = 900; Lc = 88; q = np.linspace(0, Lc, m); h2 = t0 + math.pi + .62 * np.sin(q / 9.5 + i * 1.3) * np.clip(q / 10, 0, 1) + (R(huong) - t0) * np.clip(q / 16, 0, 1); Q = np.zeros((m, 3)); dq = Lc / m; Q[:, 0] = np.cumsum(np.cos(h2)) * dq; Q[:, 1] = np.cumsum(np.sin(h2)) * dq
         V, F = quet_ong(Q + np.array((x, y, d)) - np.array((0, 0, .1)) * np.clip(q / 6, 0, 1)[:, None], np.full(m, .27), 16); VAT.append(luoi('chi', V, F, None, True, vl('chi', lin(mau), .38, .5, phu=.3)))
-BO = {k: v for k, v in globals().items() if k in ('composite', 'bond', 'bleach', 'jizai', 'file', 'bur', 'dao', 'manipler', 'dental', 'chi')}
+def composite_v():
+    CAM.update(cao=10, phuong=-14, le=.95)
+    for i, n in enumerate(('hop-nano', 'hop-micro', 'hop-ease', 'hop-flow', 'hop-bulk')): dat(n, (i - 2) * 31.4, 0, None, (0, 90, 0))
+def flow_v():
+    CAM.update(cao=10, phuong=-10, le=.95); dat('hop-flow', -36, 6, None, (0, 90, 0)); dat('hop-bulk', -3, 6, None, (0, 90, 0)); dat('ong-flow', 29, -4, None, (0, 90, 0), 1.22); dat('ong-bulk', 54, -4, None, (0, 90, 0), 1.22)
+def bond_v():
+    CAM.update(cao=10, le=.95); dat('hop-bond', 14, 8, None, (0, 0, -14)); dat('lo-bond', -32, -14, None, (0, 0, 10))
+def bleach_v():
+    CAM.update(cao=12, le=.97); dat('hop-shine', 0, 20, None, (0, 0, -8)); dat('ong-shine-trang', -4, -62, None, (0, 0, -8)); dat('ong-shine-loi', 12, -84, None, (0, 0, 7))
+BO = {k: v for k, v in globals().items() if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('dat', 'DD', 'u')}
 BO[g]()
 # ánh sáng phòng chụp: trời xám sáng, hai hộp đèn lớn, đèn viền sau
 bpy.context.view_layer.update(); A = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices]) for o in VAT]); lo, hi = A.min(0), A.max(0); C = (lo + hi) / 2; L = float(np.linalg.norm(hi - lo)); e = L * L
@@ -69,7 +79,7 @@ if g != 'manipler': f.is_shadow_catcher = True
 else: bpy.data.objects.remove(f)
 cam = bpy.data.cameras.new('c'); cam.lens = CAM['lens']; cam.clip_end = L * 60; o = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(o); s.camera = o; ca, ph = R(CAM['cao']), R(CAM['phuong']); d = np.array((math.sin(ph) * math.cos(ca), -math.cos(ph) * math.cos(ca), math.sin(ca)))
 # lùi máy tới khi mọi thứ vừa khung
-f_ = np.array(-d); r_ = np.cross(f_, (0, 0, 1)); r_ /= np.linalg.norm(r_); u_ = np.cross(r_, f_); tx = 18. / CAM['lens'] * CAM['le']; ty = tx / 2.6 * .97
+f_ = np.array(-d); r_ = np.cross(f_, (0, 0, 1)); r_ /= np.linalg.norm(r_); u_ = np.cross(r_, f_); tx = 18. / CAM['lens'] * CAM['le']; ty = tx / TL * .97
 xa = L * 3; nh = C.copy()
 for _ in range(60):
     p = A - (nh + d * xa); zc = p @ f_; X, Y = p @ r_ / zc, p @ u_ / zc; nh = nh + r_ * (X.max() + X.min()) / 2 * xa + u_ * (Y.max() + Y.min()) / 2 * xa; m = max((X.max() - X.min()) / 2 / tx, (Y.max() - Y.min()) / 2 / ty); xa *= m if .5 < m < 2 else (.5 if m <= .5 else 2)
