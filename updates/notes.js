@@ -8,6 +8,27 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v25.5", version:"v25.5", date:"2026-12-29",
+    title:"Trang mới của Report Hub",
+    summary:"Mở app là thấy việc theo ngày, lịch và KPI. Màn hình trước đây vẫn dùng được, bấm Giao diện cũ ở góc dưới bên trái.",
+    items:[
+      { type:"new", icon:"✓", title:"Việc theo ngày và lịch", text:"Việc quá hạn nằm trên cùng, sau đó là từng ngày. Mỗi biểu tượng là một loại việc. Bấm loại việc phía trên lịch để chỉ xem loại đó.", img:"updates/v25.5/viec-theo-ngay.jpg" },
+      { type:"new", icon:"✓", title:"Cập nhật ngay bên cạnh", text:"Bấm một việc, chọn trạng thái, kéo tiến độ, gõ kết quả hoặc bấm micro để nói. Hạn sớm hơn đổi ngay, hạn muộn hơn được gửi xin duyệt.", img:"updates/v25.5/cap-nhat-ben-canh.jpg" },
+      { type:"new", icon:"✓", title:"KPI bằng hình", text:"Mỗi phần của vòng tròn là một chỉ tiêu, phần tô đậm là mức đã đạt. Bấm tháng, quý hoặc cả năm để đổi kỳ. Mỗi chỉ tiêu có biểu đồ 12 tháng.", img:"updates/v25.5/kpi.jpg" },
+      { type:"new", icon:"✓", title:"Xem theo người, theo nhóm", text:"Trưởng nhóm, HOD và Giám đốc chọn từng người hoặc cả nhóm, xem theo người hoặc theo Key task. Nhân viên chỉ thấy việc của mình.", img:"updates/v25.5/ca-nhom.jpg" },
+      { type:"new", icon:"✓", title:"Thêm nhiều việc một lần", text:"Bấm dấu cộng để thêm nhiều đơn hàng, nhiều việc cho một sự kiện, tạo lại nhóm việc lặp của tháng mới, nghỉ phép hoặc giao việc cho nhiều người.", img:"updates/v25.5/nhieu-don.jpg" },
+      { type:"imp", icon:"✓", title:"Dùng lại màn hình cũ", text:"Bấm <b>Giao diện cũ</b> ở góc dưới bên trái, trên điện thoại vào <b>Thêm</b> rồi bấm <b>Giao diện cũ</b>. App nhớ lựa chọn này. Bấm <b>Trang mới</b> để quay lại. Hai giao diện dùng chung dữ liệu.", img:"updates/v25.5/giao-dien-cu.jpg" }
+    ],
+    en:{ title:"The new Report Hub page", items:[
+      { title:"Tasks by day and calendar", text:"Overdue tasks come first, then each day. Every icon is a type of task. Click a type above the calendar to see only that type." },
+      { title:"Update right beside the list", text:"Click a task, choose its status, drag the progress, then type the result or use the microphone. An earlier due date is saved at once, a later one is sent for approval." },
+      { title:"KPI in pictures", text:"Each part of the ring is one KPI and the solid part is what has been achieved. Click a month, a quarter or the full year to change the period. Every KPI has a 12-month chart." },
+      { title:"View by person or by team", text:"Team leaders, heads of department and the Director can choose one person or the whole team, by person or by key task. Staff see only their own tasks." },
+      { title:"Add several tasks at once", text:"Click the plus button to add several orders, several tasks for one event, next month's repeated tasks, leave, or a task for several people." },
+      { title:"Go back to the old screens", text:"Click Old layout at the bottom left. On a phone, open More and choose Old layout. The app remembers your choice. Click New layout to return. Both layouts use the same data." }
+    ] }
+  },
+  {
     id:"2026-12-29-v25.4", version:"v25.4", date:"2026-12-29",
     title:"Việc giao sau cuộc họp thành Key task của từng người",
     summary:"Khi ghi meeting note, gõ tên việc rồi tích người phụ trách. Mỗi người được tích có ngay một Key task riêng.",

@@ -25,7 +25,22 @@ function cal(){ try{ if(window.switchTab) switchTab("calendar"); }catch(_){} }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
 function trnMine(){ try{ var p=(window.S&&S.user&&S.user.pic)||""; return (window.MC&&MC.ev||[]).filter(function(e){ return e.k==="training" && e.sid && e.n && String(e.n.trainer||"").indexOf(p)>=0; })[0]||null; }catch(_){ return null; } }
 function me(){ try{ return window.AUTH && AUTH.user && AUTH.user(); }catch(_){ return null; } }
+/* v25.5: phần tử của trang mới (trang/trang.js, nằm trong lớp riêng nên không dùng được bộ chọn thường) */
+function tr(sel){ return function(){ try{ return window.TRANG && TRANG.el(sel); }catch(_){ return null; } }; }
+function tra(a,k){ return function(){ try{ if(!TRANG.state().open) TRANG.open(); if(TRANG.state().S.box!==null) TRANG.act("close"); TRANG.act(a,k); }catch(_){} }; }
+function trTask(){ tra("go","home")(); try{ var s=TRANG.state(), t=s.TK.filter(function(t){ return t.st<2 && t.p===s.me && !t.ro; })[0]||s.TK.filter(function(t){ return t.st<2; })[0]; if(t) TRANG.act("open", t.id); }catch(_){} }
 TOUR.add([
+ { id:"trangmoi", v:1, d:"2026-12-29", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
+   steps:[
+    { el:tr(".lst"), do:tra("go","home"), t:"Việc theo ngày", x:"Việc quá hạn nằm trên cùng, sau đó là từng ngày. Bấm một việc để cập nhật." },
+    { el:tr(".cal"), t:"Lịch tuần, tháng", x:"Mỗi biểu tượng là một loại việc. Bấm loại việc phía trên để chỉ xem loại đó, bấm một ngày để xem việc của ngày đó." },
+    { el:tr(".cal .pf"), when:function(){ try{ return TRANG.state().GRP.length>0; }catch(_){ return false; } }, t:"Xem theo người", x:"Trưởng nhóm, HOD và Giám đốc chọn từng người hoặc cả nhóm. Nhân viên chỉ thấy việc của mình." },
+    { el:function(){ return tr("#mcard")() || tr(".card")(); }, do:trTask, wait:800, t:"Cập nhật một việc", x:"Đổi trạng thái, kéo tiến độ, gõ hoặc bấm micro để nói kết quả. Hạn sớm hơn đổi ngay, hạn muộn hơn hệ thống gửi xin duyệt." },
+    { el:tr(".rail .plus"), do:tra("go","home"), t:"Thêm việc", x:"Thêm việc, việc cho sự kiện, nhiều đơn hàng, việc lặp tháng, nghỉ phép hoặc giao việc cho người khác." },
+    { el:tr("#main"), do:tra("go","kpi"), zoom:false, t:"KPI", x:"Mỗi phần của vòng tròn là một chỉ tiêu, độ dài theo trọng số, phần tô đậm là mức đã đạt. Bấm tháng hoặc quý để đổi kỳ." },
+    { el:tr("#main .sec"), do:tra("go","more"), t:"Mọi chức năng khác", x:"Lịch theo giờ, Gantt, bảng Key task, báo cáo, đề xuất công tác, tài sản, claim và các app khác nằm ở mục Thêm." },
+    { el:function(){ var b=tr(".oldb")(); return b && b.offsetParent ? b : tr("#main .sec:last-child")(); }, wait:300, t:"Giao diện cũ", x:"Bấm Giao diện cũ để dùng lại màn hình trước đây. App nhớ lựa chọn này, bấm Trang mới để quay lại." }
+   ]},
  { id:"start", v:5, d:"2026-12-28", g:"Bắt đầu", ic:"start", t:"Làm quen Report Hub", x:"Các khu vực chính trên màn hình và chỗ tìm mọi chức năng.",
    steps:[
     { el:ver, t:"Số phiên bản", x:"Bấm số phiên bản để xem lại mọi <b>thông báo cập nhật</b> từ trước tới nay." },
