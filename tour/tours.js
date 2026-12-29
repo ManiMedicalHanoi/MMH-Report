@@ -30,14 +30,17 @@ function tr(sel){ return function(){ try{ return window.TRANG && TRANG.el(sel); 
 function tra(a,k){ return function(){ try{ if(!TRANG.state().open) TRANG.open(); if(TRANG.state().S.box!==null) TRANG.act("close"); TRANG.act(a,k); }catch(_){} }; }
 function trTask(){ tra("go","home")(); try{ var s=TRANG.state(), t=s.TK.filter(function(t){ return t.st<2 && t.p===s.me && !t.ro; })[0]||s.TK.filter(function(t){ return t.st<2; })[0]; if(t) TRANG.act("open", t.id); }catch(_){} }
 TOUR.add([
- { id:"trangmoi", v:3, d:"2026-12-29", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
+ { id:"trangmoi", v:4, d:"2026-12-29", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
    steps:[
     { el:tr(".lst"), do:tra("go","home"), t:"Việc theo ngày", x:"Việc quá hạn nằm trên cùng, sau đó là từng ngày. Bấm một việc để cập nhật." },
     { el:tr(".top .kp"), when:function(){ try{ return !!TRANG.root().querySelector(".top .kp button") && TRANG.el(".top .kp button").offsetParent!==null; }catch(_){ return false; } }, t:"KPI của bạn", x:"Đủ mọi chỉ tiêu trong file KPI, gồm Key behavior. Tháng này chưa có số thì hiện tháng gần nhất. Bấm một chỉ tiêu để xem chi tiết." },
     { el:tr(".cal"), t:"Dải tuần", x:"Số dưới mỗi ngày là số việc còn mở. Bấm một ngày để xem việc của ngày đó, bấm biểu tượng để chỉ xem một loại việc, bấm Lịch lớn hoặc Cả tháng để xem cả tháng." },
-    { el:tr(".pf"), when:function(){ try{ return TRANG.state().GRP.length>0; }catch(_){ return false; } }, t:"Xem theo người", x:"Trưởng nhóm, HOD và Giám đốc chọn từng người hoặc cả nhóm. Nhân viên chỉ thấy việc của mình." },
-    { el:function(){ return tr("#mcard")() || tr(".card")(); }, do:trTask, wait:800, t:"Cập nhật một việc", x:"Đổi trạng thái, kéo tiến độ, gõ hoặc bấm micro để nói kết quả. Bên cạnh ghi việc nằm trong Key task nào, kèm các việc khác của bạn trong đó. Hạn sớm hơn đổi ngay, hạn muộn hơn hệ thống gửi xin duyệt." },
+    { el:tr(".rgs"), t:"Khoảng thời gian", x:"Chọn Theo ngày, Tuần này, Tháng này, Tất cả hoặc khoảng ngày tự chọn. Danh sách có đủ việc còn phải làm, việc quá hạn nằm trên cùng, việc đã xong gộp ở cuối. App nhớ lựa chọn." },
+    { el:tr(".pf"), when:function(){ try{ return TRANG.state().GRP.length>0; }catch(_){ return false; } }, t:"Xem theo người", x:"Trưởng nhóm, HOD và Giám đốc chọn từng người hoặc cả nhóm để xem. Việc của ai thì người đó cập nhật; với việc của người khác chỉ có Nhắc và Giao việc." },
+    { el:function(){ return tr("#mcard")() || tr(".card")(); }, do:trTask, wait:800, t:"Cập nhật một việc", x:"Đổi trạng thái, kéo tiến độ, gõ hoặc bấm micro để nói kết quả. Bên cạnh ghi việc nằm trong Key task nào, kèm các việc khác của bạn trong đó. Hạn sớm hơn đổi ngay, hạn muộn hơn hệ thống gửi xin duyệt. Buổi đào tạo của bạn cũng cập nhật ở đây, bấm Hoàn thành là Training Hub nhận luôn." },
     { el:tr(".rail .plus"), do:tra("go","home"), t:"Thêm việc", x:"Thêm việc, việc cho sự kiện, nhiều đơn hàng, việc lặp tháng, nghỉ phép hoặc giao việc cho người khác." },
+    { el:tr("#lst"), do:tra("go","fu"), wait:500, zoom:false, t:"Theo dõi", x:"Giao cho bạn: việc đồng nghiệp giao, việc từ cuộc họp. Bạn đã giao: tiến độ của từng người, nhắc, đồng ý hạn mới. Xin duyệt: gia hạn và nội dung." },
+    { el:tr("#mtl"), do:tra("go","mt"), wait:500, zoom:false, t:"Họp", x:"Các cuộc họp từ 01/2027. Thư ký ghi meeting note theo từng mục, thêm việc cần làm và chọn người phụ trách. Người khác xem lại note tại đây." },
     { el:tr("#main"), do:tra("go","kpi"), zoom:false, t:"KPI", x:"Mỗi phần của vòng tròn là một chỉ tiêu, độ dài theo trọng số, phần tô đậm là mức đã đạt. Bấm tháng hoặc quý để đổi kỳ." },
     { el:tr("#main .sec"), do:tra("go","more"), t:"Mọi chức năng khác", x:"Lịch theo giờ, Gantt, bảng Key task, báo cáo, đề xuất công tác, tài sản, claim và các app khác nằm ở mục Thêm." },
     { el:function(){ return tr(".swl")() || tr("#main .sec:last-child")(); }, wait:300, t:"Đổi giao diện", x:"Bấm Giao diện 1 hoặc Giao diện 2 cạnh logo để đổi qua lại, hai giao diện dùng chung dữ liệu. Trên điện thoại: vào Thêm, bấm Giao diện 2; muốn quay lại thì bấm nút Giao diện 1 ở góc dưới bên trái. App nhớ lựa chọn của bạn." }
@@ -91,7 +94,7 @@ TOUR.add([
  { id:"gantt", v:1, d:"2026-12-10", g:"Công việc", ic:"task", t:"Xem tiến độ dạng Gantt", x:"Thanh từ ngày bắt đầu đến hạn, phần đậm là % đã xong; xem theo ngày / tuần / tháng.",
    steps:[
     { el:".v234-gb", do:function(){ try{ switchTab("detail"); if(window.V234) V234.off(); renderDetail(); }catch(_){} }, wait:900, when:function(){ return window.innerWidth>720 || !!q(".v234-gb"); }, t:"Nút Gantt", x:"Ở <b>Cập nhật công việc</b>, bấm <b>Gantt</b> (cạnh Danh sách · Lịch tháng). Bấm <b>Danh sách</b> để quay lại." },
-    { el:".v234-seg", do:function(){ try{ localStorage.setItem("mmh_v234_on","1"); renderDetail(); }catch(_){} }, wait:900, t:"Ngày · Tuần · Tháng", x:"Chọn thang thời gian. <b>Hôm nay</b> cuộn về ngày hiện tại; <b>Thu gọn</b> chỉ còn Key task." },
+    { el:".v234-seg", do:function(){ try{ if(!q(".v234-gb")) switchTab("detail"); localStorage.setItem("mmh_v234_on","1"); renderDetail(); }catch(_){} }, wait:900, t:"Ngày · Tuần · Tháng", x:"Chọn thang thời gian. <b>Hôm nay</b> cuộn về ngày hiện tại; <b>Thu gọn</b> chỉ còn Key task." },
     { el:".v234-sc", t:"Đọc biểu đồ", x:"Thanh xanh đậm = Key task, bên dưới là sub-task. Phần đậm = % đã xong; xám = chưa làm, xanh dương = đang làm, xanh lá = xong; viền đỏ = quá hạn; vạch đỏ = hôm nay. Bấm thanh để cập nhật việc." }
    ] },
  { id:"keyfollow", v:1, d:"2026-12-10", g:"Công việc", ic:"task", t:"Tổng quan · Key task cần theo dõi", x:"Danh sách Key task theo loại việc, theo tuần / tháng / khoảng ngày đang chọn ở Tổng quan.",
@@ -202,7 +205,7 @@ TOUR.add([
     { el:"#rhn-btn", t:"Nút Nhắc tôi", x:"Số đỏ = thông báo chưa xem: bạn được <b>@nhắc tên</b> trong thảo luận / biên bản họp, được <b>giao việc</b>, có việc <b>chờ bạn duyệt</b> hoặc bị <b>trả lại</b> ở app Sự kiện MKT." },
     { el:"#rhn-pop", do:function(){ try{ RHN.open(); }catch(_){} }, wait:600, t:"Danh sách thông báo", x:"Mới nhất ở trên, chấm xanh = chưa xem. Bấm 1 dòng ⇒ mở đúng việc / biên bản / thảo luận ở app Sự kiện MKT (tab mới)." }
    ] },
- { id:"assign", v:3, d:"2026-12-26", g:"Giao việc", ic:"mail", t:"Việc cần follow · giao việc cho nhau", x:"Việc được giao, follow-up từ cuộc họp, và giao việc cho bất kỳ ai.",
+ { id:"assign", v:4, d:"2026-12-29", g:"Giao việc", ic:"mail", t:"Việc cần follow · giao việc cho nhau", x:"Việc được giao, follow-up từ cuộc họp, và giao việc cho bất kỳ ai.",
    steps:[
     { el:mo("#tt-at"), t:"Việc cần follow", x:"Mọi việc người khác giao cho bạn và việc sau cuộc họp nằm ở đây. Số đỏ = việc chưa xong (điện thoại: nút <b>⋯</b> ▸ Việc cần follow)." },
     { el:"#gv .bx", do:function(){ try{ GVIEC.open("mine"); }catch(_){} }, wait:700, t:"Việc của tôi", x:"Bấm <b>Cập nhật tiến độ</b> hoặc <b>Hoàn thành</b> kèm kết quả. Không kịp thì bấm <b>Đề xuất lại hạn</b> và ghi lý do, người giao nhận email để đồng ý." },
@@ -245,10 +248,10 @@ TOUR.add([
     { el:"#kq .ksp-a", do:function(){ try{ SE.open(); }catch(_){} }, wait:1800, t:"A. Mục tiêu", x:"KPI quý tự điền từ file MMH KPI. Kết quả ghi nhận tối đa 130% (trừ KPI doanh số). Sửa được phần chi tiết kết quả." },
     { el:"#kq-mail", t:"Năng lực · tự đánh giá · gửi", x:"Điền 5 mục năng lực (điểm 1–5), điểm tốt, cần cải thiện, mức EE / AE / PA / NA ⇒ <b>Soạn email để gửi</b> ⇒ tự gửi từ hộp thư của bạn (đính kèm file Word) ⇒ <b>Đã gửi</b>." }
    ] },
- { id:"meet", v:3, d:"2026-12-29", g:"Báo cáo", ic:"people", t:"Họp định kỳ · meeting note", x:"Cuộc họp có sẵn mỗi tháng, một người ghi note, cả nhóm cùng xem.",
+ { id:"meet", v:4, d:"2026-12-29", g:"Báo cáo", ic:"people", t:"Họp định kỳ · meeting note", x:"Cuộc họp có sẵn mỗi tháng, một người ghi note, cả nhóm cùng xem.",
    steps:[
     { el:"[onclick=\"switchTab('meet')\"]", t:"Mục Họp định kỳ", x:"Mở ở cột trái. Cuộc họp cũng có sẵn trong <b>Cập nhật công việc</b> và <b>Lịch làm việc</b>. Không tạo Key task hay sub-task cho các cuộc họp này." },
-    { el:"#hdk .bx", do:function(){ try{ HOPDK.list(); }catch(_){} }, wait:700, t:"Meeting 1 · Meeting 2 · MMH Monthly Meeting", x:"Meeting 1 giữa tháng, Meeting 2 cuối tháng của từng nhóm; MMH Monthly Meeting đầu tháng của toàn công ty. Đúng ngày họp, người ghi note bấm <b>Tạo meeting note</b>, ghi nội dung. Ở <b>Việc cần follow sau họp</b>, gõ tên việc và tích người phụ trách ⇒ Lưu ⇒ <b>Gửi email</b>. Mỗi người được tích có ngay một Key task. Người khác chỉ xem." }
+    { el:"#hdk .bx", do:function(){ try{ HOPDK.list(); }catch(_){} }, wait:700, t:"Meeting 1 · Meeting 2 · MMH Monthly Meeting", x:"Meeting 1 giữa tháng, Meeting 2 cuối tháng của từng nhóm; MMH Monthly Meeting đầu tháng của toàn công ty. Áp dụng từ 01/2027. Thư ký bấm <b>Tạo meeting note</b> rồi ghi vào từng tab: họp công ty theo phòng ban, họp nhóm theo hạng mục công việc. Cột <b>Việc cần làm</b>: gõ tên việc, tích người phụ trách, Lưu, <b>Gửi email</b>. Mỗi người được tích có ngay một Key task. Người khác chỉ xem." }
    ] },
  { id:"news", v:3, d:"2026-12-02", g:"Cá nhân hoá", ic:"help", t:"Thông báo cập nhật", x:"Xem app vừa có gì mới.",
    steps:[

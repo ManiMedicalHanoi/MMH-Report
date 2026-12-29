@@ -50,13 +50,15 @@ const SRC = u => /AKfycbzn/.test(u.pathname) ? 'marketing' : /AKfycbxWT/.test(u.
 const MK = /marketing|product|sales & marketing/i, BO = p => /^(Hoa|Dam Ha|Dam Viet|Hau|Mai|Nguyen Ha)$/.test(p);
 /* gắn vào trang SAU mock.install: lệnh công việc chạy ở đây, lệnh khác về mock.js */
 async function serve(page, db, o = {}) {
-  const LOG = [], RID = {}, T = { dl: [], apv: [] }; let v = 1; const J = x => JSON.parse(JSON.stringify(x));
+  const LOG = [], RID = {}, T = { dl: [], apv: [] }, who0 = o.pic || ''; let v = 1; const J = x => JSON.parse(JSON.stringify(x));
   await page.route(/script\.google\.com/, async r => {
     const q = r.request(), u = new URL(q.url()), src = SRC(u), b = Object.fromEntries(u.searchParams); if (q.method() === 'POST') { const raw = q.postData() || ''; try { Object.assign(b, /^\s*\{/.test(raw) ? JSON.parse(raw) : JSON.parse(new URLSearchParams(raw).get('payload') || '{}')); if (!/^\s*\{/.test(raw)) b.action = b.action || new URLSearchParams(raw).get('action'); } catch (e) { } }
     const a = b.action || '', cb = u.searchParams.get('callback'), out = async j => { if (o.lag) await new Promise(z => setTimeout(z, o.lag)); return r.fulfill(cb ? { contentType: 'application/javascript', body: cb + '(' + JSON.stringify(j) + ');' } : { contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(j) }); };
     if (a === 'rhKpi') return out(kpi(o.pic || '')); if (/^rhAuth(Me|Renew)$/.test(a)) return out({ ok: true, hasPw: true, user: { email: 'x@mani.inc', local: 'x', pic: o.pic || '', level: o.level || 'pic', admin: false, perms: {} } });
-    if (a === 'crmAssign') { const op = b.op; LOG.push([a, op, b]); return out({ ok: true, me: {}, people: [], mine: o.gvMine || [], byMe: o.gvBy || [] }); }
-    if (a === 'rhSessions') return out({ ok: true, sessions: o.sess || [] }); if (a === 'evList') return out({ ok: true, events: o.ev || [] });
+    if (a === 'crmAssign') { const op = b.op; LOG.push([a, op, b]); if (op === 'list' || op === 'seen' || !op) return out({ ok: true, me: {}, people: [], mine: J(o.gvMine || []), byMe: J((o.gvBy || []).filter(x => x.st !== 'cancel')) }); const x = (o.gvMine || []).concat(o.gvBy || []).find(z => z.id === b.id); if (!x) return out({ ok: false, error: 'Không tìm thấy công việc.' }); if (o.gvBad) return out({ ok: false, error: o.gvBad });
+      if (op === 'prog') Object.assign(x, { pct: b.pct, result: b.result, seen: true }); if (op === 'done') Object.assign(x, b.undo ? { st: 'open' } : { st: 'done', pct: 100, result: b.result, doneAt: '2026-12-29' }); if (op === 'redue') x.ask = { due: b.due, text: b.text, st: 'wait' }; if (op === 'askans') { x.ask.st = b.ok ? 'ok' : 'no'; if (b.ok) x.due = x.ask.due; } if (op === 'reply') x.replies = (x.replies || []).concat([{ by: who0, at: '2026-12-29T09:00:00', text: b.text }]); if (op === 'cancel') x.st = 'cancel'; return out({ ok: true, item: J(x) }); }
+    if (a === 'rhSaveSession') { LOG.push([a, '', b]); const x = (o.sess || []).find(z => z.sid === b.sid); if (o.sessBusy) { o.sessBusy--; return out({ ok: false, error: 'Hệ thống đang bận, thử lại sau.' }); } if (!x) return out({ ok: false, error: 'Không tìm thấy buổi đào tạo.' }); if (x.type === 'Coaching' && b.status === 'Completed') return out({ ok: false, error: 'Buổi Coaching cần file PDF trong thư mục Review.' }); if (b.status) x.status = b.status; if (b.summary !== undefined) x.summary = b.summary; return out({ ok: true, sid: b.sid }); }
+    if (a === 'rhSessions') return out({ ok: true, sessions: J(o.sess || []) }); if (a === 'evList') return out({ ok: true, events: o.ev || [] });
     if (!src || !db[src]) return r.fallback(); const L = db[src], who = b.actor || b.pic || '', find = no => { for (const k of L) { if (k.no === String(no)) return [k, k]; const s = k.subs.find(x => x.no === String(no)); if (s) return [s, k]; } return []; }, full = () => ({ ok: true, source: src, picList: require('./roster.json'), keyTasks: J(L), monthly: [], activityLog: [], v: src + v });
     if (o.down && /^(add|update)/.test(a)) return r.abort();
     if (a === 'boot' || a === 'weekly') return out(full()); if (a === 'version') return out({ ok: true, v: src + v }); if (a === 'myTasks') return out({ ok: true, tasks: [] }); if (a === 'roster') return out({ ok: true, picList: require('./roster.json') });
@@ -72,4 +74,13 @@ async function serve(page, db, o = {}) {
   });
   return { LOG, T, db };
 }
-module.exports = { make, serve, D, kpi };
+/* buổi đào tạo, việc giao qua nút Giao việc (dữ liệu giả) cho trang Theo dõi, thẻ buổi đào tạo */
+const S0 = (sid, d, topic, trainer, people, x) => Object.assign({ sid, date: d, timeFrom: '13:30', timeTo: '15:00', topic, purpose: 'Nắm được cách dùng và điểm khác biệt của sản phẩm', category: 'Product', type: 'Internal', trainer, audience: 'Sales', status: 'Plan', folderUrl: 'https://drive.google.com/drive/folders/demo', meetingLink: '', people: people.concat([trainer]), canEdit: false, summary: '' }, x);
+const gv = (id, title, by, pic, due, x) => Object.assign({ id, title, by, pic, due, at: '2026-12-24T09:00:00', team: 'vn', note: '', acc: '', kind: 'other', st: 'open', pct: 0, result: '', replies: [], seen: true, ask: null }, x);
+function opt(pic) {
+  const sess = [S0('S1', D(12, 29), 'Kỹ năng quản lý khách hàng trọng điểm', 'Giang', ['Viet', 'Vinh', 'Phuong', 'Viet Ha', 'Khang', 'Minh Trang']), S0('S2', D(1, 5), 'Composite cho Sales', 'Giang', ['Viet', 'Vinh']), S0('S3', D(12, 23), 'Chỉ khâu nhãn khoa MANI', 'Giang', ['Khang']), S0('S4', D(12, 30), 'Đi cùng địa bàn', 'Giang', ['Khang'], { type: 'Coaching' })].map(s => pic === 'Giang' ? s : (delete s.summary, s));
+  sess.forEach(s => { s.canEdit = pic === 'Giang'; });
+  return { sess: sess.filter(s => s.people.includes(pic)), gvMine: [gv('g1', 'Gửi báo giá composite cho Bệnh viện Demo', 'Tuyen', pic, D(12, 30), { seen: false, note: 'Lấy giá mới nhất, gửi kèm catalogue tiếng Việt.', replies: [{ by: 'Tuyen', at: '2026-12-25T10:00:00', text: 'Bên khách cần trước thứ Tư.' }] }), gv('g2', 'Tổng hợp phản hồi khách hàng tháng 12', 'Viet', pic, D(12, 26), { pct: 40, result: 'Đã có 12 phản hồi' }), gv('g3', 'Đặt phòng họp', 'Trang', pic, D(12, 21), { st: 'done', pct: 100, result: 'Đã đặt', doneAt: '2026-12-21' })].filter(x => x.by !== pic),
+    gvBy: [gv('b1', 'Cập nhật danh sách khách mời', pic, 'Trang', D(12, 28), { pct: 20 }), gv('b2', 'Gửi số lượng tồn kho composite', pic, 'Hau', D(1, 6), { ask: { due: D(1, 9), text: 'Chờ kiểm kê cuối tháng', st: 'wait' } })].filter(x => x.pic !== pic) };
+}
+module.exports = { make, serve, D, kpi, opt };

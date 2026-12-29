@@ -2,7 +2,7 @@
    Mỗi loại việc một biểu tượng (trang/ic.css, lớp .v-<mã>). Loại của việc con: người tạo chọn khi thêm việc, lưu ở cột "Loại việc con" của Sheet
    (mmh-backend ▸ MMH_WkKind.gs) bằng TÊN loại; việc chưa có loại thì đoán theo tên việc, tên Key task, loại Key task.
    Loại của Key task = cột Type của Sheet (bảng KT).  Đổi TÊN một loại ⇒ việc cũ đã lưu tên cũ sẽ quay về đoán theo tên: thêm tên cũ vào CU.
-   Dùng: TRV.loai(tên việc, tên Key task, loại Key task) ⇒ mã · TRV.kloai(loại Key task) ⇒ [tên, mã] · TRV.ten(mã) · TRV.ma(tên). */
+   Dùng: TRV.loai(tên việc, tên Key task, loại Key task) ⇒ mã · TRV.kloai(loại Key task) ⇒ [tên, mã] · TRV.ten(mã) · TRV.ma(tên) · TRV.capDt(buổi, việc) ⇒ ghép buổi đào tạo với việc con. */
 (function () {
 'use strict';
 const bd = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[_\s]+/g, ' ').trim();
@@ -71,5 +71,17 @@ const TEN = {}, MA = {}, NHO = new Map(), CU = {};
 LOAI.forEach(l => { TEN[l[0]] = l[1]; MA[bd(l[1])] = l[0]; });
 /* nhớ kết quả: hàng nghìn việc, mỗi việc qua hơn 100 luật */
 const nho = (ten, key = '', kieu = '') => { const k = ten + '\n' + key + '\n' + kieu; let v = NHO.get(k); if (v === undefined) { if (NHO.size > 9000) NHO.clear(); NHO.set(k, v = loai(ten, key, kieu)); } return v; };
-window.TRV = { LOAI, NHOM, KT, bd, loai: nho, kloai, ten: id => TEN[id] || '', ma: t => t ? MA[bd(CU[t] || t)] || '' : '' };
+/* Buổi đào tạo trên Training Hub ⇄ việc con người phụ trách đã ghi trong Key task đào tạo (v26.1): một buổi chỉ hiện một lần.
+   SS: [{ sid, topic, trainer, date }] · V: [{ k tên việc, key tên Key task, ty loại Key task, p người làm, b bắt đầu, d hạn, x đã huỷ }] ⇒ { sid: việc }.
+   Điều kiện: việc thuộc phần đào tạo và không phải việc chuẩn bị (soạn slide, gửi thư mời…); người làm là trainer của buổi; tên trùng từ 70% số từ; lệch không quá 3 ngày (tên trùng hẳn: 14 ngày). */
+const DTK = /dao tao|training|coaching/, CBI = /^(chuan bi|soan|lam|gui|viet|thiet ke|dich|khao sat|tong hop|follow|xin|lien he|dat|in|quiz|bai kiem tra|ke hoach|len ke hoach)\b/, BOT = /^(va|ve|cho|mani|mmh|san|pham|moi|buoi|cua|voi|cac|hai|the|and|for|of|to)$/;
+const tach = s => bd(s).replace(/dao tao|training|coaching/g, ' ').split(/[^a-z0-9]+/).filter(x => x && !BOT.test(x)), ng = s => Date.parse(String(s || '').slice(0, 10) + 'T00:00:00Z') / 864e5, ai = s => String(s || '').split(/[,;/&+\n]| - /).map(x => x.trim().toLowerCase()).filter(Boolean);
+function capDt(SS, V) {
+  const L = V.filter(v => !v.x && !CBI.test(bd(v.k)) && (DTK.test(bd(v.key)) || DTK.test(bd(v.ty)) || DTK.test(bd(v.k)))).map(v => ({ v, w: new Set(tach(v.k)), p: ai(v.p), b: ng(v.b), d: ng(v.d) })), C = [], out = {}, da = new Set();
+  SS.forEach(s => { const w = new Set(tach(s.topic)), tr = ai(s.trainer), g = ng(s.date); if (!w.size || !isFinite(g)) return; L.forEach(x => {
+    if (!x.w.size || !x.p.some(p => tr.includes(p))) return; let n = 0; w.forEach(q => { if (x.w.has(q)) n++; }); const p = n / Math.min(w.size, x.w.size) * (Math.min(w.size, x.w.size) < 2 && w.size !== x.w.size ? .6 : 1); if (p < .7) return;
+    const trong = isFinite(x.b) && x.b <= g && x.d >= g && x.d - x.b <= 7, a = trong ? 0 : Math.min(...[x.b, x.d].filter(isFinite).map(z => Math.abs(z - g))); if (!(a <= (n / Math.max(w.size, x.w.size) > .95 ? 14 : 3))) return; C.push([p * 100 - a * 3, s.sid, x.v]); }); });
+  C.sort((a, b) => b[0] - a[0]).forEach(([, sid, v]) => { if (out[sid] || da.has(v)) return; out[sid] = v; da.add(v); }); return out;
+}
+window.TRV = { capDt, LOAI, NHOM, KT, bd, loai: nho, kloai, ten: id => TEN[id] || '', ma: t => t ? MA[bd(CU[t] || t)] || '' : '' };
 })();

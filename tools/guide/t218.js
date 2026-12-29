@@ -33,16 +33,16 @@ const dels=p=>p.evaluate(()=>{ S.detailPics=[]; renderDetail(); return [...docum
   console.log('   Viet (Team Leader):', d);
   !/(20|21|23|24):X/.test(d)?pass('Team Leader không thấy nút xoá Key task của Thuong'):fail('Viet vẫn thấy nút xoá '+d);
   await p.evaluate(()=>{ localStorage.setItem('mmh_mykeys_marketing_viet', JSON.stringify({'ngan sach thang 12':Date.now()})); }); d=await dels(p);
-  /24:X/.test(d)?pass('người TẠO Key task (24) vẫn xoá được'):fail('người tạo không xoá được '+d);
+  !/24:X/.test(d)?pass('v26.1: người tạo cũng không xoá được Key task người khác phụ trách'):fail('người tạo vẫn xoá được '+d);
   const blocked=await p.evaluate(()=>{ let msg=''; const t=window.toast; window.toast=m=>{ msg=m; }; delKey('20'); window.toast=t; return msg; });
   /Chỉ người phụ trách/.test(blocked)?pass('gọi xoá Key task 20 bị chặn kèm câu giải thích'):fail('không chặn '+blocked);
   p.errs.length?fail('lỗi JS '+p.errs.join(' | ')):pass('không lỗi JS');
   await p.context().close();
   p=await open(b,'Tuyen',false); d=await dels(p);
-  !/:-/.test(d)?pass('HOD (Tuyen) xoá được mọi Key task: '+d):fail('HOD thiếu nút xoá '+d);
+  !/X/.test(d)?pass('HOD (Tuyen) không xoá được Key task của người khác: '+d):fail('HOD thấy nút xoá '+d);
   await p.context().close();
   p=await open(b,'Giang',false); d=await dels(p);
-  !/:-/.test(d)?pass('Admin (Giang) xoá được mọi Key task'):fail('Admin thiếu nút xoá '+d);
+  (d.match(/\d+:X/g)||[]).join()==='22:X'?pass('Admin (Giang) chỉ xoá được Key task của mình'):fail('Admin '+d);
   await p.context().close();
 
   console.log('▸ Minh Trang (nhân viên) — điện thoại');
