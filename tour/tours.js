@@ -30,12 +30,13 @@ function tr(sel){ return function(){ try{ return window.TRANG && TRANG.el(sel); 
 function tra(a,k){ return function(){ try{ if(!TRANG.state().open) TRANG.open(); if(TRANG.state().S.box!==null) TRANG.act("close"); TRANG.act(a,k); }catch(_){} }; }
 function trTask(){ tra("go","home")(); try{ var s=TRANG.state(), t=s.TK.filter(function(t){ return t.st<2 && t.p===s.me && !t.ro; })[0]||s.TK.filter(function(t){ return t.st<2; })[0]; if(t) TRANG.act("open", t.id); }catch(_){} }
 TOUR.add([
- { id:"trangmoi", v:1, d:"2026-12-29", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
+ { id:"trangmoi", v:2, d:"2026-12-29", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
    steps:[
     { el:tr(".lst"), do:tra("go","home"), t:"Việc theo ngày", x:"Việc quá hạn nằm trên cùng, sau đó là từng ngày. Bấm một việc để cập nhật." },
-    { el:tr(".cal"), t:"Lịch tuần, tháng", x:"Mỗi biểu tượng là một loại việc. Bấm loại việc phía trên để chỉ xem loại đó, bấm một ngày để xem việc của ngày đó." },
-    { el:tr(".cal .pf"), when:function(){ try{ return TRANG.state().GRP.length>0; }catch(_){ return false; } }, t:"Xem theo người", x:"Trưởng nhóm, HOD và Giám đốc chọn từng người hoặc cả nhóm. Nhân viên chỉ thấy việc của mình." },
-    { el:function(){ return tr("#mcard")() || tr(".card")(); }, do:trTask, wait:800, t:"Cập nhật một việc", x:"Đổi trạng thái, kéo tiến độ, gõ hoặc bấm micro để nói kết quả. Hạn sớm hơn đổi ngay, hạn muộn hơn hệ thống gửi xin duyệt." },
+    { el:tr(".top .kp"), when:function(){ try{ return !!TRANG.root().querySelector(".top .kp button") && TRANG.el(".top .kp button").offsetParent!==null; }catch(_){ return false; } }, t:"KPI của bạn", x:"Đủ mọi chỉ tiêu trong file KPI, gồm Key behavior. Tháng này chưa có số thì hiện tháng gần nhất. Bấm một chỉ tiêu để xem chi tiết." },
+    { el:tr(".cal"), t:"Dải tuần", x:"Số dưới mỗi ngày là số việc còn mở. Bấm một ngày để xem việc của ngày đó, bấm biểu tượng để chỉ xem một loại việc, bấm Lịch lớn hoặc Cả tháng để xem cả tháng." },
+    { el:tr(".pf"), when:function(){ try{ return TRANG.state().GRP.length>0; }catch(_){ return false; } }, t:"Xem theo người", x:"Trưởng nhóm, HOD và Giám đốc chọn từng người hoặc cả nhóm. Nhân viên chỉ thấy việc của mình." },
+    { el:function(){ return tr("#mcard")() || tr(".card")(); }, do:trTask, wait:800, t:"Cập nhật một việc", x:"Đổi trạng thái, kéo tiến độ, gõ hoặc bấm micro để nói kết quả. Bên cạnh là Key task và các việc con. Hạn sớm hơn đổi ngay, hạn muộn hơn hệ thống gửi xin duyệt." },
     { el:tr(".rail .plus"), do:tra("go","home"), t:"Thêm việc", x:"Thêm việc, việc cho sự kiện, nhiều đơn hàng, việc lặp tháng, nghỉ phép hoặc giao việc cho người khác." },
     { el:tr("#main"), do:tra("go","kpi"), zoom:false, t:"KPI", x:"Mỗi phần của vòng tròn là một chỉ tiêu, độ dài theo trọng số, phần tô đậm là mức đã đạt. Bấm tháng hoặc quý để đổi kỳ." },
     { el:tr("#main .sec"), do:tra("go","more"), t:"Mọi chức năng khác", x:"Lịch theo giờ, Gantt, bảng Key task, báo cáo, đề xuất công tác, tài sản, claim và các app khác nằm ở mục Thêm." },
