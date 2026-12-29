@@ -251,7 +251,7 @@ TOUR.add([
  { id:"meet", v:4, d:"2026-12-29", g:"Báo cáo", ic:"people", t:"Họp định kỳ · meeting note", x:"Cuộc họp có sẵn mỗi tháng, một người ghi note, cả nhóm cùng xem.",
    steps:[
     { el:"[onclick=\"switchTab('meet')\"]", t:"Mục Họp định kỳ", x:"Mở ở cột trái. Cuộc họp cũng có sẵn trong <b>Cập nhật công việc</b> và <b>Lịch làm việc</b>. Không tạo Key task hay sub-task cho các cuộc họp này." },
-    { el:"#hdk .bx", do:function(){ try{ HOPDK.list(); }catch(_){} }, wait:700, t:"Meeting 1 · Meeting 2 · MMH Monthly Meeting", x:"Meeting 1 giữa tháng, Meeting 2 cuối tháng của từng nhóm; MMH Monthly Meeting đầu tháng của toàn công ty. Áp dụng từ 01/2027. Thư ký bấm <b>Tạo meeting note</b> rồi ghi vào từng tab: họp công ty theo phòng ban, họp nhóm theo hạng mục công việc. Cột <b>Việc cần làm</b>: gõ tên việc, tích người phụ trách, Lưu, <b>Gửi email</b>. Mỗi người được tích có ngay một Key task. Người khác chỉ xem." }
+    { el:"#hdk .bx", do:function(){ try{ HOPDK.list(); }catch(_){} }, wait:700, t:"Meeting 1 · Meeting 2 · MMH Monthly Meeting", x:"Meeting 1 giữa tháng, Meeting 2 cuối tháng của từng nhóm; MMH Monthly Meeting đầu tháng của toàn công ty. Áp dụng từ 01/2027. Thư ký bấm <b>Tạo meeting note</b> rồi ghi vào từng tab: họp công ty theo phòng ban, họp nhóm theo hạng mục công việc. Cột <b>Việc cần làm</b>: gõ tên việc, tích người phụ trách. Lưu xong bấm <b>Gửi meeting note</b> để gửi mọi người tham dự. Mỗi người được tích có ngay một Key task. Người khác chỉ xem." }
    ] },
  { id:"news", v:3, d:"2026-12-02", g:"Cá nhân hoá", ic:"help", t:"Thông báo cập nhật", x:"Xem app vừa có gì mới.",
    steps:[
