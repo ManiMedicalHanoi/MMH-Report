@@ -157,6 +157,7 @@ const ADMU=()=>_ADMU||(_ADMU=ROSTER.map((r,i)=>{ const local=ROSTER_NAMES[r.pic]
 Object.keys(ROSTER_NAMES).forEach(k=>{ AUTH_USERS[ROSTER_NAMES[k]]=k; });
 async function install(page, o){
   o=o||{};
+  if(!o.tr) await page.addInitScript(()=>{ window.__TR_OFF=true; });   /* v25.5: các bài thử cũ chạy trên giao diện cũ; o.tr = thử trang mới (trang/trang.js) */
   const KK=JSON.parse(JSON.stringify(o.mkt||KEY)); let seq=50;   /* dữ liệu task có trạng thái: thêm / xoá / sửa được ghi nhớ như backend thật */
   const lag=o.lag||0; let staleCopy=null, staleUntil=0;
   const snap=()=>{ if(o.staleMs){ if(!staleCopy||Date.now()>staleUntil) staleCopy=JSON.parse(JSON.stringify(KK)); staleUntil=Date.now()+o.staleMs; } };   /* giả lập backend còn đệm dữ liệu cũ */
