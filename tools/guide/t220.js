@@ -45,7 +45,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   r=await p.evaluate(()=>{ const row=document.querySelector('#od-modal .od-row[data-tno="31"]'); const s=document.querySelector('#od-modal .od-row[data-tno="32.1"]');
     return {row:!!row, txt:row?row.textContent:'', ext:!!(row&&row.querySelector('.od-ext input')), xem:!!(row&&[...row.querySelectorAll('button')].some(b=>/Xem sub-task/.test(b.textContent))), done:!!(row&&row.querySelector('.od-done')), sub:!!s}; });
   ok(r.row && /Internal meeting \(Key task\)/.test(r.txt) && /1\/2/.test(r.txt), tag+'bảng Việc quá hạn có dòng Key task (sub-task xong 1/2)');
-  ok(r.ext && r.xem && r.done, tag+'dòng Key task: Hoàn thành + Gia hạn + Xem sub-task');
+  ok(r.ext && r.xem && !r.done, tag+'dòng Key task: Gia hạn + Xem sub-task, không Hoàn thành thay người khác (sub-task còn mở là của Trang)');
   ok(await p.evaluate(()=>!document.querySelector('#od-modal .od-row[data-tno="33"]') && V220.odKeys(['Giang']).every(k=>k.no!=='33')), tag+'Key task đã xong hết sub-task không bị báo quá hạn');
   ok(r.sub, tag+'bảng vẫn có sub-task quá hạn của tháng trước');
   const posts=[]; p.on('request',q=>{ if(q.method()==='POST' && /script\.google\.com/.test(q.url())) posts.push(q.postData()||''); });

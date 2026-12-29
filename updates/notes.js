@@ -8,6 +8,25 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v26.1", version:"v26.1", date:"2026-12-29",
+    title:"Buổi đào tạo, việc theo khoảng thời gian, Theo dõi và Họp",
+    summary:"Cập nhật buổi đào tạo ngay trên thẻ, xem đủ việc cần làm theo tuần, tháng, và một mục Họp riêng để ghi meeting note.",
+    items:[
+      { type:"new", icon:"✓", title:"Kết quả buổi đào tạo", text:"Mở buổi đào tạo của bạn ở mục <b>Việc</b>, ghi kết quả rồi bấm <b>Xong</b>. Training Hub nhận luôn. Buổi đã có việc trong Key task thì chỉ hiện một dòng.", img:"updates/v26.1/buoi-dao-tao.jpg" },
+      { type:"new", icon:"✓", title:"Việc theo khoảng thời gian", text:"Phía trên danh sách có <b>Theo ngày, Tuần này, Tháng này, Tất cả</b> và <b>Chọn ngày</b>. Việc quá hạn nằm trên cùng, việc đã xong gộp ở cuối.", img:"updates/v26.1/tat-ca.jpg" },
+      { type:"new", icon:"✓", title:"Họp định kỳ và meeting note", text:"Mục <b>Họp</b> ở cột trái, áp dụng từ 01/2027. Thư ký ghi vào từng tab: họp công ty theo phòng ban, họp nhóm theo hạng mục công việc. Bên cạnh là <b>Việc cần làm</b>, chọn người phụ trách ngay khi họp.", img:"updates/v26.1/meeting-note.jpg" },
+      { type:"imp", icon:"✓", title:"Theo dõi", text:"Ba phần: <b>Giao cho bạn</b>, <b>Bạn đã giao</b>, <b>Xin duyệt</b>. Cập nhật tiến độ, nhắn lại, đề xuất hạn mới hoặc nhắc người làm ngay trên thẻ.", img:"updates/v26.1/theo-doi.jpg" },
+      { type:"imp", icon:"✓", title:"Quyền cập nhật", text:"Việc của ai thì người đó cập nhật, đổi hạn, xoá. Trưởng nhóm, HOD và Giám đốc xem được việc của nhóm, giao việc và nhắc việc như trước." }
+    ],
+    en:{ title:"Training sessions, tasks by period, Follow up and Meetings", items:[
+      { title:"Training results", text:"Open your training session under Tasks, write the result and click Done. Training Hub is updated at once. A session that already has a task in a key task is shown only once." },
+      { title:"Tasks by period", text:"Above the list, choose By day, This week, This month, All or Pick a date. Overdue tasks are at the top, completed tasks are grouped at the end." },
+      { title:"Regular meetings and meeting notes", text:"Meetings is a new item in the left column, starting January 2027. The note taker writes in tabs: by department for the company meeting, by work area for team meetings. Tasks to do sits beside the note, with the people in charge." },
+      { title:"Follow up", text:"Three parts: Given to you, Given by you, Approvals. Update progress, reply, propose a new due date or send a reminder on the card." },
+      { title:"Who can update", text:"Each person updates, reschedules and deletes only their own tasks. Team leaders, heads of department and the Director can still view the team's tasks, assign work and send reminders." }
+    ] }
+  },
+  {
     id:"2026-12-29-v26.0", version:"v26.0", date:"2026-12-29",
     title:"Ảnh sự kiện theo nhóm sản phẩm",
     summary:"Thẻ sự kiện có ảnh riêng cho từng nhóm sản phẩm, hàng MMG dùng bao bì mới.",
