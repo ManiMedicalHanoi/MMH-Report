@@ -40,7 +40,7 @@ TOUR.add([
     { el:tr(".rail .plus"), do:tra("go","home"), t:"Thêm việc", x:"Thêm việc, việc cho sự kiện, nhiều đơn hàng, việc lặp tháng, nghỉ phép hoặc giao việc cho người khác." },
     { el:tr("#main"), do:tra("go","kpi"), zoom:false, t:"KPI", x:"Mỗi phần của vòng tròn là một chỉ tiêu, độ dài theo trọng số, phần tô đậm là mức đã đạt. Bấm tháng hoặc quý để đổi kỳ." },
     { el:tr("#main .sec"), do:tra("go","more"), t:"Mọi chức năng khác", x:"Lịch theo giờ, Gantt, bảng Key task, báo cáo, đề xuất công tác, tài sản, claim và các app khác nằm ở mục Thêm." },
-    { el:function(){ return tr(".swl")() || tr("#main .sec:last-child")(); }, wait:300, t:"Đổi giao diện", x:"Bấm Mới hoặc Cũ cạnh logo để đổi qua lại, hai giao diện dùng chung dữ liệu. Trên điện thoại: vào Thêm, bấm Giao diện cũ; ở giao diện cũ bấm nút Giao diện mới ở góc dưới bên trái. App nhớ lựa chọn của bạn." }
+    { el:function(){ return tr(".swl")() || tr("#main .sec:last-child")(); }, wait:300, t:"Đổi giao diện", x:"Bấm Giao diện 1 hoặc Giao diện 2 cạnh logo để đổi qua lại, hai giao diện dùng chung dữ liệu. Trên điện thoại: vào Thêm, bấm Giao diện 2; muốn quay lại thì bấm nút Giao diện 1 ở góc dưới bên trái. App nhớ lựa chọn của bạn." }
    ]},
  { id:"start", v:5, d:"2026-12-28", g:"Bắt đầu", ic:"start", t:"Làm quen Report Hub", x:"Các khu vực chính trên màn hình và chỗ tìm mọi chức năng.",
    steps:[
