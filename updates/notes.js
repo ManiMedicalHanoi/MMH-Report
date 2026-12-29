@@ -8,6 +8,17 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v26.0", version:"v26.0", date:"2026-12-29",
+    title:"Ảnh sự kiện theo nhóm sản phẩm",
+    summary:"Thẻ sự kiện có ảnh riêng cho từng nhóm sản phẩm, hàng MMG dùng bao bì mới.",
+    items:[
+      { type:"imp", icon:"✓", title:"Ảnh theo nhóm sản phẩm", text:"Trang <b>Sự kiện</b> có ảnh cho composite, keo dán, tẩy trắng, JIZAI, trâm tay, mũi khoan, dao phẫu thuật nhãn khoa, chỉ khâu, Manipler và sản phẩm nha khoa chung. App chọn ảnh theo tên sự kiện.", img:"updates/v26.0/nhom-san-pham.jpg" }
+    ],
+    en:{ title:"Event pictures by product group", items:[
+      { title:"Pictures by product group", text:"The Events page has a picture for composite, bonding, whitening, JIZAI, hand files, burs, ophthalmic knives, sutures, Manipler and general dental products. MMG products use the new packaging. The app picks the picture from the event name." }
+    ] }
+  },
+  {
     id:"2026-12-29-v25.9", version:"v25.9", date:"2026-12-29",
     title:"Danh sách chỉ còn việc của bạn",
     summary:"Mỗi việc ghi rõ nằm trong Key task nào. Bên dưới chỉ có việc được giao cho bạn và việc bạn tạo.",
