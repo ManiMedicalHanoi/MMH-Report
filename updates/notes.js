@@ -8,6 +8,23 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v25.6", version:"v25.6", date:"2026-12-29",
+    title:"KPI hiện đủ, phần cập nhật rộng hơn",
+    summary:"Thanh KPI có đủ mọi chỉ tiêu, gồm Key behavior. Lịch thu gọn thành một dải tuần, phần lớn màn hình dành cho việc đang chọn.",
+    items:[
+      { type:"imp", icon:"✓", title:"Đủ mọi chỉ tiêu KPI", text:"Thanh trên cùng hiện tất cả KPI của bạn, gồm Key behavior. Chỉ tiêu chưa có số tháng này thì hiện tháng gần nhất, ghi rõ T11, T10. Bấm một chỉ tiêu để xem chi tiết.", img:"updates/v25.6/kpi-du.jpg" },
+      { type:"imp", icon:"✓", title:"Cập nhật và thông tin việc rộng hơn", text:"Mở app là có sẵn việc cần làm trước. Bên trái ghi trạng thái, tiến độ, kết quả, hạn. Bên phải là Key task, người phụ trách và các việc con.", img:"updates/v25.6/cap-nhat.jpg" },
+      { type:"imp", icon:"✓", title:"Lịch gọn trong một dải tuần", text:"Số dưới mỗi ngày là số việc còn mở, bấm một ngày để xem việc của ngày đó. Bấm <b>Lịch lớn</b> khi cần xem cả tháng, bấm <b>Thu gọn lịch</b> để quay lại.", img:"updates/v25.6/lich-lon.jpg" },
+      { type:"imp", icon:"✓", title:"Xem việc của người trong nhóm", text:"Trưởng nhóm, HOD và Giám đốc bấm một việc trong bảng cả nhóm là thấy trạng thái, tiến độ, kết quả và Key task. Đóng lại thì về bảng cả nhóm.", img:"updates/v25.6/ca-nhom.jpg" }
+    ],
+    en:{ title:"All KPIs shown, more room for updates", items:[
+      { title:"Every KPI on the top bar", text:"The top bar shows all of your KPIs, including Key behavior. A KPI with no figure for this month shows the latest month that has one. Click a KPI to see its details." },
+      { title:"More room for updates and task details", text:"The app opens with the first task to do. Status, progress, result and due date are on the left. The key task, its owner and the sub-tasks are on the right." },
+      { title:"Calendar in one week strip", text:"The number under each day is how many tasks are still open. Click a day to see its tasks. Click Full calendar to see the whole month and Small calendar to go back." },
+      { title:"See a team member's task", text:"Team leaders, heads of department and the Director can click a task in the team board to see its status, progress, result and key task. Close it to return to the board." }
+    ] }
+  },
+  {
     id:"2026-12-29-v25.5", version:"v25.5", date:"2026-12-29",
     title:"Trang mới của Report Hub",
     summary:"Mở app là thấy việc theo ngày, lịch và KPI. Màn hình trước đây vẫn dùng được, bấm Giao diện cũ ở góc dưới bên trái.",
