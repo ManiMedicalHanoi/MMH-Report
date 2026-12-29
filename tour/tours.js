@@ -30,7 +30,7 @@ function tr(sel){ return function(){ try{ return window.TRANG && TRANG.el(sel); 
 function tra(a,k){ return function(){ try{ if(!TRANG.state().open) TRANG.open(); if(TRANG.state().S.box!==null) TRANG.act("close"); TRANG.act(a,k); }catch(_){} }; }
 function trTask(){ tra("go","home")(); try{ var s=TRANG.state(), t=s.TK.filter(function(t){ return t.st<2 && t.p===s.me && !t.ro; })[0]||s.TK.filter(function(t){ return t.st<2; })[0]; if(t) TRANG.act("open", t.id); }catch(_){} }
 TOUR.add([
- { id:"trangmoi", v:2, d:"2026-12-29", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
+ { id:"trangmoi", v:3, d:"2026-12-29", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
    steps:[
     { el:tr(".lst"), do:tra("go","home"), t:"Việc theo ngày", x:"Việc quá hạn nằm trên cùng, sau đó là từng ngày. Bấm một việc để cập nhật." },
     { el:tr(".top .kp"), when:function(){ try{ return !!TRANG.root().querySelector(".top .kp button") && TRANG.el(".top .kp button").offsetParent!==null; }catch(_){ return false; } }, t:"KPI của bạn", x:"Đủ mọi chỉ tiêu trong file KPI, gồm Key behavior. Tháng này chưa có số thì hiện tháng gần nhất. Bấm một chỉ tiêu để xem chi tiết." },
@@ -40,7 +40,7 @@ TOUR.add([
     { el:tr(".rail .plus"), do:tra("go","home"), t:"Thêm việc", x:"Thêm việc, việc cho sự kiện, nhiều đơn hàng, việc lặp tháng, nghỉ phép hoặc giao việc cho người khác." },
     { el:tr("#main"), do:tra("go","kpi"), zoom:false, t:"KPI", x:"Mỗi phần của vòng tròn là một chỉ tiêu, độ dài theo trọng số, phần tô đậm là mức đã đạt. Bấm tháng hoặc quý để đổi kỳ." },
     { el:tr("#main .sec"), do:tra("go","more"), t:"Mọi chức năng khác", x:"Lịch theo giờ, Gantt, bảng Key task, báo cáo, đề xuất công tác, tài sản, claim và các app khác nằm ở mục Thêm." },
-    { el:function(){ var b=tr(".oldb")(); return b && b.offsetParent ? b : tr("#main .sec:last-child")(); }, wait:300, t:"Giao diện cũ", x:"Bấm Giao diện cũ để dùng lại màn hình trước đây. App nhớ lựa chọn này, bấm Trang mới để quay lại." }
+    { el:function(){ return tr(".swl")() || tr("#main .sec:last-child")(); }, wait:300, t:"Đổi giao diện", x:"Bấm Mới hoặc Cũ cạnh logo để đổi qua lại, hai giao diện dùng chung dữ liệu. Trên điện thoại: vào Thêm, bấm Giao diện cũ; ở giao diện cũ bấm nút Giao diện mới ở góc dưới bên trái. App nhớ lựa chọn của bạn." }
    ]},
  { id:"start", v:5, d:"2026-12-28", g:"Bắt đầu", ic:"start", t:"Làm quen Report Hub", x:"Các khu vực chính trên màn hình và chỗ tìm mọi chức năng.",
    steps:[
