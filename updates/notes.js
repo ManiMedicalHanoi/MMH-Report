@@ -8,6 +8,19 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-29-v25.7", version:"v25.7", date:"2026-12-29",
+    title:"Đổi giao diện bằng một nút cạnh logo",
+    summary:"Công tắc Mới, Cũ nằm cạnh logo ở cả hai giao diện, bấm để đổi qua lại bất cứ lúc nào.",
+    items:[
+      { type:"imp", icon:"✓", title:"Công tắc Mới, Cũ", text:"Bấm <b>Cũ</b> để dùng màn hình trước đây, bấm <b>Mới</b> để quay lại. Trên điện thoại, vào <b>Thêm</b> rồi bấm <b>Giao diện cũ</b>, muốn quay lại thì bấm nút <b>Giao diện mới</b> ở góc dưới bên trái. App nhớ lựa chọn của bạn, hai giao diện dùng chung dữ liệu.", img:"updates/v25.7/cong-tac.jpg" },
+      { type:"imp", icon:"✓", title:"Rõ ai giao việc", text:"Việc được giao trong danh sách ghi <b>Được giao việc bởi</b> kèm tên người giao." }
+    ],
+    en:{ title:"Switch layouts next to the logo", items:[
+      { title:"New and Old switch", text:"Click Old to use the previous screens and New to come back. On a phone, open More and choose Old layout, then use the New layout button at the bottom left to return. The app remembers your choice and both layouts use the same data." },
+      { title:"Who assigned the task", text:"An assigned task in the list now reads Assigned by, followed by the name." }
+    ] }
+  },
+  {
     id:"2026-12-29-v25.6", version:"v25.6", date:"2026-12-29",
     title:"KPI hiện đủ, phần cập nhật rộng hơn",
     summary:"Thanh KPI có đủ mọi chỉ tiêu, gồm Key behavior. Lịch thu gọn thành một dải tuần, phần lớn màn hình dành cho việc đang chọn.",
@@ -27,14 +40,14 @@ window.MMH_UPDATES = [
   {
     id:"2026-12-29-v25.5", version:"v25.5", date:"2026-12-29",
     title:"Trang mới của Report Hub",
-    summary:"Mở app là thấy việc theo ngày, lịch và KPI. Màn hình trước đây vẫn dùng được, bấm Giao diện cũ ở góc dưới bên trái.",
+    summary:"Mở app là thấy việc theo ngày, lịch và KPI. Màn hình trước đây vẫn dùng được, bấm Cũ cạnh logo.",
     items:[
       { type:"new", icon:"✓", title:"Việc theo ngày và lịch", text:"Việc quá hạn nằm trên cùng, sau đó là từng ngày. Mỗi biểu tượng là một loại việc. Bấm loại việc phía trên lịch để chỉ xem loại đó.", img:"updates/v25.5/viec-theo-ngay.jpg" },
       { type:"new", icon:"✓", title:"Cập nhật ngay bên cạnh", text:"Bấm một việc, chọn trạng thái, kéo tiến độ, gõ kết quả hoặc bấm micro để nói. Hạn sớm hơn đổi ngay, hạn muộn hơn được gửi xin duyệt.", img:"updates/v25.5/cap-nhat-ben-canh.jpg" },
       { type:"new", icon:"✓", title:"KPI bằng hình", text:"Mỗi phần của vòng tròn là một chỉ tiêu, phần tô đậm là mức đã đạt. Bấm tháng, quý hoặc cả năm để đổi kỳ. Mỗi chỉ tiêu có biểu đồ 12 tháng.", img:"updates/v25.5/kpi.jpg" },
       { type:"new", icon:"✓", title:"Xem theo người, theo nhóm", text:"Trưởng nhóm, HOD và Giám đốc chọn từng người hoặc cả nhóm, xem theo người hoặc theo Key task. Nhân viên chỉ thấy việc của mình.", img:"updates/v25.5/ca-nhom.jpg" },
       { type:"new", icon:"✓", title:"Thêm nhiều việc một lần", text:"Bấm dấu cộng để thêm nhiều đơn hàng, nhiều việc cho một sự kiện, tạo lại nhóm việc lặp của tháng mới, nghỉ phép hoặc giao việc cho nhiều người.", img:"updates/v25.5/nhieu-don.jpg" },
-      { type:"imp", icon:"✓", title:"Dùng lại màn hình cũ", text:"Bấm <b>Giao diện cũ</b> ở góc dưới bên trái, trên điện thoại vào <b>Thêm</b> rồi bấm <b>Giao diện cũ</b>. App nhớ lựa chọn này. Bấm <b>Trang mới</b> để quay lại. Hai giao diện dùng chung dữ liệu.", img:"updates/v25.5/giao-dien-cu.jpg" }
+      { type:"imp", icon:"✓", title:"Dùng lại màn hình cũ", text:"Bấm <b>Cũ</b> cạnh logo, trên điện thoại vào <b>Thêm</b> rồi bấm <b>Giao diện cũ</b>. App nhớ lựa chọn này. Bấm <b>Mới</b> để quay lại. Hai giao diện dùng chung dữ liệu.", img:"updates/v25.5/giao-dien-cu.jpg" }
     ],
     en:{ title:"The new Report Hub page", items:[
       { title:"Tasks by day and calendar", text:"Overdue tasks come first, then each day. Every icon is a type of task. Click a type above the calendar to see only that type." },
@@ -42,7 +55,7 @@ window.MMH_UPDATES = [
       { title:"KPI in pictures", text:"Each part of the ring is one KPI and the solid part is what has been achieved. Click a month, a quarter or the full year to change the period. Every KPI has a 12-month chart." },
       { title:"View by person or by team", text:"Team leaders, heads of department and the Director can choose one person or the whole team, by person or by key task. Staff see only their own tasks." },
       { title:"Add several tasks at once", text:"Click the plus button to add several orders, several tasks for one event, next month's repeated tasks, leave, or a task for several people." },
-      { title:"Go back to the old screens", text:"Click Old layout at the bottom left. On a phone, open More and choose Old layout. The app remembers your choice. Click New layout to return. Both layouts use the same data." }
+      { title:"Go back to the old screens", text:"Click Old next to the logo. On a phone, open More and choose Old layout. The app remembers your choice. Click New to return. Both layouts use the same data." }
     ] }
   },
   {
