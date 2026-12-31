@@ -83,6 +83,10 @@ TOUR.add([
     { el:".ref-btn", do:q10, t:"File tham chiếu", x:"Đính kèm file (báo giá, slide, ảnh…) để người khác mở ngay từ thẻ việc." },
     { el:"#q10-save", do:q10, t:"Lưu", x:"Bấm <b>Lưu</b>. Thẻ cập nhật ngay, mạng yếu thì app tự gửi lại." }
    ] },
+ { id:"thieutt", v:1, d:"2026-12-31", g:"Công việc", ic:"task", t:"Bổ sung việc thiếu thông tin", x:"Việc chưa có PIC hoặc chưa có hạn: điền ngay trong một bảng.",
+   steps:[
+    { el:"#v266-box", do:function(){ try{ V266.open(); }catch(_){} }, wait:2000, t:"Việc thiếu thông tin", x:"Mở bằng nút <b>Thiếu thông tin</b> trên thanh trên cùng (điện thoại: <b>⋯</b>). Chọn PIC hoặc hạn rồi bấm <b>Lưu</b> ở từng dòng. Nút tự ẩn khi không còn việc nào thiếu." }
+   ] },
  { id:"tiendo", v:1, d:"2026-12-11", g:"Công việc", ic:"task", t:"Tiến độ công việc: Tổng quan · Gantt · Theo người", x:"Biết ngay việc nào đúng tiến độ, có rủi ro, trễ; xem chi tiết từng việc; kéo thả để đổi ngày (máy tính).",
    steps:[
     { el:"#tab-gantt .v236-seg", do:function(){ try{ localStorage.removeItem("mmh_v236_off"); localStorage.setItem("mmh_v236_v","ov"); switchTab("gantt"); }catch(_){} }, wait:900, t:"3 cách xem", x:"<b>Tổng quan</b> (mỗi dòng 1 Key task) · <b>Gantt</b> (từng việc theo ngày) · <b>Theo người</b> (ai đang dồn việc)." },

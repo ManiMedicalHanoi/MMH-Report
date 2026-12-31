@@ -54,7 +54,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   await p.waitForTimeout(500);
   r=await p.evaluate(()=>({a:(document.getElementById('v224-ta')||{}).value, b:(document.getElementById('v224-tb')||{}).value, st:(document.getElementById('c10a-start')||{}).value}));
   ok(r.a==='15:30' && r.b==='16:30' && r.st==='2026-12-03', tag+'bấm ô trống 15:30 ⇒ Thêm việc ngày 03/12, giờ 15:30 – 16:30');
-  await p.fill('#c10a-name','Gọi NPP demo'); await p.click('#c10a-save'); await p.waitForTimeout(900);
+  await p.fill('#c10a-name','Gọi NPP demo'); await p.fill('#c10a-type','Plan'); /* v26.7: Key task phải có loại */ await p.click('#c10a-save'); await p.waitForTimeout(900);
   r=await p.evaluate(()=>window.__posts.filter(x=>/^add/.test(x.action)).map(x=>(x.keyTask||x.name)+'|'+x.tm).pop());
   ok(r==='Gọi NPP demo|15:30-16:30', tag+'thêm việc ⇒ gửi kèm tm ('+r+')');
   await p.evaluate(()=>{ try{ document.querySelectorAll('.ev-dlg,.rhk-ov').forEach(x=>x.remove()); closeModal(); }catch(_){} });
