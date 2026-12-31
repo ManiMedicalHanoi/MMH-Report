@@ -8,6 +8,19 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-31-v26.4", version:"v26.4", date:"2026-12-31",
+    title:"Sửa báo trễ sai ở Tiến độ công việc",
+    summary:"Key task không còn bị báo trễ vì một sub-task chưa điền hạn.",
+    items:[
+      { type:"fix", icon:"✓", title:"Sub-task chưa có hạn", text:"Trước đây màn Tiến độ lấy ngày bắt đầu làm hạn, nên sub-task chưa điền hạn bị tính trễ và kéo cả Key task trễ theo. Nay sub-task đó ghi <b>Chưa có</b> hạn và không bị tính trễ.", img:"updates/v26.4/tien-do.jpg" },
+      { type:"imp", icon:"✓", title:"Nêu đúng việc đang trễ", text:"Bấm vào Key task đang trễ: khung bên phải ghi rõ sub-task nào trễ, trễ mấy ngày so với hạn của chính sub-task đó.", img:"updates/v26.4/viec-tre.jpg" }
+    ],
+    en:{ title:"Fixed wrong overdue status in Progress", items:[
+      { title:"Sub-tasks without a deadline", text:"The Progress screen used the start date as the deadline, so a sub-task without a deadline was counted as late and made its Key task late too. It now shows no deadline and is not counted as late." },
+      { title:"Shows which task is late", text:"Click a late Key task: the panel on the right names the late sub-task and how many days it is past its own deadline." }
+    ] }
+  },
+  {
     id:"2026-12-31-v26.3", version:"v26.3", date:"2026-12-31",
     title:"Báo cáo tháng ở Giao diện 1",
     summary:"Xem kết quả tháng theo từng người, trình bày trên màn hình lớn và cập nhật ngay lúc đang trình bày.",
