@@ -30,7 +30,7 @@ function tr(sel){ return function(){ try{ return window.TRANG && TRANG.el(sel); 
 function tra(a,k){ return function(){ try{ if(!TRANG.state().open) TRANG.open(); if(TRANG.state().S.box!==null) TRANG.act("close"); TRANG.act(a,k); }catch(_){} }; }
 function trTask(){ tra("go","home")(); try{ var s=TRANG.state(), t=s.TK.filter(function(t){ return t.st<2 && t.p===s.me && !t.ro; })[0]||s.TK.filter(function(t){ return t.st<2; })[0]; if(t) TRANG.act("open", t.id); }catch(_){} }
 TOUR.add([
- { id:"trangmoi", v:4, d:"2026-12-29", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
+ { id:"trangmoi", v:5, d:"2026-12-31", g:"Bắt đầu", ic:"start", when:function(){ return !!window.TRANG; }, t:"Trang mới của Report Hub", x:"Việc theo ngày, lịch, KPI và cập nhật ngay bên cạnh.",
    steps:[
     { el:tr(".lst"), do:tra("go","home"), t:"Việc theo ngày", x:"Việc quá hạn nằm trên cùng, sau đó là từng ngày. Bấm một việc để cập nhật." },
     { el:tr(".top .kp"), when:function(){ try{ return !!TRANG.root().querySelector(".top .kp button") && TRANG.el(".top .kp button").offsetParent!==null; }catch(_){ return false; } }, t:"KPI của bạn", x:"Đủ mọi chỉ tiêu trong file KPI, gồm Key behavior. Tháng này chưa có số thì hiện tháng gần nhất. Bấm một chỉ tiêu để xem chi tiết." },
@@ -41,6 +41,7 @@ TOUR.add([
     { el:tr(".rail .plus"), do:tra("go","home"), t:"Thêm việc", x:"Thêm việc, việc cho sự kiện, nhiều đơn hàng, việc lặp tháng, nghỉ phép hoặc giao việc cho người khác." },
     { el:tr("#lst"), do:tra("go","fu"), wait:500, zoom:false, t:"Theo dõi", x:"Giao cho bạn: việc đồng nghiệp giao, việc từ cuộc họp. Bạn đã giao: tiến độ của từng người, nhắc, đồng ý hạn mới. Xin duyệt: gia hạn và nội dung." },
     { el:tr("#mtl"), do:tra("go","mt"), wait:500, zoom:false, t:"Họp", x:"Các cuộc họp từ 01/2027. Thư ký ghi meeting note theo từng mục, thêm việc cần làm và chọn người phụ trách. Người khác xem lại note tại đây." },
+    { el:tr("#mrl"), do:tra("go","mr"), wait:700, zoom:false, t:"Báo cáo tháng", x:"Chọn tháng, chọn của bạn, từng người hoặc cả nhóm. Mở một mục rồi bấm Trình bày để xem toàn màn hình, bấm bút ở từng phần để cập nhật. Mỗi người chỉ sửa mục của mình." },
     { el:tr("#main"), do:tra("go","kpi"), zoom:false, t:"KPI", x:"Mỗi phần của vòng tròn là một chỉ tiêu, độ dài theo trọng số, phần tô đậm là mức đã đạt. Bấm tháng hoặc quý để đổi kỳ." },
     { el:tr("#main .sec"), do:tra("go","more"), t:"Mọi chức năng khác", x:"Lịch theo giờ, Gantt, bảng Key task, báo cáo, đề xuất công tác, tài sản, claim và các app khác nằm ở mục Thêm." },
     { el:function(){ return tr(".swl")() || tr("#main .sec:last-child")(); }, wait:300, t:"Đổi giao diện", x:"Bấm Giao diện 1 hoặc Giao diện 2 cạnh logo để đổi qua lại, hai giao diện dùng chung dữ liệu. Trên điện thoại: vào Thêm, bấm Giao diện 2; muốn quay lại thì bấm nút Giao diện 1 ở góc dưới bên trái. App nhớ lựa chọn của bạn." }

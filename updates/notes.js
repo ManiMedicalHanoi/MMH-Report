@@ -8,6 +8,21 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-31-v26.3", version:"v26.3", date:"2026-12-31",
+    title:"Báo cáo tháng ở Giao diện 1",
+    summary:"Xem kết quả tháng theo từng người, trình bày trên màn hình lớn và cập nhật ngay lúc đang trình bày.",
+    items:[
+      { type:"new", icon:"✓", title:"Báo cáo tháng", text:"Mục <b>Báo cáo tháng</b> ở cột trái (điện thoại: trong Thêm). Chọn của bạn, từng người hoặc cả nhóm. Số liệu có kèm số tháng trước để so sánh, kế hoạch tháng sau nằm ngay bên dưới.", img:"updates/v26.3/bao-cao-thang.jpg" },
+      { type:"new", icon:"✓", title:"Trình bày", text:"Bấm <b>Trình bày</b> để mở toàn màn hình, chữ to. Dùng phím ← → để chuyển mục, <b>A−</b> <b>A+</b> để đổi cỡ chữ, Esc để thoát.", img:"updates/v26.3/trinh-bay.jpg" },
+      { type:"new", icon:"✓", title:"Cập nhật từng phần", text:"Bấm bút ở phần cần sửa, kể cả khi đang trình bày. Gõ hoặc bấm micro để nói, bấm Lưu là cả nhóm thấy nội dung mới. Mỗi người chỉ sửa được mục của mình.", img:"updates/v26.3/sua-khi-trinh-bay.jpg" }
+    ],
+    en:{ title:"Monthly report in Layout 1", items:[
+      { title:"Monthly report", text:"Open Monthly report in the left column (on phones: under More). View your own items, one person or the whole team. Figures show last month for comparison, and next month's plan is right below." },
+      { title:"Present", text:"Click Present for a full screen view with large text. Use ← → to move between items, A− A+ to change text size, Esc to exit." },
+      { title:"Update one section", text:"Click the pencil on the section you want to edit, even while presenting. Type or use the microphone, then Save. You can only edit your own items." }
+    ] }
+  },
+  {
     id:"2026-12-29-v26.2", version:"v26.2", date:"2026-12-29",
     title:"Email meeting note",
     summary:"Lưu meeting note xong, bấm một nút để gửi mọi người tham dự. Mỗi nhóm một luồng email trong tháng.",
