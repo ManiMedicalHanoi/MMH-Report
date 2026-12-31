@@ -8,16 +8,29 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
-    id:"2026-12-31-v26.6", version:"v26.6", date:"2026-12-31",
+    id:"2026-12-31-v26.7", version:"v26.7", date:"2026-12-31",
     title:"Đủ thông tin mới tạo được việc",
     summary:"Giao diện 2 nhắc bổ sung việc chưa có PIC hoặc chưa có hạn, và không cho tạo việc khi còn thiếu thông tin.",
     items:[
-      { type:"new", icon:"✓", title:"Nút Thiếu thông tin", text:"Bấm <b>Thiếu thông tin</b> trên thanh trên cùng (điện thoại: <b>⋯</b>), chọn PIC hoặc hạn ngay trong bảng rồi bấm <b>Lưu</b>. App nhắc mỗi ngày một lần cho đến khi điền xong. Việc chưa có PIC do người có quyền giao việc gán; quản lý xem được ai còn thiếu hạn và soạn email nhắc.", img:"updates/v26.6/thieu-thong-tin.jpg" },
-      { type:"imp", icon:"✓", title:"Tạo việc phải đủ thông tin", text:"Khi thêm Key task cần đủ tên, loại việc, PIC, ngày bắt đầu, hạn; sub-task cần như vậy, trừ loại việc. Còn thiếu thì app tô ô cần điền và giữ nguyên phần đã nhập. Sửa việc đang làm cũng không để trống PIC hoặc hạn.", img:"updates/v26.6/chan-tao.jpg" }
+      { type:"new", icon:"✓", title:"Nút Thiếu thông tin", text:"Bấm <b>Thiếu thông tin</b> trên thanh trên cùng (điện thoại: <b>⋯</b>), chọn PIC hoặc hạn ngay trong bảng rồi bấm <b>Lưu</b>. App nhắc mỗi ngày một lần cho đến khi điền xong. Việc chưa có PIC do người có quyền giao việc gán; quản lý xem được ai còn thiếu hạn và soạn email nhắc.", img:"updates/v26.7/thieu-thong-tin.jpg" },
+      { type:"imp", icon:"✓", title:"Tạo việc phải đủ thông tin", text:"Khi thêm Key task cần đủ tên, loại việc, PIC, ngày bắt đầu, hạn; sub-task cần như vậy, trừ loại việc. Còn thiếu thì app tô ô cần điền và giữ nguyên phần đã nhập. Sửa việc đang làm cũng không để trống PIC hoặc hạn.", img:"updates/v26.7/chan-tao.jpg" }
     ],
     en:{ title:"Complete details required for every task", items:[
       { title:"Missing details button", text:"Click Missing details on the top bar (on phones: ⋯), choose the PIC or deadline in the list and save. The app reminds you once a day until everything is filled in. People who can assign tasks set the missing PIC; managers can see who still needs to set deadlines and write a reminder email." },
       { title:"No task without full details", text:"A new Key task needs a name, type, PIC, start date and deadline; a sub-task needs the same except type. If something is missing, the app highlights the field and keeps what you typed. Open tasks can no longer be saved without a PIC or deadline." }
+    ] }
+  },
+  {
+    id:"2026-12-31-v26.6", version:"v26.6", date:"2026-12-31",
+    title:"Key task đã xong không bị chuyển về To Do",
+    summary:"Marketing: chọn Completed cho Key task thì trạng thái được giữ, kể cả khi bài đăng sự kiện chưa tới ngày.",
+    items:[
+      { type:"fix", icon:"✓", title:"Giữ trạng thái Completed", text:"Trước đây Key task có bài đăng sự kiện tự thêm vào bị chuyển về To Do vì bài đăng chưa tới ngày. Nay chọn <b>Completed</b> trên Google Sheet hoặc trên app đều được giữ. Bài đăng vẫn do người phụ trách cập nhật riêng.", img:"updates/v26.6/key-xong.jpg" },
+      { type:"imp", icon:"✓", title:"Nút Hoàn thành", text:"Key task chỉ còn bài đăng sự kiện tự động thì có nút <b>✓ Hoàn thành</b>. Còn sub-task khác chưa xong thì Key task vẫn tính theo sub-task." }
+    ],
+    en:{ title:"Completed key tasks no longer go back to To Do", items:[
+      { title:"Completed stays Completed", text:"A key task with event posts added by the system used to go back to To Do because the posts were not due yet. Now <b>Completed</b> is kept, whether you choose it in the Google Sheet or in the app. The posts are still updated by their own person in charge." },
+      { title:"Complete button", text:"When only automatic event posts are left, the key task shows <b>✓ Complete</b>. If other sub-tasks are still open, the key task follows them as before." }
     ] }
   },
   {
