@@ -396,3 +396,5 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
   Thử: `t255.js --case thang | thang2 | thang3 | thang4`; ảnh thông báo `--case anh12`.
 - **v26.4 (31/12/2026, sửa khối `v236-js`, Giám đốc báo "đã sửa hạn mà cứ báo trễ")**: Tiến độ công việc lấy ngày bắt đầu làm hạn khi sub-task / Key task chưa điền hạn ⇒ báo "Trễ 149 ngày" sai. Nay `due0(o)` = hạn thật (null = chưa có);
   **tính trễ chỉ dùng `due0`, `sp()` chỉ để vẽ thanh** (chưa có hạn ⇒ vẽ tới hạn Key task `_kd`; hạn < ngày bắt đầu ⇒ đảo khi vẽ). Khung chi tiết nêu tên sub-task đang trễ / rủi ro và số liệu của chính nó. Thử: `tools/guide/t264.js` + `t236.js` (nay tự mở quyền `canEditPic` để thử kéo thả).
+- **v26.5 (31/12/2026, nhân sự MKT báo "chọn Completed mà cứ về To Do")**: key đã Completed mà sub còn mở đều là bài đăng / việc sự kiện tự chèn (`isEvAppSync`) ⇒ `ktKeep(k)` giữ Completed 100% ở `ktStatus` / `ktProgress`; nút ✓ Hoàn thành (`V221`) bỏ qua các sub này
+  và ghi thẳng dòng key sau cùng (`saveKeyDone`). Máy chủ marketing cùng luật (`syncKeyRollup`, `doneStampOnEdit`, xem CLAUDE.md mmh-backend 31/12/2026 (3)). Thử: `tools/guide/t265.js [--anh <tệp.jpg>]`.
