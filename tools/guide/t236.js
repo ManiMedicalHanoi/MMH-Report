@@ -20,7 +20,7 @@ const ACT=[{time:'2026-12-10 16:20',pic:'Giang',type:'update',detail:'Cập nh�
   await p.waitForFunction(()=>window.S&&S.user&&document.getElementById('app').style.display==='block',null,{timeout:20000});
   await p.evaluate(()=>{ if(window.UPD) UPD.active=()=>[]; if(window.ASG) ASG.unseen=()=>[]; }); await p.waitForTimeout(2500);
   await p.addStyleTag({content:'#kpn,#nt-letter,#rhn-toast,#upd,#asg-pop{display:none!important}'});
-  await p.evaluate(A=>{ S.activityLog=A; S.ganttPics=[]; S.ganttTypes=[]; localStorage.removeItem('mmh_v236_v'); setDateMode('month'); switchTab('gantt'); },ACT); await p.waitForTimeout(1200);
+  await p.evaluate(A=>{ window.canEditPic=()=>true; /* v26.1: chỉ PIC sửa được — bài thử kéo thả mở quyền */ S.activityLog=A; S.ganttPics=[]; S.ganttTypes=[]; localStorage.removeItem('mmh_v236_v'); setDateMode('month'); switchTab('gantt'); },ACT); await p.waitForTimeout(1200);
   /* 1. Tổng quan */
   let r=await p.evaluate(()=>({cards:document.querySelectorAll('.v236-card').length, rows:document.querySelectorAll('.v236-ov .r').length, lt:document.querySelectorAll('.v236-ov .v236-st.lt').length, now:!!document.querySelector('.v236-ov .v236-now'), first:(document.querySelector('.v236-ov .r .x')||{}).textContent}));
   ok(r.cards===5 && r.rows>=8 && r.lt>=2 && r.now && /Private Course/.test(r.first||''), 'Tổng quan: 5 thẻ số, Key task trễ xếp đầu '+JSON.stringify(r));

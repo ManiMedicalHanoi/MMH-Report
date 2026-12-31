@@ -394,3 +394,5 @@ Sửa nhỏ không ảnh hưởng người dùng (refactor, comment) thì không
   Trình bày = toàn màn hình (← → PageUp / PageDown, A− A+, Esc), đi lần lượt theo danh sách đang xem; sửa ngay tại đó, Ctrl+Enter để lưu. Chỉ người ở ô PIC sửa (`canEditPic`, `mCanEdit` nay dùng chung). Sheet vừa có người đổi ⇒ hỏi trước khi ghi đè; bản ghi dở `mmh_tr_mr_<PIC>`.
   Mục có dòng đầu "tự động từ …" (Training, Claim): lưu trên app thì bỏ dòng đánh dấu ⇒ hệ thống thôi ghi đè. Lệnh ghi gửi kèm `expect` (tên mục gốc) + `month`. Giao diện 2 giữ nguyên trang cũ.
   Thử: `t255.js --case thang | thang2 | thang3 | thang4`; ảnh thông báo `--case anh12`.
+- **v26.4 (31/12/2026, sửa khối `v236-js`, Giám đốc báo "đã sửa hạn mà cứ báo trễ")**: Tiến độ công việc lấy ngày bắt đầu làm hạn khi sub-task / Key task chưa điền hạn ⇒ báo "Trễ 149 ngày" sai. Nay `due0(o)` = hạn thật (null = chưa có);
+  **tính trễ chỉ dùng `due0`, `sp()` chỉ để vẽ thanh** (chưa có hạn ⇒ vẽ tới hạn Key task `_kd`; hạn < ngày bắt đầu ⇒ đảo khi vẽ). Khung chi tiết nêu tên sub-task đang trễ / rủi ro và số liệu của chính nó. Thử: `tools/guide/t264.js` + `t236.js` (nay tự mở quyền `canEditPic` để thử kéo thả).
