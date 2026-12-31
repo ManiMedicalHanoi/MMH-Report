@@ -12,12 +12,12 @@ window.MMH_UPDATES = [
     title:"Có kết quả mới gửi được báo cáo tuần",
     summary:"App nhắc việc tuần này chưa có kết quả và cho điền ngay trong một hộp. Gợi ý nội dung chỉ hiện trên màn hình, không lưu vào kết quả.",
     items:[
-      { type:"new", icon:"✓", title:"Nhắc việc chưa có kết quả", text:"Từ thứ Năm đến thứ Bảy, app nhắc mỗi ngày một lần khi còn việc của tuần chưa có kết quả. Bấm <b>Điền kết quả</b> để điền từng việc.", img:"updates/v26.8/the-nhac.jpg" },
+      { type:"new", icon:"✓", title:"Nhắc việc chưa có kết quả", text:"Từ thứ Năm đến thứ Bảy, app nhắc mỗi ngày một lần khi còn việc của tuần chưa có kết quả. Bấm <b>Điền kết quả</b> để điền từng việc. Bắt đầu từ tuần 04/01/2027; đã gửi báo cáo thì không nhắc nữa.", img:"updates/v26.8/the-nhac.jpg" },
       { type:"imp", icon:"✓", title:"Chưa có kết quả thì chưa gửi được", text:"Hộp <b>Gửi báo cáo tuần</b> báo số việc còn thiếu. Bấm gửi khi còn thiếu, app liệt kê từng việc để điền rồi mới gửi, kể cả gửi thử.", img:"updates/v26.8/chan-gui.jpg" },
       { type:"imp", icon:"✓", title:"Gợi ý nên ghi gì", text:"Ô kết quả còn trống có dòng chữ mờ gợi ý theo loại việc. Chữ này mất khi bạn gõ và không vào báo cáo. Các câu bắt đầu bằng “Điền:” trên Google Sheet không được tính là kết quả.", img:"updates/v26.8/goi-y.jpg" }
     ],
     en:{ title:"Results are required before sending the weekly report", items:[
-      { title:"Reminder for tasks without a result", text:"From Thursday to Saturday, the app reminds you once a day when tasks of this week have no result. Click <b>Fill in results</b> to complete them." },
+      { title:"Reminder for tasks without a result", text:"From Thursday to Saturday, the app reminds you once a day when tasks of this week have no result. Click <b>Fill in results</b> to complete them. Reminders start from the week of 04/01/2027 and stop once your report is sent." },
       { title:"No result, no report", text:"The <b>Send weekly report</b> box shows how many results are missing. If you click send, the app lists each task to fill in first. This also applies to test reports." },
       { title:"Hints on what to write", text:"Empty result fields show a grey hint based on the type of task. It disappears when you type and never goes into the report. Lines starting with “Điền:” in the Google Sheet do not count as results." }
     ] }

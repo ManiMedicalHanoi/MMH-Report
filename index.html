@@ -25945,12 +25945,18 @@ var _sr=window.openSendReport; window.openSendReport=function(){
 function ph(id,no){ var t=el(id), s=findSub(no), k=typeof findKeyOfSub==="function"?findKeyOfSub(no):null; if(!t || !s) return; t.placeholder=L("Nên ghi: ","What to write: ")+hint(s.name||s.subTask,k&&k.keyTask); }
 var _co=window.c10Open; if(_co) window.c10Open=function(no){ var r=_co.apply(this,arguments); try{ ph("q10-res",realNo(no)); }catch(_){} return r; };
 var _oe=window.openEdit; if(_oe) window.openEdit=function(no){ var r=_oe.apply(this,arguments); try{ ph("ed-result",realNo(no)); }catch(_){} return r; };
+/* đã gửi chính thức báo cáo của tuần (trên máy này) ⇒ không nhắc nữa */
+function sent(wk){ try{ return (localStorage.getItem("mmh_v268_sent:"+me())||"")>=wk; }catch(_){ return false; } }
+var _ap=window.apiPost; window.apiPost=function(b){ var r=_ap.apply(this,arguments);
+  if(b && b.action==="weeklyReport" && b.option!=="self" && r && r.then) r.then(function(x){ if(x && x.ok===false) return; try{ var k="mmh_v268_sent:"+me(); if(String(b.from)>(localStorage.getItem(k)||"")) localStorage.setItem(k,b.from); }catch(_){} },function(){});
+  return r; };
 /* thẻ nhắc: Thứ Năm – Thứ Bảy, 1 lần / ngày */
 function trOn(){ try{ var s=window.TRANG&&TRANG.state&&TRANG.state(); return !!(s&&s.open); }catch(_){ return false; } }
 V.notice=function(){
   var w=new Date().getDay(); if(w<4 || !me() || trOn() || window.__tourOn || el("v268-toast") || el("v266-toast") || el("rhn-toast") || document.querySelector(".modal-box,#upd.show,#asg.show,#nt-letter.show,#kpn.show,#dl.show,#hdk")) return;
   var kk="mmh_v268_d:"+me(), td=toISO(new Date()); try{ if(localStorage.getItem(kk)===td) return; }catch(_){ return; }
-  var n=miss().length; if(!n) return; try{ localStorage.setItem(kk,td); }catch(_){}
+  var wk=toISO(mondayOf(new Date())); if(wk<"2027-01-04" || sent(wk)) return;   /* tuần 28/12/2026: Giám đốc chốt coi như đã gửi */
+  var n=miss(wk).length; if(!n) return; try{ localStorage.setItem(kk,td); }catch(_){}
   var t=document.createElement("div"); t.id="v268-toast"; t.setAttribute("role","status"); t.setAttribute("data-noi18n","1");
   t.innerHTML='<b>'+L("Chưa gửi được báo cáo tuần","The weekly report cannot be sent yet")+'</b><br>'+n+L(" việc của tuần này chưa có kết quả."," tasks of this week have no result.")+'<div><button type="button" class="btn-primary" onclick="S.sendWeek=\'\';V268.open()">'+L("Điền kết quả","Fill in results")+'</button><button type="button" class="btn-secondary" onclick="this.closest(\'#v268-toast\').remove()">'+L("Để sau","Later")+'</button></div>';
   document.body.appendChild(t);
