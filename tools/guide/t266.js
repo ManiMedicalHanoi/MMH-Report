@@ -1,5 +1,5 @@
-/* Kiểm thử v26.5: Key task đã Completed vẫn hiện Hoàn thành khi sub-task còn mở chỉ là bài đăng sự kiện tự chèn; nút ✓ Hoàn thành ghi đúng dòng key.
-   Chạy: NODE_PATH=$(npm root -g) node tools/guide/t265.js [--anh <tệp.jpg>] (dữ liệu giả, backend giả lập tools/guide/mock.js) */
+/* Kiểm thử v26.6: Key task đã Completed vẫn hiện Hoàn thành khi sub-task còn mở chỉ là bài đăng sự kiện tự chèn; nút ✓ Hoàn thành ghi đúng dòng key.
+   Chạy: NODE_PATH=$(npm root -g) node tools/guide/t266.js [--anh <tệp.jpg>] (dữ liệu giả, backend giả lập tools/guide/mock.js) */
 const { chromium } = require("playwright"); const path=require("path");
 const M=require("./mock"), SH=process.argv.includes("--anh")?process.argv[process.argv.indexOf("--anh")+1]:"";
 let bad=0; const ok=(c,t,d)=>{ console.log((c?"✓ ":"✗ ")+t+(c||d===undefined?"":" — "+JSON.stringify(d))); if(!c) bad++; };

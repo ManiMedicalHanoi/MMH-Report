@@ -8,16 +8,29 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
-    id:"2026-12-31-v26.5", version:"v26.5", date:"2026-12-31",
+    id:"2026-12-31-v26.6", version:"v26.6", date:"2026-12-31",
     title:"Key task đã xong không bị chuyển về To Do",
     summary:"Marketing: chọn Completed cho Key task thì trạng thái được giữ, kể cả khi bài đăng sự kiện chưa tới ngày.",
     items:[
-      { type:"fix", icon:"✓", title:"Giữ trạng thái Completed", text:"Trước đây Key task có bài đăng sự kiện tự thêm vào bị chuyển về To Do vì bài đăng chưa tới ngày. Nay chọn <b>Completed</b> trên Google Sheet hoặc trên app đều được giữ. Bài đăng vẫn do người phụ trách cập nhật riêng.", img:"updates/v26.5/key-xong.jpg" },
+      { type:"fix", icon:"✓", title:"Giữ trạng thái Completed", text:"Trước đây Key task có bài đăng sự kiện tự thêm vào bị chuyển về To Do vì bài đăng chưa tới ngày. Nay chọn <b>Completed</b> trên Google Sheet hoặc trên app đều được giữ. Bài đăng vẫn do người phụ trách cập nhật riêng.", img:"updates/v26.6/key-xong.jpg" },
       { type:"imp", icon:"✓", title:"Nút Hoàn thành", text:"Key task chỉ còn bài đăng sự kiện tự động thì có nút <b>✓ Hoàn thành</b>. Còn sub-task khác chưa xong thì Key task vẫn tính theo sub-task." }
     ],
     en:{ title:"Completed key tasks no longer go back to To Do", items:[
       { title:"Completed stays Completed", text:"A key task with event posts added by the system used to go back to To Do because the posts were not due yet. Now <b>Completed</b> is kept, whether you choose it in the Google Sheet or in the app. The posts are still updated by their own person in charge." },
       { title:"Complete button", text:"When only automatic event posts are left, the key task shows <b>✓ Complete</b>. If other sub-tasks are still open, the key task follows them as before." }
+    ] }
+  },
+  {
+    id:"2026-12-31-v26.5", version:"v26.5", date:"2026-12-31",
+    title:"Nhắc PIC điền hạn còn thiếu",
+    summary:"Giao diện 2 cảnh báo việc chưa có hạn và Key task có hạn đã cũ, sửa được ngay tại chỗ.",
+    items:[
+      { type:"new", icon:"✓", title:"Cảnh báo việc chưa có hạn", text:"Vào <b>Tiến độ công việc</b>, bấm việc có nhãn cam <b>Chưa có hạn</b> (Key task ghi <b>Thiếu hạn</b>), chọn ngày rồi bấm <b>Lưu hạn</b>. Nút lọc <b>Chưa có hạn</b> gom mọi việc còn thiếu. Nhãn này cũng có ở Cập nhật công việc.", img:"updates/v26.5/chua-co-han.jpg" },
+      { type:"fix", icon:"✓", title:"Hạn Key task đã cũ", text:"Key task quá hạn nhưng mọi sub-task còn lại vẫn trong hạn thì không báo đỏ nữa. App nhắc sửa hạn, người phụ trách bấm <b>Đổi hạn Key task</b> là xong.", img:"updates/v26.5/han-key-task.jpg" }
+    ],
+    en:{ title:"Reminders for missing deadlines", items:[
+      { title:"Tasks without a deadline", text:"In Progress, click a task with the orange label, pick a date and save. The quick filter lists every task that still needs a deadline. The label also appears in Task updates." },
+      { title:"Outdated Key task deadline", text:"A Key task past its deadline is no longer red when all remaining sub-tasks are still on time. The app asks the owner to update the Key task deadline, with one button to do so." }
     ] }
   },
   {
