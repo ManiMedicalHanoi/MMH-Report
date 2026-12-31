@@ -8,6 +8,19 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2026-12-31-v26.6", version:"v26.6", date:"2026-12-31",
+    title:"Key task đã xong không bị chuyển về To Do",
+    summary:"Marketing: chọn Completed cho Key task thì trạng thái được giữ, kể cả khi bài đăng sự kiện chưa tới ngày.",
+    items:[
+      { type:"fix", icon:"✓", title:"Giữ trạng thái Completed", text:"Trước đây Key task có bài đăng sự kiện tự thêm vào bị chuyển về To Do vì bài đăng chưa tới ngày. Nay chọn <b>Completed</b> trên Google Sheet hoặc trên app đều được giữ. Bài đăng vẫn do người phụ trách cập nhật riêng.", img:"updates/v26.6/key-xong.jpg" },
+      { type:"imp", icon:"✓", title:"Nút Hoàn thành", text:"Key task chỉ còn bài đăng sự kiện tự động thì có nút <b>✓ Hoàn thành</b>. Còn sub-task khác chưa xong thì Key task vẫn tính theo sub-task." }
+    ],
+    en:{ title:"Completed key tasks no longer go back to To Do", items:[
+      { title:"Completed stays Completed", text:"A key task with event posts added by the system used to go back to To Do because the posts were not due yet. Now <b>Completed</b> is kept, whether you choose it in the Google Sheet or in the app. The posts are still updated by their own person in charge." },
+      { title:"Complete button", text:"When only automatic event posts are left, the key task shows <b>✓ Complete</b>. If other sub-tasks are still open, the key task follows them as before." }
+    ] }
+  },
+  {
     id:"2026-12-31-v26.5", version:"v26.5", date:"2026-12-31",
     title:"Nhắc PIC điền hạn còn thiếu",
     summary:"Giao diện 2 cảnh báo việc chưa có hạn và Key task có hạn đã cũ, sửa được ngay tại chỗ.",
