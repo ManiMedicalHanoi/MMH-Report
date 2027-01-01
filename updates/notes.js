@@ -8,6 +8,21 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2027-01-01-v26.9", version:"v26.9", date:"2027-01-01",
+    title:"Hoàn thành Key task ngay khi bấm vào",
+    summary:"Bấm vào Key task có nút Hoàn thành. Nếu chưa hoàn thành được, app cho biết còn sub-task nào, của ai. Cột trái không còn bị thanh trên cùng che.",
+    items:[
+      { type:"new", icon:"✓", title:"Nút Hoàn thành Key task", text:"Ở <b>Tiến độ công việc</b>, bấm vào Key task của bạn rồi bấm <b>Hoàn thành Key task</b> hai lần để xác nhận. Các sub-task còn mở của bạn được hoàn thành cùng lúc. Nút này cũng có trong hộp Key task.", img:"updates/v26.9/hoan-thanh.jpg" },
+      { type:"new", icon:"✓", title:"Biết Key task đang chờ ai", text:"Nếu còn sub-task của người khác chưa xong, app liệt kê từng việc, người phụ trách, tiến độ và hạn. Bấm <b>Nhắc</b> để mở thư soạn sẵn.", img:"updates/v26.9/con-viec.jpg" },
+      { type:"fix", icon:"✓", title:"Cột trái hiện đủ phòng ban", text:"Ô <b>Marketing &amp; Sales</b> không còn bị thanh trên cùng che, nút <b>Hoạt động</b> không đè lên danh sách. Số việc quá hạn ở cột trái khớp với nút <b>Quá hạn</b>. Tên tháng và ngày trên biểu đồ Tiến độ không còn đè lên nhau.", img:"updates/v26.9/cot-trai.jpg" }
+    ],
+    en:{ title:"Complete a Key task right where you open it", items:[
+      { title:"Complete Key task button", text:"In <b>Timeline</b>, click your Key task, then click <b>Complete Key task</b> twice to confirm. Your own open sub-tasks are completed at the same time. The button is also in the Key task box." },
+      { title:"See who a Key task is waiting for", text:"If sub-tasks of other people are still open, the app lists each one with its owner, progress and deadline. Click <b>Remind</b> to open a ready-to-send email." },
+      { title:"Left column shows every department", text:"<b>Marketing &amp; Sales</b> is no longer hidden behind the top bar, and the <b>Activity</b> button no longer covers the list. The overdue count on the left matches the <b>Overdue</b> button. Month names and dates on the Timeline charts no longer overlap." }
+    ] }
+  },
+  {
     id:"2026-12-31-v26.8", version:"v26.8", date:"2026-12-31",
     title:"Có kết quả mới gửi được báo cáo tuần",
     summary:"App nhắc việc tuần này chưa có kết quả và cho điền ngay trong một hộp. Gợi ý nội dung chỉ hiện trên màn hình, không lưu vào kết quả.",
