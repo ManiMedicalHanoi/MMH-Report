@@ -8,6 +8,17 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2027-01-01-v27.1", version:"v27.1", date:"2027-01-01",
+    title:"Bỏ mục Họp định kỳ ở Giao diện 2",
+    summary:"Cuộc họp không còn tự có sẵn trong danh sách việc. Cần theo dõi cuộc họp nào thì thêm như một việc thường.",
+    items:[
+      { type:"imp", icon:"✓", title:"Không còn mục Họp định kỳ", text:"Mục này đã bỏ khỏi cột trái và Lịch làm việc; <b>Cập nhật công việc</b> không còn dòng cuộc họp có sẵn. Việc đã được giao sau họp vẫn nằm trong danh sách của bạn, meeting note đã lưu không bị xoá.", img:"updates/v27.1/cot-trai.jpg" }
+    ],
+    en:{ title:"Regular meetings removed from Interface 2", items:[
+      { title:"No more Regular meetings", text:"This item is gone from the left column and the Work calendar, and <b>Task update</b> no longer lists ready-made meetings. Tasks already assigned after a meeting stay in your list, and saved meeting notes are kept." }
+    ] }
+  },
+  {
     id:"2027-01-01-v27.0", version:"v27.0", date:"2027-01-01",
     title:"Mở Key task ra là sửa được ngay, kể cả sub-task",
     summary:"PIC, ngày bắt đầu, hạn, tiến độ, trạng thái, kết quả sửa tại chỗ và lưu một lần. Trang Cập nhật công việc còn một dòng lọc, thấy được nhiều việc hơn.",
