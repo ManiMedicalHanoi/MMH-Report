@@ -47,7 +47,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   if(SHOTS) await p.screenshot({path:OUT+'/v229_detail.png'});
   await p.evaluate(()=>{ const k=S.keyTasks.find(k=>String(k.no)===document.querySelector('#detail-list .kt-head .kt-title.v229-open').closest('.kt-panel').getAttribute('data-kno')); const s=(k.subs||[]).find(s=>!s.__isKeyRow); if(s) s.result='Đã gửi bản nháp cho chị Tuyên, chờ góp ý.\nLink: https://docs.google.com/x'; });
   await p.evaluate(()=>document.querySelector('#detail-list .kt-head .kt-title.v229-open').click()); await p.waitForTimeout(500);
-  r=await p.evaluate(()=>{ const m=document.querySelector('.modal-box.v229-wide'); const rs=document.querySelector('.v229-sr:not(.hd) .rs'); return {w:m&&Math.round(m.getBoundingClientRect().width), rs:rs&&rs.textContent, a:!!(rs&&rs.querySelector('a'))}; });
+  r=await p.evaluate(()=>{ const m=document.querySelector('.modal-box.v229-wide'); const R=[...document.querySelectorAll('.v229-sr:not(.hd) .rs,.v270-r .w:nth-child(2)')].map(e=>({t:(e.querySelector('textarea')||{}).value||e.textContent,a:!!e.querySelector('a')})).find(x=>/bản nháp/.test(x.t))||{}; return {w:m&&Math.round(m.getBoundingClientRect().width), rs:R.t, a:R.a}; });
   ok(r.w>=1100 && /bản nháp/.test(r.rs||'') && r.a, 'hộp Key task rộng ('+r.w+'px), sub-task có cột Kết quả + link');
   ok(await p.evaluate(()=>!!document.querySelector('.v229-kbox')), 'bấm tên Key task ở Cập nhật công việc ⇒ mở riêng hộp Key task');
   if(SHOTS){ const m=await p.$('.modal-box'); await m.screenshot({path:OUT+'/v229_key2.png'}); }
@@ -55,7 +55,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   r=await p.evaluate(()=>[...document.querySelectorAll('.v229-sr.hd .v232-sh')].map(x=>x.textContent));
   ok(r.length===3 && r.some(x=>/Bắt đầu/.test(x)), 'hộp Key task: cột Bắt đầu, 3 cột sắp xếp '+r.join(' | '));
   await p.evaluate(()=>V229.msort('due')); await p.waitForTimeout(200); await p.evaluate(()=>V229.msort('due')); await p.waitForTimeout(200);
-  r=await p.evaluate(()=>[...document.querySelectorAll('.v229-sr:not(.hd)')].map(x=>x.querySelectorAll('.dl')[1].textContent));
+  r=await p.evaluate(()=>[...document.querySelectorAll('.v229-sr:not(.hd),.v270-r')].map(x=>{ const e=x.querySelector('[data-f=due]'); return e?(e.value?e.value.slice(5).split('-').reverse().join('/'):'—'):x.querySelectorAll('.dl')[1].textContent; }));
   ok(r.length<2 || r.every((x,i)=>!i||x==='—'||r[i-1]==='—'||x.split('/').reverse().join('')<=r[i-1].split('/').reverse().join('')), 'bấm Hạn 2 lần ⇒ hạn giảm dần '+r.join(','));
   await p.evaluate(()=>V229.msort('no'));
   await p.evaluate(()=>closeModal()); await p.waitForTimeout(300);
@@ -90,7 +90,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   await p.evaluate(()=>{ switchTab('calendar'); c10Open('21.2'); }); await p.waitForTimeout(500);
   ok(await p.evaluate(()=>!!document.querySelector('.q10-meta .v229-klink')), 'hộp Cập nhật nhanh: dòng 📂 Key task bấm được');
   await p.click('.q10-meta .v229-klink'); await p.waitForTimeout(500);
-  r=await p.evaluate(()=>({t:(document.querySelector('.v229-kt')||{}).textContent, rows:document.querySelectorAll('.v229-sr:not(.hd)').length, pc:(document.querySelector('.v229-big .pc')||{}).textContent}));
+  r=await p.evaluate(()=>({t:(document.querySelector('.v229-kt')||{}).textContent||(document.querySelector('.v229-kbox [data-f=name]')||{}).value, rows:document.querySelectorAll('.v229-sr:not(.hd),.v270-r').length, pc:(document.querySelector('.v229-big .pc')||{}).textContent}));
   ok(r.t && r.rows>=1 && /%/.test(r.pc), 'hộp Key task: '+JSON.stringify(r));
   if(SHOTS){ const m=await p.$('.modal-box'); await m.screenshot({path:OUT+'/v229_key.png'}); }
   await p.evaluate(()=>{ window.__posts=[]; var _ap=window.apiPost; window.apiPost=function(b){ var x=_ap.apply(this,arguments); window.__posts.push(JSON.parse(JSON.stringify(b))); return x; }; });
@@ -98,7 +98,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   r=await p.evaluate(()=>window.__posts.filter(x=>x.action==='updateResult').pop());
   ok(r && /Đã chốt agenda/.test(r.result), 'lưu kết quả Key task ⇒ updateResult '+(r&&r.no));
   await p.evaluate(()=>{ c10Open('21.2'); }); await p.waitForTimeout(300); await p.click('.q10-meta .v229-klink'); await p.waitForTimeout(400);
-  await p.evaluate(()=>document.querySelector('.v229-sr:not(.hd)').click()); await p.waitForTimeout(500);
+  await p.evaluate(()=>document.querySelector('.v229-sr:not(.hd),.v270-r .op').click()); await p.waitForTimeout(500);
   ok(await p.evaluate(()=>!!document.getElementById('q10-st')||!!document.querySelector('.modal-box h3')), 'bấm 1 sub-task trong hộp Key task ⇒ mở Cập nhật nhanh sub-task');
   await p.evaluate(()=>closeModal());
   /* ③ Tổng quan */
