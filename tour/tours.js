@@ -87,12 +87,12 @@ TOUR.add([
    steps:[
     { el:"#v266-box", do:function(){ try{ V266.open(); }catch(_){} }, wait:2000, t:"Việc thiếu thông tin", x:"Mở bằng nút <b>Thiếu thông tin</b> trên thanh trên cùng (điện thoại: <b>⋯</b>). Chọn PIC hoặc hạn rồi bấm <b>Lưu</b> ở từng dòng. Nút tự ẩn khi không còn việc nào thiếu." }
    ] },
- { id:"tiendo", v:1, d:"2026-12-11", g:"Công việc", ic:"task", t:"Tiến độ công việc: Tổng quan · Gantt · Theo người", x:"Biết ngay việc nào đúng tiến độ, có rủi ro, trễ; xem chi tiết từng việc; kéo thả để đổi ngày (máy tính).",
+ { id:"tiendo", v:2, d:"2027-01-01", g:"Công việc", ic:"task", t:"Tiến độ công việc: Tổng quan · Gantt · Theo người", x:"Biết ngay việc nào đúng tiến độ, có rủi ro, trễ; xem chi tiết từng việc; kéo thả để đổi ngày (máy tính).",
    steps:[
     { el:"#tab-gantt .v236-seg", do:function(){ try{ localStorage.removeItem("mmh_v236_off"); localStorage.setItem("mmh_v236_v","ov"); switchTab("gantt"); }catch(_){} }, wait:900, t:"3 cách xem", x:"<b>Tổng quan</b> (mỗi dòng 1 Key task) · <b>Gantt</b> (từng việc theo ngày) · <b>Theo người</b> (ai đang dồn việc)." },
     { el:"#tab-gantt .v236-cards", t:"Thẻ số", x:"Đang thực hiện · Đúng tiến độ · Có rủi ro · Trễ hạn · Đến hạn tháng này. Bấm 1 thẻ để chỉ xem nhóm đó, bấm lại để bỏ lọc." },
     { el:"#tab-gantt .v236-chips", t:"Lọc nhanh", x:"Việc của tôi · Có rủi ro / trễ · Đến hạn 2 tuần tới. Bộ lọc Loại việc / Nhân sự và thời gian ở trên vẫn dùng như cũ." },
-    { el:function(){ return TOUR.find("#tab-gantt .v236-main") || TOUR.find("#tab-gantt .v236-mc"); }, t:"Đọc tình trạng", x:"Chip màu tự tính: <b>Trễ n ngày</b> (quá hạn chưa xong) · <b>Có rủi ro</b> (% thấp hơn mức đáng lẽ đạt quá 15 điểm, hoặc sắp tới hạn mà chưa đạt 80%) · <b>Đúng tiến độ</b>. Vạch đen trên thanh = mức đáng lẽ đạt hôm nay. Bấm 1 dòng để mở khung chi tiết bên phải." },
+    { el:function(){ return TOUR.find("#tab-gantt .v236-main") || TOUR.find("#tab-gantt .v236-mc"); }, t:"Đọc tình trạng", x:"Chip màu tự tính: <b>Trễ n ngày</b> (quá hạn chưa xong) · <b>Có rủi ro</b> (% thấp hơn mức đáng lẽ đạt quá 15 điểm, hoặc sắp tới hạn mà chưa đạt 80%) · <b>Đúng tiến độ</b>. Vạch đen trên thanh = mức đáng lẽ đạt hôm nay. Bấm 1 dòng để mở khung chi tiết bên phải: có nút <b>Hoàn thành Key task</b>, hoặc danh sách sub-task chưa xong của người khác kèm nút <b>Nhắc</b>." },
     { el:"#tab-gantt .v236-gt", do:function(){ try{ localStorage.setItem("mmh_v236_v","gt"); renderGantt(); }catch(_){} }, wait:700, when:function(){ return window.innerWidth>720; }, t:"Gantt · kéo thả đổi ngày", x:"Kéo cả thanh để dời ngày, kéo 2 mép để đổi ngày bắt đầu / hạn, kéo ◆ để đổi hạn Key task. Thả là lưu, có nút <b>Hoàn tác</b>. Dời hạn muộn hơn mà cần duyệt ⇒ tự mở hộp <b>Xin gia hạn</b>." },
     { el:"#tab-gantt .v236-old", when:function(){ return window.innerWidth>720; }, t:"Kiểu cũ", x:"Muốn dùng giao diện cũ: bấm <b>Kiểu cũ</b>; bấm <b>Xem Tiến độ kiểu mới</b> để quay lại." }
    ] },

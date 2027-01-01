@@ -86,6 +86,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   ok(r[0]===false, 'bấm tên nhóm ⇒ thu gọn nhóm '+JSON.stringify(r[1]));
   await p.evaluate(()=>{ document.querySelector('#detail-list .v229-gh').click(); });
   /* ① sub-task ⇒ Key task */
+  await p.evaluate(()=>{ window.canEditPic=()=>true; });   /* v26.1: chỉ PIC sửa được — mở quyền để thử ô kết quả */
   await p.evaluate(()=>{ switchTab('calendar'); c10Open('21.2'); }); await p.waitForTimeout(500);
   ok(await p.evaluate(()=>!!document.querySelector('.q10-meta .v229-klink')), 'hộp Cập nhật nhanh: dòng 📂 Key task bấm được');
   await p.click('.q10-meta .v229-klink'); await p.waitForTimeout(500);
