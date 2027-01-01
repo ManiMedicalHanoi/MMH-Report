@@ -50,7 +50,7 @@ TOUR.add([
    steps:[
     { el:ver, t:"Số phiên bản", x:"Bấm số phiên bản để xem lại mọi <b>thông báo cập nhật</b> từ trước tới nay." },
     { el:".src-tab", do:cal, t:"Chọn phòng ban", x:"Đổi giữa <b>Marketing &amp; Sales</b> và <b>Back Office</b>. Việc phòng kia giao cho bạn cũng hiện trong phần của phòng mình, có nhãn tên phòng giao; cập nhật ngay tại đó." },
-    { el:function(){ var b=q(".tabbtn"); return b&&b.parentElement; }, t:"Các chức năng — 4 nhóm", x:"<b>Tổng quan</b> (Tổng quan · Tiến độ · KPI) · <b>Cập nhật</b> (Lịch làm việc · Cập nhật công việc · Họp định kỳ) · <b>Báo cáo</b> (tuần · tháng) · <b>Liên kết</b> (MMH Calendar, app khác). Bấm 1 chức năng ⇒ xem <b>toàn màn hình</b>; nhấn <b>Esc</b> hoặc <b>‹ Chức năng</b> để quay lại chọn chức năng khác." },
+    { el:function(){ var b=q(".tabbtn"); return b&&b.parentElement; }, t:"Các chức năng — 4 nhóm", x:"<b>Tổng quan</b> (Tổng quan · Tiến độ · KPI) · <b>Cập nhật</b> (Lịch làm việc · Cập nhật công việc) · <b>Báo cáo</b> (tuần · tháng) · <b>Liên kết</b> (MMH Calendar, app khác). Bấm 1 chức năng ⇒ xem <b>toàn màn hình</b>; nhấn <b>Esc</b> hoặc <b>‹ Chức năng</b> để quay lại chọn chức năng khác." },
     { el:"#qs-btn", t:"Tìm nhanh", x:"Bấm hoặc nhấn <b>Ctrl + K</b> để tìm việc, sự kiện, bài đăng, chuyến công tác, buổi đào tạo." },
     { el:"#tb-tools", t:"Thanh công cụ", x:"Hướng dẫn, Thông báo cập nhật, Việc đã giao, Màu giao diện và đổi ngôn ngữ VN / EN." },
     { el:".tb-user", t:"Tài khoản", x:"Bấm tên của bạn để xem tài khoản hoặc đăng xuất." }
@@ -253,11 +253,6 @@ TOUR.add([
     { el:"[onclick=\"SE.open()\"]", do:function(){ var o=document.getElementById("kr2"); if(o) o.classList.remove("show"); }, wait:300, t:"Báo cáo KPI quý (FM02)", x:"Thiết lập mục tiêu đầu quý và đánh giá kết quả cuối quý. Hạn: <b>ngày 05 tháng đầu quý kế tiếp</b>." },
     { el:"#kq .ksp-a", do:function(){ try{ SE.open(); }catch(_){} }, wait:1800, t:"A. Mục tiêu", x:"KPI quý tự điền từ file MMH KPI. Kết quả ghi nhận tối đa 130% (trừ KPI doanh số). Sửa được phần chi tiết kết quả." },
     { el:"#kq-mail", t:"Năng lực · tự đánh giá · gửi", x:"Điền 5 mục năng lực (điểm 1–5), điểm tốt, cần cải thiện, mức EE / AE / PA / NA ⇒ <b>Soạn email để gửi</b> ⇒ tự gửi từ hộp thư của bạn (đính kèm file Word) ⇒ <b>Đã gửi</b>." }
-   ] },
- { id:"meet", v:4, d:"2026-12-29", g:"Báo cáo", ic:"people", t:"Họp định kỳ · meeting note", x:"Cuộc họp có sẵn mỗi tháng, một người ghi note, cả nhóm cùng xem.",
-   steps:[
-    { el:"[onclick=\"switchTab('meet')\"]", t:"Mục Họp định kỳ", x:"Mở ở cột trái. Cuộc họp cũng có sẵn trong <b>Cập nhật công việc</b> và <b>Lịch làm việc</b>. Không tạo Key task hay sub-task cho các cuộc họp này." },
-    { el:"#hdk .bx", do:function(){ try{ HOPDK.list(); }catch(_){} }, wait:700, t:"Meeting 1 · Meeting 2 · MMH Monthly Meeting", x:"Meeting 1 giữa tháng, Meeting 2 cuối tháng của từng nhóm; MMH Monthly Meeting đầu tháng của toàn công ty. Áp dụng từ 01/2027. Thư ký bấm <b>Tạo meeting note</b> rồi ghi vào từng tab: họp công ty theo phòng ban, họp nhóm theo hạng mục công việc. Cột <b>Việc cần làm</b>: gõ tên việc, tích người phụ trách. Lưu xong bấm <b>Gửi meeting note</b> để gửi mọi người tham dự. Mỗi người được tích có ngay một Key task. Người khác chỉ xem." }
    ] },
  { id:"news", v:3, d:"2026-12-02", g:"Cá nhân hoá", ic:"help", t:"Thông báo cập nhật", x:"Xem app vừa có gì mới.",
    steps:[
