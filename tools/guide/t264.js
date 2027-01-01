@@ -21,9 +21,9 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   await p.goto('http://127.0.0.1:'+srv.address().port+'/index.html'); await p.waitForTimeout(8000);
   await p.waitForFunction(()=>window.S&&S.user&&document.getElementById('app').style.display==='block'&&S.keyTasks.length>4,null,{timeout:20000});
   await p.addStyleTag({content:'#kpn,#nt-letter,#rhn-toast,#upd,#asg-pop{display:none!important}'});
-  await p.evaluate(()=>{ if(window.UPD) UPD.active=()=>[]; S.ganttPics=[]; S.ganttTypes=[]; localStorage.removeItem('mmh_v236_v'); setDateMode('month'); switchTab('gantt'); }); await p.waitForTimeout(1000);
+  await p.evaluate(()=>{ if(window.UPD) UPD.active=()=>[]; S.ganttPics=[]; S.ganttTypes=[]; localStorage.removeItem('mmh_v236_v'); setDateMode('month'); window.canEditPic=()=>false; /* phần đầu: xem việc người khác */ switchTab('gantt'); }); await p.waitForTimeout(1000);
   const row=t=>p.evaluate(t=>{ const r=[...document.querySelectorAll('.v236-ov .r')].find(e=>e.textContent.includes(t)); return r?r.querySelector('.v236-st').textContent+' | '+[...r.querySelectorAll('.v236-tlb')].map(e=>e.textContent).join(' '):''; },t);
-  const open=t=>p.evaluate(t=>{ [...document.querySelectorAll('.v236-ov .r')].find(e=>e.textContent.includes(t)).click(); return new Promise(r=>setTimeout(()=>{ const n=document.getElementById('v236-pn'); r({w:(n.querySelector('.warn')||{}).textContent||'',b:n.querySelector('.b3').textContent}); },300)); },t);
+  const open=t=>p.evaluate(t=>{ [...document.querySelectorAll('.v236-ov .r')].find(e=>e.textContent.includes(t)).click(); return new Promise(r=>setTimeout(()=>{ const n=document.getElementById('v236-pn'); r({w:(n.querySelector('.warn')||{}).textContent||'',b:(n.querySelector('.b3')||{}).textContent||''}); },300)); },t);
   let r=await row('Rà soát hồ sơ'); ok(!/Trễ/.test(r)&&!/trễ/.test(r)&&/31\/03/.test(r),'sub chưa có hạn ⇒ Key task không còn báo trễ: '+r);
   r=await open('Rà soát hồ sơ'); ok(!/[Tt]rễ/.test(r.w)&&/1 sub-task chưa có hạn/.test(r.w),'khung chi tiết: '+JSON.stringify(r));
   if(SHOTS) await p.screenshot({path:root+'/tools/guide/shots/v264_a.png'});
@@ -45,12 +45,12 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✓ ':'✗ ')+m); if(!c) fail++; }
   ok(await p.evaluate(()=>document.querySelectorAll('.v236-ov .r:not(.sub)').length>=3&&![...document.querySelectorAll('.v236-ov .r')].some(e=>/sub trễ thật/.test(e.textContent))),'lọc nhanh Chưa có hạn');
   await open('Rà soát hồ sơ'); await p.evaluate(()=>document.querySelector('.ndl').click()); await p.waitForTimeout(300);
   if(SHOTS) await p.screenshot({path:root+'/tools/guide/shots/v265_g2.png'});
-  await p.evaluate(()=>document.querySelector('[data-a=ndok]').click()); await p.waitForTimeout(200); ok(await p.evaluate(()=>!effDate(findSub('26.3'))),'chưa chọn ngày thì không lưu');
-  await p.fill('#v236-nd','2027-01-15'); await p.evaluate(()=>document.querySelector('[data-a=ndok]').click()); await p.waitForTimeout(400);
-  ok(await p.evaluate(()=>toISO(effDate(findSub('26.3')))==='2027-01-15'&&!document.querySelector('#v236-nd')),'lưu hạn ⇒ hết cảnh báo');
+  ok(await p.evaluate(()=>!effDate(findSub('26.3'))&&/chưa có hạn/.test(document.querySelector('#v236-pn .warn').textContent)),'việc chưa có hạn: khung nhắc điền');
+  await p.fill('#v236-pn [data-f=due]','2027-01-15'); await p.click('#v236-pn .v270-sv .p'); await p.waitForTimeout(400);
+  ok(await p.evaluate(()=>toISO(effDate(findSub('26.3')))==='2027-01-15'&&!/chưa có hạn/.test((document.getElementById('v236-pn')||{}).textContent||'')),'lưu hạn ⇒ hết cảnh báo');
   await p.evaluate(()=>document.querySelector('[data-a="qf"][data-v=""]').click()); await p.waitForTimeout(300); await open('Hạn key đã cũ');
   /* máy chủ giả không lưu hạn Key task ⇒ kiểm ngay sau khi bấm */ r=await p.evaluate(()=>{ const c=DLX.check; DLX.check=()=>null; /* xin gia hạn đang tắt ở bản thật */ document.querySelector('[data-a=kfix]').click(); DLX.check=c; return toISO(effDate(S.keyTasks.find(k=>String(k.no)==='31')))+(document.querySelector('[data-a=kfix]')?' còn nhắc':''); }); ok(r==='2027-01-30','một nút đổi hạn Key task: '+r);
   await p.evaluate(()=>{ S.detailPics=[]; setDateMode('month'); switchTab('detail'); }); await p.waitForTimeout(1200); ok(await p.evaluate(()=>document.querySelectorAll('#tab-detail .nodue').length>0),'Cập nhật công việc ghi Chưa có hạn');
-  await p.evaluate(()=>V229.key('30')); await p.waitForTimeout(300); ok(await p.evaluate(()=>!!document.querySelector('.v229-kbox .nodue')),'hộp Key task ghi Chưa có hạn');
+  await p.evaluate(()=>V229.key('30')); await p.waitForTimeout(300); ok(await p.evaluate(()=>!!document.querySelector('.v229-kbox .nodue,.v229-kbox [data-f=due]')),'hộp Key task: thấy thiếu hạn hoặc có ô điền hạn');
   ok(!errs.length,'không lỗi JS '+errs.join(' | ')); await b.close(); srv.close(); process.exit(fail?1:0);
 })();

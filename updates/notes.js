@@ -8,6 +8,21 @@
    · title   : chữ thuần (viết & bình thường, KHÔNG dùng &amp;) · summary / text: được phép dùng thẻ HTML đơn giản (<b>, <i>, <br>) */
 window.MMH_UPDATES = [
   {
+    id:"2027-01-01-v27.0", version:"v27.0", date:"2027-01-01",
+    title:"Mở Key task ra là sửa được ngay, kể cả sub-task",
+    summary:"PIC, ngày bắt đầu, hạn, tiến độ, trạng thái, kết quả sửa tại chỗ và lưu một lần. Trang Cập nhật công việc còn một dòng lọc, thấy được nhiều việc hơn.",
+    items:[
+      { type:"new", icon:"✓", title:"Sửa sub-task ngay trong Key task", text:"Bấm tên Key task, sửa thẳng trên từng dòng sub-task của bạn rồi bấm <b>Lưu</b> một lần cho tất cả. Việc của người khác vẫn chỉ xem.", img:"updates/v27.0/dong-sub.jpg" },
+      { type:"new", icon:"✓", title:"Sửa ngay ở khung bên phải", text:"Ở <b>Tiến độ công việc</b>, bấm một Key task hoặc sub-task rồi đổi PIC, ngày bắt đầu, hạn, kết quả ngay trong khung. Bấm <b>Lưu thay đổi</b>, hoặc <b>Bỏ thay đổi</b> để về như cũ.", img:"updates/v27.0/khung.jpg" },
+      { type:"imp", icon:"✓", title:"Cập nhật công việc gọn hơn", text:"Trên máy tính, khoảng thời gian, tìm kiếm, bộ lọc và cách xem nằm trên một dòng. Bấm <b>Hiển thị</b> để nhóm, thu gọn, sắp xếp, mở Tài liệu tham chiếu hoặc Nhắc việc ưu tiên. Số sub-task nay cùng kiểu chữ và thẳng cột với số Key task.", img:"updates/v27.0/dau-trang.jpg" }
+    ],
+    en:{ title:"Edit a Key task and its sub-tasks where you open them", items:[
+      { title:"Edit sub-tasks inside the Key task", text:"Click a Key task name, edit your sub-tasks directly on their rows, then click <b>Save</b> once for everything. Tasks of other people stay read-only." },
+      { title:"Edit in the right-hand panel", text:"In <b>Timeline</b>, click a Key task or sub-task and change the PIC, start date, deadline or result in the panel. Click <b>Save changes</b>, or <b>Discard</b> to go back." },
+      { title:"A shorter Task update page", text:"On a computer, the period, search, filters and views now sit on one line. Click <b>View</b> to group, collapse or sort tasks, open reference documents or set priority reminders. Sub-task numbers now line up with Key task numbers." }
+    ] }
+  },
+  {
     id:"2027-01-01-v26.9", version:"v26.9", date:"2027-01-01",
     title:"Hoàn thành Key task ngay khi bấm vào",
     summary:"Bấm vào Key task có nút Hoàn thành. Nếu chưa hoàn thành được, app cho biết còn sub-task nào, của ai. Cột trái không còn bị thanh trên cùng che.",
